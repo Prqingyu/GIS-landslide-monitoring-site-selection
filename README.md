@@ -20,3 +20,7 @@
 解释器 `C:\Python27\ArcGIS10.8\python.exe`，工作目录为本文件夹，按编号顺序运行 `scripts/01_prep.py` → `13_datatable.py`。绘图用内置 Python 3.12：`figs.py`、`chart6.py`、`charts.py`、`md2docx.py`。
 
 原始数据（`data/raw/`）与派生库（`data/work/`）不入库，按 `成果说明` 第 4 节重新下载/重算。
+
+## 许可
+
+[LICENSE](LICENSE) — **All Rights Reserved（保留所有权利）**。除另有说明外，未经作者书面许可，不得复制、分发、修改、翻译或再利用本仓库的任何内容。课程说明文档与第三方源数据（Copernicus GLO-30、ESA WorldCover、OpenStreetMap）的归属另见 LICENSE 中的说明。
