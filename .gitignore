@@ -1,0 +1,19 @@
+# 原始下载数据（DEM/WorldCover 瓦片，脚本 01_prep 前手工下载，约 118 MB）
+data/raw/
+
+# 派生的地理数据库与中间栅格（scripts/01–13 可完整重建，约 12 MB）
+data/work/
+
+# 绘图用的中间导出（10_export.py 可重建）
+data/out/npy/
+data/out/vec/
+
+# 往届学生报告，标注「请勿外传」，不进版本库
+参考资料-请勿外传/
+
+# 临时文件
+_work/
+*.pyc
+__pycache__/
+~$*
+*.tmp

@@ -1,0 +1,53 @@
+grid 311x289 total 89879
+valid 79819 (88.8%), nodata 10060 (11.2%)
+elev min -1.2 max 576.4 mean 89.4 median 25.5
+slope>=8: 40778 cells 51.1% 36.7 km2
+slope>=15: 30819 cells 38.6% 27.7 km2
+slope>=25: 13397 cells 16.8% 12.1 km2
+slope>=35: 1194 cells 1.5% 1.1 km2
+slope mean -428.4 max 47.5
+LC Water      2774 cells   3.1%  249.7 ha
+LC Built     17073 cells  19.0% 1536.6 ha
+LC Crop       4090 cells   4.6%  368.1 ha
+LC Tree      49161 cells  54.7% 4424.5 ha
+LC Bare       2047 cells   2.3%  184.2 ha
+LC Wetland       1 cells   0.0%    0.1 ha
+LC Grass      4273 cells   4.8%  384.6 ha
+units 439, total area 35.5 km2
+S mean 56.5 min 31.9 max 87.8
+  factor f_slope   mean 0.553 sd 0.206
+  factor f_relief  mean 0.574 sd 0.204
+  factor f_steep   mean 0.526 sd 0.249
+  factor f_twi     mean 0.536 sd 0.212
+  factor f_curv    mean 0.502 sd 0.174
+  factor cover     mean 0.770 sd 0.077
+units with E2>0: 225
+E2 total 231.9 ha, max 6.83, p50(nonzero) 0.54
+--- top10 ---
+uid231  S= 60.8 E2= 6.16 P=0.709 freq=6 area=0.2097 slope=20.7779 relief=59.1521
+uid220  S= 63.9 E2= 5.41 P=0.682 freq=6 area=0.1287 slope=22.9145 relief=69.2701
+uid241  S= 65.2 E2= 4.75 P=0.646 freq=6 area=0.0765 slope=23.7868 relief=71.4253
+uid244  S= 48.0 E2= 6.83 P=0.644 freq=6 area=0.2079 slope=15.691 relief=41.9013
+uid182  S= 85.4 E2= 2.22 P=0.641 freq=6 area=0.1593 slope=30.4641 relief=89.7124
+uid183  S= 83.6 E2= 2.16 P=0.620 freq=3 area=0.1449 slope=30.6586 relief=89.2665
+uid280  S= 58.0 E2= 5.14 P=0.610 freq=2 area=0.1233 slope=22.8613 relief=59.8344
+uid188  S= 79.8 E2= 2.06 P=0.579 freq=3 area=0.1449 slope=29.311 relief=88.0466
+uid222  S= 79.0 E2= 2.05 P=0.571 freq=0 area=0.0468 slope=30.3882 relief=91.0737
+uid185  S= 75.4 E2= 1.97 P=0.533 freq=0 area=0.1017 slope=25.7641 relief=77.0471
+--- gnss ---
+uid231  下 occ= 18.4 az=  0 slope= 18.5 elev= 125.5 distB=  306
+uid231  中 occ= 26.6 az=300 slope= 21.4 elev= 197.5 distB=  655
+uid231  上 occ= 14.6 az=350 slope= 10.1 elev= 393.7 distB= 1170
+uid220  下 occ= 23.0 az=350 slope= 20.5 elev=  62.0 distB=   95
+uid220  中 occ= 26.2 az=340 slope= 21.9 elev= 101.7 distB=  170
+uid220  上 occ= 19.7 az= 10 slope= 22.3 elev= 333.8 distB=  618
+uid241  下 occ= 25.8 az=300 slope= 25.1 elev= 110.0 distB=  380
+uid241  中 occ= 25.3 az=290 slope= 24.3 elev= 149.2 distB=  457
+uid241  上 occ= 13.1 az=  0 slope= 24.8 elev= 281.9 distB=  618
+uid244  下 occ= 21.7 az=170 slope= 10.2 elev=  18.6 distB=   30
+uid244  中 occ= 12.5 az=230 slope= 10.8 elev=  23.8 distB=   30
+uid244  上 occ=  8.5 az=200 slope= 18.5 elev= 118.1 distB=  182
+uid182  下 occ= 28.8 az= 60 slope= 17.8 elev= 118.9 distB=  732
+uid182  中 occ= 32.1 az=  0 slope= 22.2 elev= 283.6 distB= 1082
+uid182  上 occ= 14.5 az=330 slope= 19.8 elev= 495.3 distB= 1348
+occ mean 20.7 min 8.5 max 32.1
