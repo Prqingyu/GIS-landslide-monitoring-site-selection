@@ -120,6 +120,7 @@ para(u'（4）把易发性和暴露归一化加权，排出优先坡体清单；
 
 h(u'三、实验流程')
 para(u'流程在 ArcGIS 10.8 中完成，工具都能在 ArcToolbox 里找到，步骤见图1。')
+figure('fig_flow_full.png', u'图1  技术流程（数据准备至 GNSS 选址）', 15.5)
 para(u'（1）数据与预处理。DEM 用 Copernicus GLO-30（30 m），地表覆盖用 ESA WorldCover 2021（10 m）；定义坐标系后投影到 CGCS2000 3 度带第 38 带，按研究区裁剪，WorldCover 重采样到 30 m，以 DEM 为捕捉栅格对齐。')
 para(u'（2）地形与水文因子。Slope、Aspect、Curvature 算坡度、坡向、曲率，Focal Statistics 在 5×5 窗口求起伏度；Fill 填洼后用 Flow Direction 与 Flow Accumulation 求流向和汇流，再用栅格计算器算 TWI = ln((FlowAcc+1)×30 / tan 坡度)。')
 para(u'（3）坡体单元。对 DEM 和反地形分别提河网（Stream Link）和子流域（Watershed），两套子流域取交（Intersect），小碎块并入相邻单元，得到 439 个坡体。')
@@ -128,7 +129,6 @@ para(u'（5）暴露。坡体内 25° 以上格网作源格，沿 Flow Direction
 para(u'（6）排序。S 与 E 分别归一化，按 P = w·S +（1−w）·E 合成，基准取 w = 0.5；再取 0.3 和 0.7，与三档行程组合成九种情形，检查前五名是否稳定。')
 para(u'（7）GNSS 点位。前五坡体按高程分上、中、下三个部位，各取一个候选格，条件为坡度 10°–28°、不在建成区和水体内、距建成区不小于 20 m；用 3D Analyst 的 Skyline 算各方位最大遮挡仰角。')
 para(u'（8）成图并整理数据表，写入报告。')
-figure('fig7_flow.png', u'图1  技术流程（数据准备至 GNSS 选址）', 13.5)
 
 h(u'四、可行性分析')
 para(u'数据方面，两套数据都是公开数据，研究区对应的 N22E113、N21E111 瓦片已经下载并处理过；30 m 网格约 9 万个，普通笔记本几分钟就能算完。人口栅格 GHSL 下载不通，用建成区面积代替居民点暴露，这一点会在报告里写明。')
