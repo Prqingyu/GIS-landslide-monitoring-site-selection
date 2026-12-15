@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成《给组员的项目说明》Word 版：照 lab 报告版式（标题22pt黑体 / 节标题加粗 / 正文12pt 1.5倍 首行缩进
+"""生成《项目简介》Word 版：照 lab 报告版式（标题22pt黑体 / 节标题加粗 / 正文12pt 1.5倍 首行缩进
    图注10.5pt楷体加粗 / 无页眉页脚 / 无表格）。"""
 import os
 from docx import Document
@@ -9,7 +9,7 @@ from docx.oxml.ns import qn
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(BASE, 'figs')
-OUT = os.path.join(BASE, u'给组员的项目说明.docx')
+OUT = os.path.join(BASE, u'项目简介.docx')
 
 doc = Document()
 
@@ -113,7 +113,7 @@ def figure(fname, caption, width_cm):
 
 # ---------------- 标题 ----------------
 title(u'滑坡监测选址：风险与成本评估')
-title(u'组员版说明：我们在做什么，用了哪些功能')
+title(u'项目简介：我们在做什么，用了哪些功能')
 doc.add_paragraph()
 info(u'地理信息系统原理小组大作业')
 info(u'2026年12月15日')
@@ -124,7 +124,7 @@ p.paragraph_format.line_spacing = 1.5
 r = p.add_run(u'【写在前面】')
 r.font.size = Pt(14)
 _set_east(r, u'楷体')
-para(u'这份说明写给组里的同学：我们做的这个项目到底在做什么，目前做到哪一步，用了 ArcGIS 的哪些功能。不用先懂 GIS，从头顺着看就能明白；不熟的词在第六节有白话解释。')
+para(u'这份简介写给组里的同学：我们做的这个项目到底在做什么，目前做到哪一步，用了 ArcGIS 的哪些功能。不用先懂 GIS，从头顺着看就能明白；不熟的词在第六节有白话解释。')
 
 # ---------------- 一 ----------------
 h(u'一、项目要回答的问题')
@@ -202,7 +202,7 @@ para(u'样区（demo）——用来测试流程的一小块地方。黄杨山就
 # ---------------- 七 ----------------
 h(u'七、文件都在哪')
 para(u'全部文件在 小组大作业/ 文件夹里，README.md 把每个文件的作用列成了表。想先看结果的，打开 研究报告_黄杨山滑坡监测优先区.docx（或 .md）；想先看上手步骤的，看 手操手册_ArcMap.md；只想快速知道结论的，看 成果说明_2026-12-14.md。要重跑，就按 scripts/ 里的编号从01到15依次跑。')
-para(u'看完还有不明白的，直接在群里问；这份说明会跟着项目进度改。')
+para(u'看完还有不明白的，直接在群里问；这份简介会跟着项目进度更新。')
 
 doc.save(OUT)
 print('saved', OUT, os.path.getsize(OUT))
