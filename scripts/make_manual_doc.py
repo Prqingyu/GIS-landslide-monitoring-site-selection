@@ -146,24 +146,24 @@ p.paragraph_format.line_spacing = 1.5
 r = p.add_run(u'【写在前面】')
 r.font.size = Pt(14)
 _east(r, u'楷体')
-para(u'这份手册写给接着做这个项目的人：环境怎么配，脚本按什么顺序跑，想改参数去哪里改，ArcMap 里怎么手工做一遍，改完怎么提交。所有路径都相对于 小组大作业/ 这个文件夹，命令也在这个文件夹里执行。')
+para(u'这份手册是给后面接着做这个项目的人写的。环境怎么配、脚本按什么顺序跑、想改参数去哪里改、ArcMap 里怎么手工走一遍、改完怎么提交，都在下面按顺序说；所有路径都相对于 小组大作业/ 这个文件夹，文中命令也在这个文件夹里执行。')
 
 # ---------------- 一 ----------------
 h(u'一、先认识这套东西')
-para(u'仓库里放的是方法、报告和图，不放原始数据。data/raw（DEM 和 WorldCover）和 data/work（地理数据库与中间栅格）被 .gitignore 挡在仓库外，拿到仓库后要按 01_prep.py 开头写的文件名把两张原图放回 data/raw/，分别是 CopDem_N22E113.tif 和 WorldCover_N21E111.tif。')
-para(u'跑这份流程用三个东西：ArcGIS Desktop 10.8 的 Python 2.7（C:\\Python27\\ArcGIS10.8\\python.exe）跑 scripts/ 里带 arcpy 的脚本；内置的 Python 3.12 画图和转 Word；ArcMap 10.8 打开成果工程。这台机器上没有 ArcGIS Pro。')
-para(u'成果工程是 成果/滑坡监测优先区.mxd，六个图层（GNSS points、Slope unit boundary、Hillshade、DEM 30m、Runout zone S2、Susceptibility S），相对路径。'),
+para(u'仓库里放的是方法、报告和图，原始数据没有跟着进来：data/raw（DEM 和 WorldCover）和 data/work（地理数据库与中间栅格）都被 .gitignore 挡在仓库外，克隆下来时是空的。要重新跑，得按 01_prep.py 开头写的文件名把两张原图放回 data/raw/，分别是 CopDem_N22E113.tif 和 WorldCover_N21E111.tif，名字对不上就会找不到输入。')
+para(u'跑这套流程要用三个东西：ArcGIS Desktop 10.8 的 Python 2.7（C:\\Python27\\ArcGIS10.8\\python.exe）跑 scripts/ 里带 arcpy 的脚本，内置的 Python 3.12 画图和转 Word，ArcMap 10.8 打开成果工程；这台机器上没有装 ArcGIS Pro。')
+para(u'成果工程是 成果/滑坡监测优先区.mxd，打开能看到六个图层（GNSS points、Slope unit boundary、Hillshade、DEM 30m、Runout zone S2、Susceptibility S），用的是相对路径；只要 data/work 还在原来的相对位置，把整个文件夹搬走也不会断链。'),
 
 # ---------------- 二 ----------------
 h(u'二、只想看看结果')
-para(u'打开 研究报告_黄杨山滑坡监测优先区.docx 看结论；打开 成果/滑坡监测优先区.mxd 看图层（若提示数据缺失，说明 data/work 还没恢复，先看第四节的重跑）；figs/ 是七张专题图和流程图；data/out/ 下是每个单元的数字，units.csv 是单元属性，suscept.csv 是易发性，runout.csv 是暴露，rank.csv 是排序，gnss.csv 是 GNSS 候选点。data/out/summary.txt 汇总了写作要用的关键数字。')
+para(u'只想看看结果，先打开 研究报告_黄杨山滑坡监测优先区.docx 看结论，想对着图看，再打开 成果/滑坡监测优先区.mxd。如果 ArcMap 提示数据缺失，多半是 data/work 还没恢复，照重跑那一节补出来就行。figs/ 里是七张专题图和流程图；每个单元的数字在 data/out/ 下，units.csv 是单元属性，suscept.csv 是易发性，runout.csv 是暴露，rank.csv 是排序，gnss.csv 是 GNSS 候选点；data/out/summary.txt 汇总了写报告要用的关键数字，省得挨个翻。')
 
 # ---------------- 三 ----------------
 h(u'三、重跑整条流程')
-para(u'先把工作目录切到 小组大作业/（脚本里的路径都是相对当前目录算的），再用 arcpy 的 Python 按编号依次跑：')
+para(u'脚本里的路径都是按当前目录算的，所以跑之前先把工作目录切到 小组大作业/，再用带 arcpy 的 Python 按编号依次跑：')
 para(u'cd C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业')
 para(u'C:\\Python27\\ArcGIS10.8\\python.exe scripts\\01_prep.py')
-para(u'顺序和分工见表1。带 ★ 的是分析的主线，14、15 是可选的独立复核，最后几条是出图与文档。')
+para(u'每个脚本做什么、输出落在哪里，见表1。带 ★ 的是分析主线，照着这些跑就能得到报告里的主要结果；14、15 两步用 Skyline_3d 把遮挡角另算一遍再和射线法比，属于可选检查；表末几条管出图和文档。')
 
 table(
     [u'脚本', u'做什么', u'主要输出'],
@@ -189,12 +189,12 @@ table(
     ],
     widths=[3.6, 7.4, 5.6], font_size=9.5)
 
-para(u'这里要留个心：脚本里普遍写着“输出已存在就跳过”（if not arcpy.Exists）。改了参数重跑时要先把对应的旧结果删掉，否则看着跑完了，其实用的还是上一次的数。删 data/work 整个重来最省心，但要从 01 开始全部跑完。')
-para(u'需要时再跑 14、15 两步复核：Skyline_3d 的观测点必须自带 Z（CreateFeatureclass 时 has_z=\'ENABLED\'，点用 arcpy.Point(x,y,z) 写），否则会报 null Z。')
+para(u'脚本里普遍写着“输出已存在就跳过”（if not arcpy.Exists），本意是中途断了能接着跑，可改了参数重跑时也照样跳过。重跑前要先把对应的旧输出删掉，免得看着跑完了、用的还是上一次的数；拿不准删哪些，就把 data/work 整个删掉，从 01 重新跑。')
+para(u'14、15 两步留作遮挡角的独立复核：Skyline_3d 要求观测点自带 Z（CreateFeatureclass 时 has_z=\'ENABLED\'，点用 arcpy.Point(x,y,z) 写），少了 Z 会报 null Z，卡住时先检查观测点是怎么建的。')
 
 # ---------------- 四 ----------------
 h(u'四、想改东西时改哪里')
-para(u'常用的几个开关都在脚本开头的几行，见表2。改完哪一个，就从那一步开始往后重跑。')
+para(u'常用的开关都在脚本开头的几行，见表2，改完哪一项就从那一步往后重跑；那一步如果有多个输出，把同一批旧结果一起删掉，免得新旧混在一起。')
 
 table(
     [u'想改什么', u'改哪里'],
@@ -211,44 +211,36 @@ table(
 
 # ---------------- 五 ----------------
 h(u'五、在 ArcMap 里手工走一遍')
-para(u'想不写代码、在界面上手点，看 手操手册_ArcMap.md（每一步的 ArcToolbox 路径和参数）。练手用 成果/手操演示.mxd，里面只有 DEM 和演练产生的水文图层。主线的顺序是：Add Data → Slope → Fill → Flow Direction → Flow Accumulation → Raster Calculator → Raster to Polygon → 保存。')
-para(u'几个实测过的坑：工具对话框里的输出路径一定要自己写，不写就默认落在 Documents\\ArcGIS\\Default.gdb；填完第一个字段别按回车，回车等于确定，对话框会关掉；这台机器的 DSH 窗口置顶，会盖住 ArcMap 的工具树，操作前先把它最小化。我们用鼠标键盘实点的一轮记录在 手操实测记录.md，截图在 figs/handson/。')
+para(u'不想写代码、想在界面上把流程点一遍，就照 手操手册_ArcMap.md 来，每一步的 ArcToolbox 路径和参数都在里面。练手用 成果/手操演示.mxd，里面只有 DEM 和演练产生的水文图层。主线的顺序是：Add Data → Slope → Fill → Flow Direction → Flow Accumulation → Raster Calculator → Raster to Polygon → 保存。')
+para(u'实测时踩过几个坑。工具对话框里的输出路径一定要自己写，不写就默认落到 Documents\\ArcGIS\\Default.gdb，回 data/work 会找不到它；填完第一个字段别按回车，回车等于确定，对话框会直接关掉。这台机器的 DSH 窗口置顶，会盖住 ArcMap 的工具树，操作前先把它最小化。我们用鼠标键盘实点过一轮，记录在 手操实测记录.md，截图在 figs/handson/。')
 
 # ---------------- 六 ----------------
 h(u'六、改完报告和图之后')
-bullet(u'报告：改 研究报告_黄杨山滑坡监测优先区.md，再用 Python 3.12 跑 scripts\\md2docx.py，会重新生成同名 docx。')
-bullet(u'专题图：改 scripts\\figs.py（图 1–5）后运行，可用参数只重画某一张，例如 python figs.py 3 4；排序稳定性图是 chart6.py，流程图是 charts.py。')
-bullet(u'给组员的两份文档：《项目简介》和本手册分别由 scripts\\make_intro_doc.py、scripts\\make_manual_doc.py 生成，改文字就改这两个脚本再重跑。')
-bullet(u'数字：重跑后先看 data/out/summary.txt，正文里的数字要跟它一致。')
+para(u'报告正文写在 研究报告_黄杨山滑坡监测优先区.md 里，改完用 Python 3.12 跑 scripts\\md2docx.py，会重新生成同名 docx。Word 稿是脚本转的，手改 docx 下次一转就没了，要改就改 md。')
+para(u'专题图由 scripts\\figs.py 生成，管图 1–5，改完重跑即可；脚本可以带参数只重画某几张，例如 python figs.py 3 4。排序稳定性图在 chart6.py，流程图在 charts.py，要动哪张就找对应的脚本。')
+para(u'给组员的两份文档——《项目简介》和本手册——分别由 scripts\\make_intro_doc.py、scripts\\make_manual_doc.py 生成，文字都写在脚本里，改完重新跑脚本，docx 才会更新。')
+para(u'重跑之后先看 data/out/summary.txt，正文里的数字要跟它对得上；如果前面动过脚本，先确认 summary 也是这次重跑出来的，再拿它去核对报告和图。')
 
 # ---------------- 七 ----------------
 h(u'七、改完怎么提交')
-para(u'仓库在 https://github.com/Prqingyu/GIS-landslide-monitoring-site-selection ，公开，AGPL-3.0。提交三步：')
+para(u'仓库在 https://github.com/Prqingyu/GIS-landslide-monitoring-site-selection ，是公开的，协议 AGPL-3.0。平时提交就这三步：')
 para(u'git add -A')
 para(u'git commit -m "说清楚改了什么、为什么"')
 para(u'git push')
-para(u'git 连 github.com 有时不通。本仓库的 local config 里设了 http.proxy=http://127.0.0.1:7890，FlClash 开着且 7890 端口在监听时就能推；代理没开就先开它，或者向管理员报一声。')
-para(u'两条底线：data/raw、data/work、参考资料-请勿外传/ 都在 .gitignore 里，别硬塞进去；仓库是公开的，文件名和文档里不要出现真实姓名、学号，提交作者用 GitHub 账号名（user.name=Prqingyu）。')
+para(u'git 连 github.com 有时会不通，这个仓库的 local config 里设了 http.proxy=http://127.0.0.1:7890，FlClash 开着并且 7890 端口在监听时就能推上去；代理没开就先把它打开，或者向管理员报一声。')
+para(u'提交前要记住两件事：data/raw、data/work、参考资料-请勿外传/ 都在 .gitignore 里，别硬塞进仓库；仓库是公开的，文件名和文档里不要出现真实姓名、学号，提交作者用 GitHub 账号名（user.name=Prqingyu）。')
 
 # ---------------- 八 ----------------
 h(u'八、常见的坑')
-bullet(u'坐标系：WGS84 直接投影到 CGCS2000 会报 Undefined geographic transformation，先用 Define Projection 标成 EPSG:4490 再投（01_prep.py 里有）。')
-bullet(u'中文路径：RasterToNumPyArray 在中文路径下会崩（access violation），先 CopyRaster 到 C:\\giswork 这种纯英文路径再读（lib.py 已经绕好）。')
-bullet(u'Resample 不吸附 Snap Raster 会多一列，用 Con 之类栅格代数对齐（03b_align.py）。')
-bullet(u'arcpy 的符号系统是只读的，10.8 也没有 CreateLegendElement：专题图不要指望脚本上色，用 Python 的 Pillow 自己画（mapdraw.py、figs.py）。')
-bullet(u'别用 PowerShell 改写 .py 文件，会把 UTF-8 中文弄成乱码。改脚本用编辑器。')
-bullet(u'人口栅格拿不到（GHSL、Overpass、OSM 都不通），目前用建成区面积当暴露代理，报告里写明了。')
-bullet(u'ArcMap 里 Copy_management 复制 .mxd 会报 Output Data Element，用 shutil.copy。')
+para(u'数据跑不通时先查坐标系和路径。WGS84 直接投影到 CGCS2000 会报 Undefined geographic transformation，两套基准之间没有现成的转换参数，要先用 Define Projection 把栅格标成 EPSG:4490 再投，01_prep.py 里就是这么做的；RasterToNumPyArray 遇到中文路径会崩（access violation），得先用 CopyRaster 放到 C:\\giswork 这种纯英文路径再读，lib.py 已经绕好了。')
+para(u'栅格对齐别只靠 Resample：它不吸附 Snap Raster，重采样会多出一列，后面跟 DEM 逐像元对不上，所以 03b_align.py 改用 Con 之类的栅格代数把 WorldCover 对齐到 DEM 网格上。')
+para(u'arcpy 的符号系统是只读的，10.8 也没有 CreateLegendElement，脚本在 ArcMap 里给专题图上色、加图例走不通，专题图是用 Python 的 Pillow 自己画的（mapdraw.py、figs.py）；在 ArcMap 里用 Copy_management 复制 .mxd 会报 Output Data Element，改用 shutil.copy。')
+para(u'改脚本只用编辑器，别用 PowerShell 改写 .py 文件，它会把 UTF-8 中文弄成乱码，多行字符串还可能被折成一行，连语法都过不去。人口栅格这条路也没走通（GHSL、Overpass、OSM 都访问不了），目前拿建成区面积当暴露的代理指标，报告里写明了这一点。')
 
 # ---------------- 九 ----------------
 h(u'九、文件速查')
-bullet(u'README.md —— 全部文件的导航。')
-bullet(u'项目简介.docx —— 给组员看的科普版。')
-bullet(u'研究报告_黄杨山滑坡监测优先区.docx —— 完整报告。')
-bullet(u'成果说明_2026-12-14.md —— 一页纸摘要。')
-bullet(u'手操手册_ArcMap.md、手操实测记录.md —— 界面操作。')
-bullet(u'scripts/ —— 全部分析脚本，按编号读。')
-bullet(u'data/out/*.csv、summary.txt —— 结果表。')
+para(u'README.md 是全部文件的导航，项目简介.docx 是给组员看的科普版，研究报告_黄杨山滑坡监测优先区.docx 是完整报告，成果说明_2026-12-14.md 是一页纸摘要。')
+para(u'界面操作看 手操手册_ArcMap.md 和 手操实测记录.md，全部分析脚本在 scripts/ 里、按编号读，结果表是 data/out/*.csv、summary.txt。')
 
 doc.save(OUT)
 print('saved', OUT, os.path.getsize(OUT))
