@@ -11,6 +11,7 @@
 | [项目简介.docx](项目简介.docx) | **面向组员的简介**（9页、7张图）：我们在做什么、我们的思路（每一步的设计理由）、用到的 ArcGIS 功能、进度与名词 |
 | [计划书_滑坡监测GNSS选址.docx](计划书_滑坡监测GNSS选址.docx) | **大作业计划书**（3页、1485字、1图）：选题意义、研究目标、实验流程、可行性分析 |
 | [开发文档.md](开发文档.md) | **算法与开发文档**（2026-12-18 第2版）：现流程每步的公式、判定条件、参数与伪代码（预处理→地形水文→坡体单元→S→E→P→GNSS 遮挡角），以后可加的 FR/IV/CF/LR/RF 与验证、数据契约、扩展接口、已知缺陷与路线图 |
+| [开发文档_可视化版.docx](开发文档_可视化版.docx) | **算法图解 Word 版**（13页、5张图）：同一套算法的公式、判定条件与伪代码，配 4 张算法示意图 + 总览图；含 2026-12-18 因子评审（起伏度→岩性、总曲率→平面曲率、TWI 改高分位、覆盖→工程扰动）与后续模型选择 |
 | [文献阅读笔记_2026-12-17.md](文献阅读笔记_2026-12-17.md) | 算法（FR/IV/CF/LR/RF、单元、验证）与 GNSS 站址规范、广东/珠海实践、粤规院关联的阅读笔记 |
 | [地质数据与文献调研.md](地质数据与文献调研.md) | 地质类数据源（1:20万/1:250万地质图、GLiM、断层、隐患点）与方法文献（斜坡单元、信息量/CF/LR/RF）及下一步建议 |
 | [操作手册.docx](操作手册.docx) | **后续操作指引**：重跑顺序、改参数改哪里、ArcMap 手操、提交与常见坑 |
@@ -38,9 +39,12 @@
 
 | 文件 | 作用 |
 |---|---|
-| `成果/滑坡监测优先区.mxd` | ArcMap 工程，6 个图层，相对路径 |
+| `成果/滑坡监测优先区.mxd` | ArcMap 工程，8 个图层，相对路径（2026-12-18 叠加展示用坡度与卫星影像；原 6 层保留，其中 Runout S2、Hillshade、DEM 默认关） |
 | `成果/手操演示.mxd` | 手操演示工程（只有 DEM 和演练产生的水文图层） |
+| `成果/展示数据/` | 展示用 Esri World Imagery 卫星影像（约 2.2 m/像元）与 30 m DEM 重采样 10 m 后重算的**展示**坡度（不是真高精度坡度）；`README.md`、`来源说明.md` 在里面 |
 | `figs/fig0–fig7` | 专题图与流程图 |
+| `figs/fig_algo_units.png` `fig_algo_share.png` `fig_algo_occlusion.png` `fig_algo_models.png` | 算法示意图 4 张（坡体单元划分、暴露均分、遮挡角、以后选模型的决策树），2400 px 宽 |
+| `figs/展示_卫星影像叠加坡度.png` | mxd 展示配置的数据框预览（2000×1400，无图例/比例尺） |
 | `figs/handson/` | 手操实点时的界面截图（01–13） |
 | `data/out/units.csv` `suscept.csv` | 坡体单元属性表、六因子得分与易发性 S |
 | `data/out/runout.csv` `rank.csv` `gnss.csv` | 坡下暴露、综合排序、GNSS 候选点与遮挡角 |
@@ -70,11 +74,13 @@
 | `make_intro_doc.py` | 生成《项目简介》Word 版（python-docx，版式同 lab 报告） |
 | `make_plan_doc.py` | 生成《计划书》Word 版（python-docx，小四宋体/Times） |
 | `make_manual_doc.py` | 生成《操作手册》Word 版 |
+| `make_algo_doc.py` | 生成《开发文档_可视化版》Word（python-docx；5 张图、13 页） |
+| `make_flow_full.py` | 生成《计划书》的全流程彩色路线图 `figs/fig_flow_full.png`（2026-12-18 已把“剖面曲率”改为“曲率”） |
 | `lib.py` | 公共小工具：栅格读取、对齐等 |
 
 ## 复现
 
-解释器 `C:\Python27\ArcGIS10.8\python.exe`，工作目录为本文件夹，按编号顺序运行 `scripts/01_prep.py` → `13_datatable.py`。绘图用内置 Python 3.12：`figs.py`、`chart6.py`、`charts.py`、`md2docx.py`。
+解释器 `C:\Python27\ArcGIS10.8\python.exe`，工作目录为本文件夹，按编号顺序运行 `scripts/01_prep.py` → `13_datatable.py`。绘图用内置 Python 3.12：`figs.py`、`chart6.py`、`charts.py`、`md2docx.py`；《开发文档_可视化版》由 `make_algo_doc.py` 生成（需 `figs/` 里的 `fig_flow_full.png` 与四张 `fig_algo_*.png`）。
 
 原始数据（`data/raw/`）与派生库（`data/work/`）不入库，按 `成果说明` 第 4 节重新下载/重算；`data/out/npy`、`data/out/vec` 是绘图中间件，同样不入库。
 

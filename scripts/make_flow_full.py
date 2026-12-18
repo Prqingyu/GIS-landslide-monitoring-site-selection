@@ -132,7 +132,7 @@ title_at(262, 528, u'地形与水文因子', 'factor', 50)
 
 xs = [215, 500, 785]
 ys = [620, 800]
-names = [u'坡度', u'起伏度', u'陡坡比例', u'TWI', u'剖面曲率', u'地表覆盖']
+names = [u'坡度', u'起伏度', u'陡坡比例', u'TWI', u'曲率', u'地表覆盖']
 for i, nm in enumerate(names):
     x, y = xs[i % 3], ys[i // 3]
     chip((x, y, x + 250, y + 150), 'factor', nm, t_size=54)
