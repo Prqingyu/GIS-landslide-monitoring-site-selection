@@ -1,0 +1,47 @@
+{
+  "base": "D phi25 e0=0 Vmax20 x4 proportional p_min.02 topk4 up_eps.02 break_loss0",
+  "n_variants": 17,
+  "min_spearman_R": 0.874,
+  "min_top5_overlap": 0.6,
+  "largest_E_change": [
+    {
+      "category": "e0",
+      "variant": "e0=3.4 m",
+      "parameter_changes": "{\"e0\": 3.4}",
+      "union_area_km2": 17.797,
+      "E_total_ha": 9.27,
+      "n_units_with_E": 30,
+      "top5_R": "297;275;244;249;274",
+      "top5_overlap_vs_base": 0.8,
+      "spearman_R_vs_base": 0.8737,
+      "spearman_R_vs_base_positive_union": 0.765,
+      "runtime_s": 0.74
+    },
+    {
+      "category": "persistence",
+      "variant": "cosines",
+      "parameter_changes": "{\"persistence\": \"cosines\"}",
+      "union_area_km2": 14.661,
+      "E_total_ha": 2.61,
+      "n_units_with_E": 18,
+      "top5_R": "353;274;297;275;330",
+      "top5_overlap_vs_base": 0.8,
+      "spearman_R_vs_base": 0.8835,
+      "spearman_R_vs_base_positive_union": 0.7666,
+      "runtime_s": 0.35
+    },
+    {
+      "category": "persistence",
+      "variant": "gamma",
+      "parameter_changes": "{\"persistence\": \"gamma\"}",
+      "union_area_km2": 16.901,
+      "E_total_ha": 7.11,
+      "n_units_with_E": 28,
+      "top5_R": "297;249;275;109;274",
+      "top5_overlap_vs_base": 0.8,
+      "spearman_R_vs_base": 0.9034,
+      "spearman_R_vs_base_positive_union": 0.7914,
+      "runtime_s": 0.89
+    }
+  ]
+}

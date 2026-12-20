@@ -1,0 +1,34 @@
+{
+  "base_twi": "twi_frac70",
+  "base_fault": "fault_mean_m",
+  "base_weights_AHP": {
+    "slope": 0.4716652790995423,
+    "fault": 0.2561530662266655,
+    "twi": 0.16442554823735386,
+    "plan": 0.10775610643643833
+  },
+  "base_weights_CRITIC": {
+    "slope": 0.302344455640964,
+    "fault": 0.3094541664988308,
+    "twi": 0.2330589063807486,
+    "plan": 0.15514247147945662
+  },
+  "base_weights_COMBO_MUL": {
+    "slope": 0.38368201584957207,
+    "fault": 0.2860562437786129,
+    "twi": 0.19889368139430594,
+    "plan": 0.13136805897750906
+  },
+  "base_top5_S": [
+    80,
+    109,
+    181,
+    45,
+    204
+  ],
+  "twi_min_spearman": 0.97,
+  "fault_min_spearman": 0.998,
+  "weight_perturb_min_spearman": 0.997,
+  "weight_perturb_min_top5_overlap": 0.8,
+  "weight_perturb_max_abs_top5_shift": 1
+}

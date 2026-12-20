@@ -1,0 +1,122 @@
+{
+  "source_features_total": 10534,
+  "source_features_without_attribute_record": 1539,
+  "source_features_bbox_within_0p70deg": 73,
+  "source_features_bbox_overlap_sample": 2,
+  "source_features_bbox_overlap_sample_attributes": [
+    {
+      "name_ch": "",
+      "name_en": "",
+      "feature": "inferred",
+      "age": "Qp1+2",
+      "age_desc": "middle–early Pleistocene",
+      "ref": "UAFS:Guangzhou",
+      "src_feature_index": 3534,
+      "has_vertex_inside_sample_bbox": false
+    },
+    {
+      "name_ch": "泥湾门断裂",
+      "name_en": "Niwanmen fault",
+      "feature": "inferred",
+      "age": "Qp2",
+      "age_desc": "middle–early Pleistocene",
+      "ref": "UAFS:Guangzhou",
+      "src_feature_index": 5907,
+      "has_vertex_inside_sample_bbox": true
+    }
+  ],
+  "fault_vertex_inside_sample": [
+    {
+      "name_ch": "泥湾门断裂",
+      "name_en": "Niwanmen fault",
+      "feature": "inferred",
+      "age": "Qp2",
+      "age_desc": "middle–early Pleistocene",
+      "ref": "UAFS:Guangzhou",
+      "src_feature_index": 5907,
+      "has_vertex_inside_sample_bbox": true
+    }
+  ],
+  "source_gmt_sha256": "7f5871f4af76a8f3cdc9c4190956fc7c33469ed4d05bb103ff68214f51ee7ea8",
+  "source_scale": "1:4,000,000",
+  "title": "Fault lines used for dist_fault_m.tif (CN-faults / CAFD v2023 subset)",
+  "generated_at": "2026-12-20T15:41:32+08:00",
+  "download_date": "2026-12-20",
+  "source": {
+    "dataset": "China Active Faults Database (CAFD) v2023, 1:4,000,000; distributed as CN-faults.gmt by gmt-china/china-geospatial-data v0.4.0 (2024-12-25)",
+    "publisher": "Institute of Geology, China Earthquake Administration (Xu Xiwei team)",
+    "doi": "https://doi.org/10.12031/activefault.china.400.2023.db",
+    "citation": "Wu, X., Xu, X., Yu, G., et al., 2024. The China Active Faults Database (CAFD) and its web system. Earth System Science Data, 16, 3391-3417. https://doi.org/10.5194/essd-16-3391-2024",
+    "url_release": "https://github.com/gmt-china/china-geospatial-data/releases/tag/v0.4.0",
+    "url_docs": "https://docs.gmt-china.org/latest/dataset/CN-faults/",
+    "notes": "gmt-china docs: data from CAFDv2023 (released July 2024 by the Institute of Geology, CEA); original CAFD data access at data.earthquake.cn requires a signed agreement. gmt-china docs/README state research use only; repository has no explicit SPDX license."
+  },
+  "source_crs": "WGS84 (EPSG:4326) long/lat in GMT file; treated as CGCS2000 geographic (EPSG:4490) for projection",
+  "target_crs": "EPSG:4526 CGCS2000 / 3-degree Gauss-Kruger zone 38",
+  "sample_bbox_wgs84": {
+    "W": 113.2333333,
+    "S": 22.1833333,
+    "E": 113.3166667,
+    "N": 22.2666667
+  },
+  "fault_lines_file": "fault_lines.shp",
+  "clip_buffer_m_around_grid": 30000,
+  "faults_in_delivered_shapefile": 18,
+  "fault_names_in_buffer": [
+    "五桂山北麓断裂",
+    "外海—新会断裂",
+    "泥湾门断裂",
+    "淇澳—桂山断裂",
+    "潮安-普宁断裂",
+    "西江断裂",
+    "银洲湖断裂"
+  ],
+  "faults_without_any_text_attribute_in_buffer": 7,
+  "distance_raster": "dist_fault_m.tif",
+  "distance_method": {
+    "tool": "ArcGIS 10.8 Spatial Analyst arcpy.sa.EucDistance (planar Euclidean distance)",
+    "maximum_distance_m": 100000,
+    "cell_size_m": 30,
+    "measurement": "distance from each cell centre to nearest clipped fault polyline; extent and snapRaster = units.tif",
+    "note": "ArcGIS 10.8 EucDistance argument order is (source, maximum_distance, cell_size, ...); 100 km cap is far above observed maximum (7.23 km), so values are not capped inside the grid."
+  },
+  "distance_stats_m": {
+    "full_grid": {
+      "n": 89879,
+      "min_m": 0.0,
+      "max_m": 7231.494,
+      "mean_m": 2350.877,
+      "std_m": 1623.761,
+      "p10_m": 390.0,
+      "p25_m": 993.177,
+      "median_m": 2119.835,
+      "p75_m": 3434.705,
+      "p90_m": 4699.517
+    },
+    "valid_slope_unit_cells": {
+      "n": 39475,
+      "min_m": 84.853,
+      "max_m": 7164.412,
+      "mean_m": 3225.936,
+      "std_m": 1578.5,
+      "p10_m": 1154.123,
+      "p25_m": 1878.297,
+      "median_m": 3193.133,
+      "p75_m": 4387.186,
+      "p90_m": 5433.893
+    },
+    "unit_mean_range_m": [
+      190.16,
+      6969.26
+    ],
+    "unit_min_range_m": [
+      84.85,
+      6775.29
+    ]
+  },
+  "notes": [
+    "The sample is crossed by the inferred Niwanmen fault (泥湾门断裂, Qp2, middle-early Pleistocene, UAFS:Guangzhou); minimum distance is 0 in the full grid (293 cells), 84.85 m in valid slope-unit cells because the fault trace mostly falls outside the v1 slope-unit mask.",
+    "CAFD 1:4M is a national-scale active-fault compilation. Location is generalized; only a subset of faults is represented. Do not interpret the 30 m distance raster as a high-resolution local fault survey.",
+    "The 30 km buffer clip does not affect nearest-distance values inside the sample because every sample cell is within 7.24 km of a fault in the buffer."
+  ]
+}

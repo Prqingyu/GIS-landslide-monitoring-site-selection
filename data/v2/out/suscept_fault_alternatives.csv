@@ -1,0 +1,4 @@
+fault_column,label,spearman_S_vs_main,top5_S,top5_overlap_vs_main,w_CRITIC_fault,w_COMBO_MUL_fault,mean,sd
+fault_mean_m,单元平均距断裂距离（主方案）,1.0,80;109;181;45;204,1.0,0.309,0.286,3177.5,1603.8
+fault_median_m,单元距断裂距离中位数,0.9999,80;109;181;45;58,0.8,0.309,0.286,3176.3,1603.5
+fault_min_m,单元最近距断裂距离,0.9982,80;109;181;45;204,1.0,0.313,0.288,2973.3,1605.7

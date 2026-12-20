@@ -1,0 +1,896 @@
+{
+  "schema": "geo_data_manifest_v1",
+  "project": "v2 AHP susceptibility: engineering geological group (lithology) and fault-distance candidate factors",
+  "generated_at": "2026-12-20T15:41:32+08:00",
+  "data_download_date": "2026-12-20",
+  "study_area": {
+    "W": 113.2333333,
+    "S": 22.1833333,
+    "E": 113.3166667,
+    "N": 22.2666667,
+    "name": "珠海市斗门区黄杨山一带（v2 样区）"
+  },
+  "grid": {
+    "rows": 311,
+    "cols": 289,
+    "cell_m": 30.0,
+    "crs_epsg": 4526,
+    "crs_name": "CGCS2000_3_Degree_GK_Zone_38",
+    "extent": {
+      "xmin": 38420918.41321097,
+      "ymin": 2454214.8199409223,
+      "xmax": 38429588.41321097,
+      "ymax": 2463544.8199409223
+    },
+    "tfw_center": {
+      "x": 38420933.41321097,
+      "y": 2463529.8199409223
+    }
+  },
+  "units_mask": {
+    "source_raster": "data/work/rasters/units.tif (outside geo folder; read-only)",
+    "units_csv": "data/out/units.csv (outside geo folder; read-only)",
+    "n_units": 439,
+    "valid_cells": 39475,
+    "zero_nodata_cells": 50404,
+    "note": "units.tif has no CRS metadata (SR=Unknown) but its coordinates and the v1 meta.json define the EPSG:4526 grid. This task did not modify it."
+  },
+  "sources": [
+    {
+      "id": "geo3al",
+      "title": "Generalized Geology of the Far East (geo3al)",
+      "publisher": "U.S. Geological Survey (Central Energy Resources Team)",
+      "publication_year": 1999,
+      "usgs_release_date": "2021-05-24",
+      "scale": "1:5,000,000",
+      "original_map": "UNESCO/CMGW Geology of East and South Asia, 3rd ed., 1990, sheets 1-4",
+      "doi": "https://doi.org/10.5066/P9EXVH3J",
+      "usgs_report": "USGS Open-File Report 97-470-F",
+      "url_metadata": "https://data.usgs.gov/datacatalog/metadata/USGS.60abc7f9d34ea221ce51e5ee.xml",
+      "url_release": "https://github.com/gmt-china/china-geospatial-data/releases/tag/v0.4.0",
+      "asset": "china-geospatial-data-UTF8.zip (22,930,612 bytes), file geo3al.gmt (22,111,213 bytes)",
+      "asset_sha256": "4262a3348c32b36af06a6dcf7d86eeb339b5a5ed58564d16dd14892182b958f6",
+      "source_gmt_sha256": "44042c35fc39db5935d064f9b5d5de28b6442d936141836eb5a499c3beb9baba",
+      "date_accessed": "2026-12-20",
+      "fields_used": [
+        "TYPE",
+        "GLG",
+        "GEN_GLG",
+        "AREA",
+        "PERIMETER"
+      ],
+      "license_note": "USGS FGDC useconst states the database contains UNESCO/CMGW IP; end users may use it for internal purposes including derivative works but may not redistribute the data individually or as a derivative work to third parties without permission. gmt-china repository has no explicit license. For course research only; do not publicly redistribute. See source/usgs_geo3al_fgdc_metadata.xml."
+    },
+    {
+      "id": "cafd2023",
+      "title": "China Active Faults Database (CAFD) v2023 - 1:4,000,000; CN-faults.gmt",
+      "publisher": "Institute of Geology, China Earthquake Administration (Xu Xiwei team)",
+      "scale": "1:4,000,000",
+      "doi": "https://doi.org/10.12031/activefault.china.400.2023.db",
+      "citation": "Wu, X., Xu, X., Yu, G., Ren, J., Yang, X., Chen, G., Xu, C., Du, K., Huang, X., Yang, H., Li, K., Hao, H., 2024. The China Active Faults Database (CAFD) and its web system. Earth System Science Data, 16, 3391-3417. https://doi.org/10.5194/essd-16-3391-2024",
+      "url_metadata": "https://docs.gmt-china.org/latest/dataset/CN-faults/",
+      "url_release": "https://github.com/gmt-china/china-geospatial-data/releases/tag/v0.4.0",
+      "asset": "china-geospatial-data-UTF8.zip (22,930,612 bytes), file CN-faults.gmt (7,927,992 bytes)",
+      "asset_sha256": "4262a3348c32b36af06a6dcf7d86eeb339b5a5ed58564d16dd14892182b958f6",
+      "source_gmt_sha256": "7f5871f4af76a8f3cdc9c4190956fc7c33469ed4d05bb103ff68214f51ee7ea8",
+      "date_accessed": "2026-12-20",
+      "license_note": "gmt-china docs state the data are for research use only; the GitHub repository has no explicit license. Original CAFD data portal (data.earthquake.cn) requires a data-sharing agreement. Course/research use only; do not redistribute."
+    }
+  ],
+  "class_legend": {
+    "lith_raw": [
+      {
+        "code": 1,
+        "raw_key": "i|JK",
+        "TYPE": "i",
+        "GLG": "JK",
+        "GEN_GLG": "KJ",
+        "name_zh": "侵入岩（未分岩性）",
+        "name_en": "Intrusive igneous rock (undivided)",
+        "color": "#c9a27e"
+      },
+      {
+        "code": 2,
+        "raw_key": "(blank)|Q",
+        "TYPE": "",
+        "GLG": "Q",
+        "GEN_GLG": "Q",
+        "name_zh": "第四系（未分）",
+        "name_en": "Quaternary (undivided)",
+        "color": "#f2e394"
+      },
+      {
+        "code": 3,
+        "raw_key": "(blank)|H2O",
+        "TYPE": "",
+        "GLG": "H2O",
+        "GEN_GLG": "H2O",
+        "name_zh": "地表水体",
+        "name_en": "Surface water",
+        "color": "#8ecae6"
+      }
+    ],
+    "lith_group": [
+      {
+        "code": 1,
+        "name_zh": "侵入岩（未分岩性，工程性质未定）",
+        "name_en": "Intrusive igneous rock, undivided (engineering properties unknown)",
+        "color": "#c9a27e",
+        "source_raw_codes": "1",
+        "source_raw_code": "1"
+      },
+      {
+        "code": 2,
+        "name_zh": "第四系松散堆积物（未分）",
+        "name_en": "Quaternary unconsolidated deposits, undivided",
+        "color": "#f2e394",
+        "source_raw_codes": "2",
+        "source_raw_code": "2"
+      },
+      {
+        "code": 3,
+        "name_zh": "地表水体（非岩性）",
+        "name_en": "Surface water (not a lithology)",
+        "color": "#8ecae6",
+        "source_raw_codes": "3",
+        "source_raw_code": "3"
+      }
+    ],
+    "dist_fault_m": {
+      "type": "continuous",
+      "unit": "metre",
+      "nodata": -9999,
+      "suggested_ramp": [
+        "#fff7bc",
+        "#fec44f",
+        "#d95f0e"
+      ]
+    },
+    "nodata": {
+      "lith_raw.tif": -9999,
+      "lith_group.tif": -9999,
+      "dist_fault_m.tif": -9999
+    },
+    "reserved_codes_not_observed": {
+      "raw_2_quaternary": "0 cells in sample",
+      "group_2_quaternary": "0 cells in sample",
+      "group_0_unknown": "not observed; 0 cells"
+    }
+  },
+  "fault_meta": {
+    "source_features_total": 10534,
+    "source_features_without_attribute_record": 1539,
+    "source_features_bbox_within_0p70deg": 73,
+    "source_features_bbox_overlap_sample": 2,
+    "source_features_bbox_overlap_sample_attributes": [
+      {
+        "name_ch": "",
+        "name_en": "",
+        "feature": "inferred",
+        "age": "Qp1+2",
+        "age_desc": "middle–early Pleistocene",
+        "ref": "UAFS:Guangzhou",
+        "src_feature_index": 3534,
+        "has_vertex_inside_sample_bbox": false
+      },
+      {
+        "name_ch": "泥湾门断裂",
+        "name_en": "Niwanmen fault",
+        "feature": "inferred",
+        "age": "Qp2",
+        "age_desc": "middle–early Pleistocene",
+        "ref": "UAFS:Guangzhou",
+        "src_feature_index": 5907,
+        "has_vertex_inside_sample_bbox": true
+      }
+    ],
+    "fault_vertex_inside_sample": [
+      {
+        "name_ch": "泥湾门断裂",
+        "name_en": "Niwanmen fault",
+        "feature": "inferred",
+        "age": "Qp2",
+        "age_desc": "middle–early Pleistocene",
+        "ref": "UAFS:Guangzhou",
+        "src_feature_index": 5907,
+        "has_vertex_inside_sample_bbox": true
+      }
+    ],
+    "source_gmt_sha256": "7f5871f4af76a8f3cdc9c4190956fc7c33469ed4d05bb103ff68214f51ee7ea8",
+    "source_scale": "1:4,000,000",
+    "title": "Fault lines used for dist_fault_m.tif (CN-faults / CAFD v2023 subset)",
+    "generated_at": "2026-12-20T15:41:32+08:00",
+    "download_date": "2026-12-20",
+    "source": {
+      "dataset": "China Active Faults Database (CAFD) v2023, 1:4,000,000; distributed as CN-faults.gmt by gmt-china/china-geospatial-data v0.4.0 (2024-12-25)",
+      "publisher": "Institute of Geology, China Earthquake Administration (Xu Xiwei team)",
+      "doi": "https://doi.org/10.12031/activefault.china.400.2023.db",
+      "citation": "Wu, X., Xu, X., Yu, G., et al., 2024. The China Active Faults Database (CAFD) and its web system. Earth System Science Data, 16, 3391-3417. https://doi.org/10.5194/essd-16-3391-2024",
+      "url_release": "https://github.com/gmt-china/china-geospatial-data/releases/tag/v0.4.0",
+      "url_docs": "https://docs.gmt-china.org/latest/dataset/CN-faults/",
+      "notes": "gmt-china docs: data from CAFDv2023 (released July 2024 by the Institute of Geology, CEA); original CAFD data access at data.earthquake.cn requires a signed agreement. gmt-china docs/README state research use only; repository has no explicit SPDX license."
+    },
+    "source_crs": "WGS84 (EPSG:4326) long/lat in GMT file; treated as CGCS2000 geographic (EPSG:4490) for projection",
+    "target_crs": "EPSG:4526 CGCS2000 / 3-degree Gauss-Kruger zone 38",
+    "sample_bbox_wgs84": {
+      "W": 113.2333333,
+      "S": 22.1833333,
+      "E": 113.3166667,
+      "N": 22.2666667
+    },
+    "fault_lines_file": "fault_lines.shp",
+    "clip_buffer_m_around_grid": 30000,
+    "faults_in_delivered_shapefile": 18,
+    "fault_names_in_buffer": [
+      "五桂山北麓断裂",
+      "外海—新会断裂",
+      "泥湾门断裂",
+      "淇澳—桂山断裂",
+      "潮安-普宁断裂",
+      "西江断裂",
+      "银洲湖断裂"
+    ],
+    "faults_without_any_text_attribute_in_buffer": 7,
+    "distance_raster": "dist_fault_m.tif",
+    "distance_method": {
+      "tool": "ArcGIS 10.8 Spatial Analyst arcpy.sa.EucDistance (planar Euclidean distance)",
+      "maximum_distance_m": 100000,
+      "cell_size_m": 30,
+      "measurement": "distance from each cell centre to nearest clipped fault polyline; extent and snapRaster = units.tif",
+      "note": "ArcGIS 10.8 EucDistance argument order is (source, maximum_distance, cell_size, ...); 100 km cap is far above observed maximum (7.23 km), so values are not capped inside the grid."
+    },
+    "distance_stats_m": {
+      "full_grid": {
+        "n": 89879,
+        "min_m": 0.0,
+        "max_m": 7231.494,
+        "mean_m": 2350.877,
+        "std_m": 1623.761,
+        "p10_m": 390.0,
+        "p25_m": 993.177,
+        "median_m": 2119.835,
+        "p75_m": 3434.705,
+        "p90_m": 4699.517
+      },
+      "valid_slope_unit_cells": {
+        "n": 39475,
+        "min_m": 84.853,
+        "max_m": 7164.412,
+        "mean_m": 3225.936,
+        "std_m": 1578.5,
+        "p10_m": 1154.123,
+        "p25_m": 1878.297,
+        "median_m": 3193.133,
+        "p75_m": 4387.186,
+        "p90_m": 5433.893
+      },
+      "unit_mean_range_m": [
+        190.16,
+        6969.26
+      ],
+      "unit_min_range_m": [
+        84.85,
+        6775.29
+      ]
+    },
+    "notes": [
+      "The sample is crossed by the inferred Niwanmen fault (泥湾门断裂, Qp2, middle-early Pleistocene, UAFS:Guangzhou); minimum distance is 0 in the full grid (293 cells), 84.85 m in valid slope-unit cells because the fault trace mostly falls outside the v1 slope-unit mask.",
+      "CAFD 1:4M is a national-scale active-fault compilation. Location is generalized; only a subset of faults is represented. Do not interpret the 30 m distance raster as a high-resolution local fault survey.",
+      "The 30 km buffer clip does not affect nearest-distance values inside the sample because every sample cell is within 7.24 km of a fault in the buffer."
+    ]
+  },
+  "evidence_summary": {
+    "generated_at": "2026-12-20T15:41:32+08:00",
+    "study_area": {
+      "W": 113.2333333,
+      "S": 22.1833333,
+      "E": 113.3166667,
+      "N": 22.2666667,
+      "name": "珠海市斗门区黄杨山一带（v2 样区）"
+    },
+    "grid": {
+      "rows": 311,
+      "cols": 289,
+      "cell_m": 30.0,
+      "crs_epsg": 4526,
+      "crs_name": "CGCS2000_3_Degree_GK_Zone_38",
+      "extent": {
+        "xmin": 38420918.41321097,
+        "ymin": 2454214.8199409223,
+        "xmax": 38429588.41321097,
+        "ymax": 2463544.8199409223
+      },
+      "tfw_center": {
+        "x": 38420933.41321097,
+        "y": 2463529.8199409223
+      }
+    },
+    "denominators": {
+      "full_cells": 89879,
+      "full_area_km2": 80.8911,
+      "unit_cells": 39475,
+      "unit_area_km2": 35.5275,
+      "n_units": 439
+    },
+    "lith_raw": {
+      "classes_present": [
+        1,
+        3
+      ],
+      "full": {
+        "1": {
+          "n_full": 80647,
+          "area_km2_full": 72.5823,
+          "pct_full_grid": 89.728,
+          "n_units": 37197,
+          "area_km2_units": 33.4773,
+          "pct_units": 94.229
+        },
+        "2": {
+          "n_full": 0,
+          "area_km2_full": 0.0,
+          "pct_full_grid": 0.0,
+          "n_units": 0,
+          "area_km2_units": 0.0,
+          "pct_units": 0.0
+        },
+        "3": {
+          "n_full": 9232,
+          "area_km2_full": 8.3088,
+          "pct_full_grid": 10.272,
+          "n_units": 2278,
+          "area_km2_units": 2.0502,
+          "pct_units": 5.771
+        }
+      },
+      "units": {
+        "1": {
+          "n": 37197,
+          "pct_units": 94.229
+        },
+        "2": {
+          "n": 0,
+          "pct_units": 0.0
+        },
+        "3": {
+          "n": 2278,
+          "pct_units": 5.771
+        }
+      }
+    },
+    "lith_group": {
+      "classes_present": [
+        1,
+        3
+      ],
+      "full": {
+        "1": {
+          "name_zh": "侵入岩（未分岩性，工程性质未定）",
+          "n_full": 80647,
+          "area_km2_full": 72.5823,
+          "pct_full_grid": 89.728,
+          "n_units": 37197,
+          "area_km2_units": 33.4773,
+          "pct_units": 94.229
+        },
+        "2": {
+          "name_zh": "第四系松散堆积物（未分）",
+          "n_full": 0,
+          "area_km2_full": 0.0,
+          "pct_full_grid": 0.0,
+          "n_units": 0,
+          "area_km2_units": 0.0,
+          "pct_units": 0.0
+        },
+        "3": {
+          "name_zh": "地表水体（非岩性）",
+          "n_full": 9232,
+          "area_km2_full": 8.3088,
+          "pct_full_grid": 10.272,
+          "n_units": 2278,
+          "area_km2_units": 2.0502,
+          "pct_units": 5.771
+        }
+      }
+    },
+    "lith_variation": {
+      "n_units": 439,
+      "n_units_all_intrusive": 415,
+      "n_units_partial_water": 3,
+      "n_units_all_water": 21,
+      "uids_all_water": [
+        6,
+        7,
+        10,
+        351,
+        352,
+        353,
+        354,
+        373,
+        374,
+        379,
+        380,
+        397,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        422,
+        431,
+        436
+      ],
+      "uids_partial_water": [
+        387,
+        430,
+        439
+      ],
+      "partial_water_units": [
+        {
+          "uid": 387,
+          "share_water_pct": 81.34,
+          "n_cells": 284
+        },
+        {
+          "uid": 430,
+          "share_water_pct": 77.56,
+          "n_cells": 205
+        },
+        {
+          "uid": 439,
+          "share_water_pct": 5.05,
+          "n_cells": 218
+        }
+      ],
+      "all_water_units_elev_max_range_m": [
+        61.39,
+        185.22
+      ],
+      "all_water_units_elev_min_range_m": [
+        2.07,
+        66.25
+      ],
+      "all_water_units_forest_frac_max": 1.0,
+      "n_all_water_units_with_elev_max_gt_50m": 21,
+      "distinct_nonwater_rock_groups": 1,
+      "note": "After treating H2O as a non-lithology / suspect label, all slope-unit cells are the single intrusive class; no lithological contrast for v2."
+    },
+    "fault_distance_m": {
+      "full_grid": {
+        "n": 89879,
+        "min_m": 0.0,
+        "max_m": 7231.494,
+        "mean_m": 2350.877,
+        "std_m": 1623.761,
+        "p10_m": 390.0,
+        "p25_m": 993.177,
+        "median_m": 2119.835,
+        "p75_m": 3434.705,
+        "p90_m": 4699.517
+      },
+      "unit_cells": {
+        "n": 39475,
+        "min_m": 84.853,
+        "max_m": 7164.412,
+        "mean_m": 3225.936,
+        "std_m": 1578.5,
+        "p10_m": 1154.123,
+        "p25_m": 1878.297,
+        "median_m": 3193.133,
+        "p75_m": 4387.186,
+        "p90_m": 5433.893
+      },
+      "dist_eq_zero_cells_full": 293,
+      "dist_eq_zero_cells_units": 0,
+      "unit_mean_range_m": [
+        190.16,
+        6969.26
+      ],
+      "unit_min_range_m": [
+        84.85,
+        6775.29
+      ],
+      "unit_max_range_m": [
+        366.2,
+        7164.41
+      ],
+      "unit_mean_median_m": 3125.85,
+      "unit_min_median_m": 2951.61
+    },
+    "checks": {
+      "same_shape_as_units": true,
+      "meta_rows_cols_311x289": true,
+      "meta_epsg_4526": true,
+      "tfw_identical_to_units_tfw": true,
+      "tfw_max_abs_diff": 0.0,
+      "extent_matches_meta": true,
+      "dtypes_int32_int32_float32": true,
+      "prj_4526_lith_raw": true,
+      "prj_4526_lith_group": true,
+      "prj_4526_dist_fault_m": true,
+      "lith_no_nodata_cells": true,
+      "dist_finite_nonnegative": true,
+      "units_zero_cells": 50404,
+      "units_valid_cells": 39475,
+      "units_n_ids": 439,
+      "units_ids_1_to_439": true,
+      "units_zero_cells_expected_50404": true,
+      "units_valid_cells_expected_39475": true,
+      "arcpy_run_info_agrees": true,
+      "units_csv_sum_area_matches_cells": true,
+      "units_csv_per_unit_area_matches_cells": true
+    }
+  },
+  "recommendations": {
+    "engineering_geology_group_lithology": {
+      "use_in_v2": false,
+      "reason": "Only one rock class (intrusive, undifferentiated) covers 94.23% of valid slope-unit cells; the only other class (H2O, 5.77%) is non-lithology and is contradicted by high-elevation forested units, likely a 1:5M generalization artefact. No engineering-property contrast exists inside the 439 slope units.",
+      "detail": "Do not use lith_group.tif/lith_raw.tif as a v2 susceptibility factor. Keep them as evidence only. The source is 1:5M and TYPE does not separate granite/sandstone/shale or strength; the raster cannot support an engineering-geology rock-group factor."
+    },
+    "fault_distance": {
+      "use_in_v2": true,
+      "confidence": "low-to-moderate (coarse national-scale, inferred fault trace; spatial contrast is real)",
+      "reason": "Distance varies 84.85-7,164.41 m across valid slope-unit cells (mean 3,225.94 m); the inferred Niwanmen fault crosses the sample. Suitable as a coarse regional fault-proximity candidate, with clear limitations in report and not as a precise local active-fault dataset.",
+      "detail": "Prefer a coarse classification or rank-normalisation with sensitivity checks; describe as 'distance to CAFD v2023 1:4M mapped fault'. Do not present it as a site-specific fault survey."
+    }
+  },
+  "files": [
+    {
+      "path": "lith_raw.tif",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\lith_raw.tif",
+      "kind": "raster",
+      "role": "candidate_lithology_raw",
+      "bytes": 17384,
+      "sha256": "20e351ccac6f30e6c5198cbbc45f34fe7203a5310033e3f8387eb2023abd606f",
+      "rows": 311,
+      "cols": 289,
+      "cell_size_m": 30.0,
+      "crs_epsg": 4526,
+      "crs_name": "CGCS2000_3_Degree_GK_Zone_38",
+      "extent": {
+        "xmin": 38420918.41321097,
+        "ymin": 2454214.8199409223,
+        "xmax": 38429588.41321097,
+        "ymax": 2463544.8199409223
+      },
+      "dtype": "int32",
+      "nodata": -9999,
+      "nodata_cells": 0,
+      "sidecars": [
+        "lith_raw.tfw",
+        "lith_raw.prj"
+      ],
+      "value_range": [
+        1,
+        3
+      ],
+      "classes": [
+        {
+          "code": 1,
+          "raw_key": "i|JK",
+          "lithology_zh": "侵入岩（未分岩性）",
+          "lithology_en": "Intrusive igneous rock (undivided)"
+        },
+        {
+          "code": 2,
+          "raw_key": "(blank)|Q",
+          "lithology_zh": "第四系（未分）",
+          "lithology_en": "Quaternary (undivided)"
+        },
+        {
+          "code": 3,
+          "raw_key": "(blank)|H2O",
+          "lithology_zh": "地表水体",
+          "lithology_en": "Surface water"
+        }
+      ]
+    },
+    {
+      "path": "lith_group.tif",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\lith_group.tif",
+      "kind": "raster",
+      "role": "candidate_lithology_engineering_group",
+      "bytes": 17384,
+      "sha256": "20e351ccac6f30e6c5198cbbc45f34fe7203a5310033e3f8387eb2023abd606f",
+      "rows": 311,
+      "cols": 289,
+      "cell_size_m": 30.0,
+      "crs_epsg": 4526,
+      "crs_name": "CGCS2000_3_Degree_GK_Zone_38",
+      "extent": {
+        "xmin": 38420918.41321097,
+        "ymin": 2454214.8199409223,
+        "xmax": 38429588.41321097,
+        "ymax": 2463544.8199409223
+      },
+      "dtype": "int32",
+      "nodata": -9999,
+      "nodata_cells": 0,
+      "sidecars": [
+        "lith_group.tfw",
+        "lith_group.prj"
+      ],
+      "value_range": [
+        1,
+        3
+      ],
+      "classes": [
+        {
+          "code": 1,
+          "name_zh": "侵入岩（未分岩性，工程性质未定）",
+          "name_en": "Intrusive igneous rock, undivided (engineering properties unknown)",
+          "color": "#c9a27e",
+          "source_codes": "1"
+        },
+        {
+          "code": 2,
+          "name_zh": "第四系松散堆积物（未分）",
+          "name_en": "Quaternary unconsolidated deposits, undivided",
+          "color": "#f2e394",
+          "source_codes": "2"
+        },
+        {
+          "code": 3,
+          "name_zh": "地表水体（非岩性）",
+          "name_en": "Surface water (not a lithology)",
+          "color": "#8ecae6",
+          "source_codes": "3"
+        }
+      ]
+    },
+    {
+      "path": "dist_fault_m.tif",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\dist_fault_m.tif",
+      "kind": "raster",
+      "role": "candidate_fault_distance_m",
+      "bytes": 593514,
+      "sha256": "90b2292a472be80bb38865d881219939b9bf5e1f83015ced507f523d9db84204",
+      "rows": 311,
+      "cols": 289,
+      "cell_size_m": 30.0,
+      "crs_epsg": 4526,
+      "crs_name": "CGCS2000_3_Degree_GK_Zone_38",
+      "extent": {
+        "xmin": 38420918.41321097,
+        "ymin": 2454214.8199409223,
+        "xmax": 38429588.41321097,
+        "ymax": 2463544.8199409223
+      },
+      "dtype": "float32",
+      "nodata": -9999,
+      "nodata_cells": 0,
+      "sidecars": [
+        "dist_fault_m.tfw",
+        "dist_fault_m.prj"
+      ],
+      "statistics": {
+        "n": 89879,
+        "min_m": 0.0,
+        "max_m": 7231.494,
+        "mean_m": 2350.877,
+        "std_m": 1623.761,
+        "p10_m": 390.0,
+        "p25_m": 993.177,
+        "median_m": 2119.835,
+        "p75_m": 3434.705,
+        "p90_m": 4699.517
+      },
+      "style": {
+        "suggested_ramp": [
+          "#fff7bc",
+          "#fec44f",
+          "#d95f0e"
+        ],
+        "note": "continuous metres; no categorical colors"
+      }
+    },
+    {
+      "path": "fault_lines.shp",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\fault_lines.shp",
+      "kind": "vector",
+      "role": "fault_lines_30km_buffer",
+      "bytes": 2356,
+      "sha256": "6fd2dc35b56ba4bf46a23b16a4eaf55500386063924438daa9b3075908020480",
+      "geometry": "polyline",
+      "crs_epsg": 4526,
+      "crs_name": "CGCS2000_3_Degree_GK_Zone_38",
+      "feature_count": 18,
+      "fields": [
+        "Id",
+        "SRC_ID",
+        "NAME_CH",
+        "NAME_EN",
+        "FEAT_EN",
+        "AGE",
+        "REF_SRC"
+      ],
+      "extent": {
+        "xmin": 38390918.4132,
+        "ymin": 2428095.5107347914,
+        "xmax": 38459588.4132,
+        "ymax": 2493544.8199000005
+      },
+      "sidecars": [
+        "fault_lines.shx",
+        "fault_lines.dbf",
+        "fault_lines.prj",
+        "fault_lines.cpg",
+        "fault_lines.sbn",
+        "fault_lines.sbx",
+        "fault_lines.shp.xml"
+      ]
+    },
+    {
+      "path": "lith_classes.csv",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\lith_classes.csv",
+      "kind": "table",
+      "role": "raw_class_table",
+      "bytes": 505,
+      "sha256": "1b5d5c507161998c6084452d2950f993eaa4f39a2e39a887867c89ae0553a793",
+      "rows": 3,
+      "columns": [
+        "code",
+        "raw_key",
+        "TYPE",
+        "GLG",
+        "GEN_GLG",
+        "lithology_zh",
+        "lithology_en",
+        "group_code",
+        "color",
+        "n_cells_full",
+        "area_km2_full",
+        "pct_full_grid",
+        "n_cells_units",
+        "area_km2_units",
+        "pct_units",
+        "present_in_sample"
+      ]
+    },
+    {
+      "path": "lith_group_classes.csv",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\lith_group_classes.csv",
+      "kind": "table",
+      "role": "engineering_group_class_table",
+      "bytes": 1078,
+      "sha256": "9b5f6f864123d0a5de435c195d2984103d348e2719c3857b029fdfce96b2580d",
+      "rows": 3,
+      "columns": [
+        "group_code",
+        "group_name_zh",
+        "group_name_en",
+        "source_raw_codes",
+        "color",
+        "n_cells_full",
+        "area_km2_full",
+        "pct_full_grid",
+        "n_cells_units",
+        "area_km2_units",
+        "pct_units",
+        "present_in_sample",
+        "engineering_note_zh"
+      ]
+    },
+    {
+      "path": "unit_lith.csv",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\unit_lith.csv",
+      "kind": "table",
+      "role": "per_unit_lithology_summary",
+      "bytes": 45976,
+      "sha256": "b2777a78408ffb6af74c379c9dbac64929555feefffc4068289a71860eb3c3cc",
+      "rows": 439,
+      "columns": [
+        "uid",
+        "n_cells",
+        "area_km2",
+        "group_main_code",
+        "group_main_zh",
+        "group_main_pct",
+        "n_group_classes",
+        "n_intrusive",
+        "n_quaternary",
+        "n_water",
+        "share_intrusive_pct",
+        "share_quaternary_pct",
+        "share_water_pct",
+        "raw_main_code",
+        "raw_main_pct",
+        "water_only_flag"
+      ]
+    },
+    {
+      "path": "unit_fault.csv",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\unit_fault.csv",
+      "kind": "table",
+      "role": "per_unit_fault_distance_summary",
+      "bytes": 26994,
+      "sha256": "e31661c4dc3768694d4d78df99acf62fb79f0c631ebf78368ed87b35848b55a5",
+      "rows": 439,
+      "columns": [
+        "uid",
+        "n_cells",
+        "fault_min_m",
+        "fault_mean_m",
+        "fault_median_m",
+        "fault_max_m",
+        "fault_std_m",
+        "fault_p10_m",
+        "fault_p90_m"
+      ]
+    },
+    {
+      "path": "fault_meta.json",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\fault_meta.json",
+      "kind": "metadata",
+      "role": "fault_metadata",
+      "bytes": 5075,
+      "sha256": "e4a511a3b4ff4c09b284deb1160eb5c1198ff966cc207fd2a99f39635fa6e8a8"
+    },
+    {
+      "path": "stats_summary.json",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\stats_summary.json",
+      "kind": "metadata",
+      "role": "statistics_summary",
+      "bytes": 5615,
+      "sha256": "93502d99ba36ae3b5d1e0c1fc3555881b2d28229e332785f0143b434fad0e468"
+    },
+    {
+      "path": "geo_data_report.md",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\geo_data_report.md",
+      "kind": "report",
+      "role": "report",
+      "bytes": 28762,
+      "sha256": "0d1f1398dfa88a7d0bcb47b547cbb04a347bb7dc973e2ec6db574cf44da2132c"
+    },
+    {
+      "path": "qa_arcpy.json",
+      "abs_path": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\_work\\v2\\geo\\qa_arcpy.json",
+      "kind": "qa",
+      "role": "arcgis_verification_metadata",
+      "bytes": 4405,
+      "sha256": "87357351492dd3e08a0e36ad1d84000f6c9a6400531954d181b9f4d17dc499be"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/00_download.ps1",
+      "role": "download gmt-china v0.4.0 zip, verify sha256, extract, stage units.tif"
+    },
+    {
+      "path": "scripts/01_make_vectors_and_rasters.py",
+      "role": "ArcGIS 10.8 / Python 2.7: parse GMT, project, clip, rasterize, Euclidean distance"
+    },
+    {
+      "path": "scripts/probe_gmt.py",
+      "role": "GMT parser/bbox helper imported by 02_stats_and_qa.py"
+    },
+    {
+      "path": "scripts/probe_results.py",
+      "role": "optional ArcPy diagnostics: polygon intersection areas and clipped fault listing"
+    },
+    {
+      "path": "scripts/02_stats_and_qa.py",
+      "role": "Python 3.12: QA, class/unit statistics, fault metadata, manifest"
+    },
+    {
+      "path": "scripts/03_verify_arcpy.py",
+      "role": "ArcGIS 10.8 / Python 2.7: verify CRS, NoData, shapefile and grid metadata"
+    },
+    {
+      "path": "scripts/run_all.ps1",
+      "role": "re-run the whole pipeline"
+    }
+  ],
+  "source_snapshot_files": [
+    "source/usgs_geo3al_fgdc_metadata.xml",
+    "source/github_release_v0.4.0.json",
+    "source/github_repo_info.json",
+    "source/downloads.sha256"
+  ],
+  "notes": [
+    "All new files are confined to _work/v2/geo (plus working copies under C:\\giswork\\v2geo). No tracked repository file was changed.",
+    "Raster cells were produced by PolygonToRaster (CELL_CENTER) and EucDistance with env.extent and env.snapRaster set to units.tif; the final arrays were re-written as plain int32/float32 GeoTIFFs and re-checked.",
+    "See geo_data_report.md for full methods, classification rationale, limitations and improvement attempts."
+  ]
+}

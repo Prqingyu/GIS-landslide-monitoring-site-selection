@@ -4,6 +4,14 @@
 
 当前进度：整套方法已经在 ArcGIS Desktop 10.8 里跑通，并用**珠海市斗门区黄杨山一带**（8.5 km × 9.3 km）当测试样区（demo）验证过一遍——先用公开地形数据划分坡体单元、评价易发性，再沿 D8 流向追溯坡下建成区暴露，归一化加权排序，给出前五坡体的 GNSS 观测遮挡参数。**黄杨山只是验证方法用的样区，不是项目的研究对象**；方法换一个地区也能重跑。
 
+## v2 主方案（2026-12-20 新增，先读）
+
+**先读** [v2_易发性与运动模型_开发与对照报告_2026-12-20.md](v2_易发性与运动模型_开发与对照报告_2026-12-20.md)：4 因子（坡度、距 1:4M 断裂距离、TWI>7 面积占比、真平面曲率）AHP（自构矩阵，λmax=4.0458、CR=0.0170）→ CRITIC → 乘性组合 → A–D 四组路径/行程对照（原始 D8+固定距离；D8+SFLM；多方向+SFLM；多方向+proportional惯性+SFLM）→ 乘性相对监测优先指数 R。最终前五（D_φ25 + S_COMBO_MUL 的 R）：**U297、U249、U275、U274、U353**；新 GNSS 初选 13 点见 `data/v2/out/gnss_v2.csv`。
+
+> **更正（很关键）**：v1 `data/out/runout.csv` 的暴露 E、`rank.csv`、`gnss.csv` 用了 311×290 旧 WC 数组的 `.flat` 跨行错位（旧 E2 231.93 ha = 2577 格×0.09；当前 311×289 WC 对旧 `runout_S2.tif` 掩膜为 630 格=56.70 ha）。旧 E/排名/前五不能再用；v1 的 S 与已保存的 `runout_S2/S3` 掩膜仍可用。v1 文件保留未改；v2 的 A 是按 v1 06 原始规则+正确 WC 的重算对照值。另：`gdb/PLAN` 并非真平面曲率（第4参数只是剖面输出名），v2 另算真平面。详见 v2 报告 §1、§13。
+
+v2 文件：`scripts/v2/`（`16_v2_curvature.py`、`v2_motion.py`、`v2_factors.py`、`v2_ahp.py`、`v2_models.py`、`v2_risk.py`、`v2_ahp_sensitivity.py`、`v2_motion_sensitivity.py`、`v2_case_study.py`、`v2_gnss.py`、`v2_inertia_check.py`、`v2_figs.py`）；输出 `data/v2/out/` 与 `figs/v2_01`–`v2_06`；来源附录 `v2_文献核实_2026-12-20.md`、`v2_地质数据补查_2026-12-20.md`（`data/v2/geo/` 只收入小体积单元汇总，不收入 geo3al/CN-faults 栅格或 shp）。重跑顺序见报告 §7.2。
+
 ## 先看哪份
 
 | 文件 | 作用 |
@@ -84,8 +92,10 @@
 
 原始数据（`data/raw/`）与派生库（`data/work/`）不入库，按 `成果说明` 第 4 节重新下载/重算；`data/out/npy`、`data/out/vec` 是绘图中间件，同样不入库。
 
+**v2 复现**：工作目录同上。先 `C:\Python27\ArcGIS10.8\python.exe scripts\v2\16_v2_curvature.py`（以后可跳过，若 `data/work/v2/plan_curv.tif` 已存在），再用内置 Python 3.12 依次 `scripts\v2\v2_factors.py` → `v2_ahp.py` → `v2_models.py` → `v2_risk.py` → `v2_ahp_sensitivity.py` → `v2_motion_sensitivity.py` → `v2_case_study.py` → `v2_gnss.py` → `v2_inertia_check.py` → `v2_figs.py`。完整命令/输出表/参数依据见 v2 报告 §7。v2 依赖 `data/v2/geo/unit_fault.csv` 等单元汇总表；它已随仓库保留（仅课程内部使用，许可提醒见报告 §2.1）。
+
 ## 许可
 
 [LICENSE](LICENSE) — **GNU Affero General Public License v3.0（AGPL-3.0）**。在 OSI 认可的开源许可证里，这是对使用者约束最强的一种：分发或通过网络提供服务时都要以同一许可证公开全部衍生源码。
 
-课程说明文档、往届参考资料等第三方材料版权归原作者，不在 AGPL-3.0 的授权范围内（`参考资料-请勿外传/` 未入库）；源数据（Copernicus GLO-30、ESA WorldCover、OpenStreetMap）按各自的许可使用，也未随仓库分发（见 `.gitignore`）。
+课程说明文档、往届参考资料等第三方材料版权归原作者，不在 AGPL-3.0 的授权范围内（`参考资料-请勿外传/` 未入库）；源数据（Copernicus GLO-30、ESA WorldCover、OpenStreetMap）按各自的许可使用，也未随仓库分发（见 `.gitignore`）。v2 使用的 USGS geo3al 与 CAFD v2023 只作课程内部科研用途；它们的栅格/断层 shp 未入库，`data/v2/geo/` 仅保留单元级汇总表。

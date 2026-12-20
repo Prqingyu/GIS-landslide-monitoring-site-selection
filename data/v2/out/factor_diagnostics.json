@@ -1,0 +1,24 @@
+{
+  "n_units": 439,
+  "n_cells_total": 39475,
+  "n_sources_slope25": 13237,
+  "corr": {
+    "slope_relief5": 0.9827,
+    "slope_relief3": 0.9863,
+    "slope_steep": 0.8964,
+    "slope_twi_mean": -0.7694,
+    "twi_mean_p90": 0.8416,
+    "twi_mean_frac70": 0.9205,
+    "plan_vs_v1curv": 0.5341,
+    "plan_vs_profile": 0.3753,
+    "forest_frac_built_frac": -0.7988
+  },
+  "share_forest_gt90": 0.7312,
+  "share_built_eq0": 0.7859,
+  "plan_curv_range": [
+    -0.3007,
+    0.439
+  ],
+  "relief3_mean_mean": 29.96,
+  "relief5_mean_mean": 56.08
+}

@@ -1,0 +1,4 @@
+group_code,group_name_zh,group_name_en,source_raw_codes,color,n_cells_full,area_km2_full,pct_full_grid,n_cells_units,area_km2_units,pct_units,present_in_sample,engineering_note_zh
+1,侵入岩（未分岩性，工程性质未定）,"Intrusive igneous rock, undivided (engineering properties unknown)",1,#c9a27e,80647,72.5823,89.728,37197,33.4773,94.229,yes,TYPE=i（USGS 元数据：酸/中/基性侵入岩已合并，未给矿物成分、风化程度或强度）；不能据此直接定为花岗岩或坚硬岩组。
+2,第四系松散堆积物（未分）,"Quaternary unconsolidated deposits, undivided",2,#f2e394,0,0.0,0.0,0,0.0,0.0,no,TYPE 空、GLG=Q；原图只给第四系未分，未给成因/粒度/强度。本样区 0 个像元。
+3,地表水体（非岩性）,Surface water (not a lithology),3,#8ecae6,9232,8.3088,10.272,2278,2.0502,5.771,yes,TYPE 空、GLG=H2O；不是工程地质岩组。24 个含 H2O 的坡体单元中 21 个全为水体，但这些单元的 elev_max 达 61.39–185.22 m、林地常见，疑为 1:5M 图的海岸/水体界线粗化位移。

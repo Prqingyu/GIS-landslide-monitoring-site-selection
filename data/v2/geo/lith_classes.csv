@@ -1,0 +1,4 @@
+code,raw_key,TYPE,GLG,GEN_GLG,lithology_zh,lithology_en,group_code,color,n_cells_full,area_km2_full,pct_full_grid,n_cells_units,area_km2_units,pct_units,present_in_sample
+1,i|JK,i,JK,KJ,侵入岩（未分岩性）,Intrusive igneous rock (undivided),1,#c9a27e,80647,72.5823,89.728,37197,33.4773,94.229,yes
+2,(blank)|Q,,Q,Q,第四系（未分）,Quaternary (undivided),2,#f2e394,0,0.0,0.0,0,0.0,0.0,no
+3,(blank)|H2O,,H2O,H2O,地表水体,Surface water,3,#8ecae6,9232,8.3088,10.272,2278,2.0502,5.771,yes

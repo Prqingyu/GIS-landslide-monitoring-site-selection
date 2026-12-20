@@ -1,0 +1,24 @@
+{
+  "Vmax15_up0": {
+    "union_cells": 17586,
+    "reach_sum": 25776
+  },
+  "Vmax15_up0.02": {
+    "union_cells": 17586,
+    "reach_sum": 25776
+  },
+  "Vmax20_up0": {
+    "union_cells": 17939,
+    "reach_sum": 27036
+  },
+  "Vmax20_up0.02": {
+    "union_cells": 17943,
+    "reach_sum": 27049
+  },
+  "delta_up_effect_Vmax20": 4,
+  "delta_up_effect_Vmax15": 0,
+  "emax_m": {
+    "Vmax15": 11.47,
+    "Vmax20": 20.39
+  }
+}
