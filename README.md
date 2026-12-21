@@ -12,9 +12,9 @@
 
 v2 文件：`scripts/v2/`（`16_v2_curvature.py`、`v2_motion.py`、`v2_factors.py`、`v2_ahp.py`、`v2_models.py`、`v2_risk.py`、`v2_ahp_sensitivity.py`、`v2_motion_sensitivity.py`、`v2_case_study.py`、`v2_gnss.py`、`v2_inertia_check.py`、`v2_figs.py`）；输出 `data/v2/out/` 与 `figs/v2_01`–`v2_06`；来源附录 `v2_文献核实_2026-12-20.md`、`v2_地质数据补查_2026-12-20.md`（`data/v2/geo/` 只收入小体积单元汇总，不收入 geo3al/CN-faults 栅格或 shp）。重跑顺序见报告 §7.2。
 
-## 分层推进：Stage 1 静态风险 → Stage 2 物理运动 → Stage 3 综合风险分（2026-12-21）
+## 分层推进：四层全部跑通（Stage 1 静态风险 → Stage 2 物理运动/箭头 → Stage 3 综合风险分 → Stage 4 GNSS 可用区）
 
-按“先风险图层 → 再物理模拟运动层 → 再综合风险分 → 最后 GNSS 监测点可用区层”的顺序推进，不提前做最后一层。**现在已完成三层：静态易发 S、D_phi25 物理模拟到达/暴露，以及由二者合成的综合风险分 R；GNSS 可用区层还没有做。**
+按“先风险图层 → 再物理模拟运动层 → 再综合风险分 → 最后 GNSS 监测点可用区层”的顺序逐层推进并分别实拍、独立校验。**四层现在都已落盘；Stage 4 是 GNSS 初选可用区，不是建站批准或最终监测网。**
 
 ### Stage 1：静态易发风险 S（已完成）
 - 图层本体与字段说明：[layers/risk/README.md](layers/risk/README.md)；数据：`layers/risk/v2_risk_units.shp`、`layers/risk/v2_risk_static_30m.tif`、调色板显示栅格 `layers/risk/v2_risk_display.tif`、工程 `layers/risk/v2_risk_layer.mxd`。
@@ -33,6 +33,13 @@ v2 文件：`scripts/v2/`（`16_v2_curvature.py`、`v2_motion.py`、`v2_factors.
 - 成图预览（连续 magma-like 色带：深靛紫低 → 紫红 → 珊瑚橙 → 亮金高，仅正暴露单元着色；大色带 + 前五列表/编号）：[layers/composite/v2_composite_layer_preview.png](layers/composite/v2_composite_layer_preview.png)。
 - 自动操作实拍与校验：[runs/stage3_composite_2026-12-21/README.md](automation/runs/stage3_composite_2026-12-21/README.md)、[实拍总览](automation/runs/stage3_composite_2026-12-21/evidence_board.png)，独立校验 64/64 通过。
 - 自动化与截图工具链：[automation/README.md](automation/README.md)（`cua/kit.mjs`、`cua/stage1_risk.mjs`、`cua/stage2_motion.mjs`、`cua/stage3_composite.mjs`、`bin/capture.py` 等）。
+
+### Stage 4：GNSS 监测点可用区层（已完成，初选级）
+- 可用区说明、公式口径与未测项：[layers/gnss/README.md](layers/gnss/README.md)。范围：只筛 Stage 3 的 23 个 `R>0` 坡体（2,197 格）；先按 30 m DEM 36 方位/600 m/+2 m 双线性射线要求遮挡≤15°、坡度 10–28°、非建成/水体，再以建成区/永久水体格心距离 ≥200 m 作为代理缓冲分出 **A 优先可用区 44 格 3.96 ha**（缓冲通过）与 **B 条件可用区 108 格 9.72 ha**（近缓冲须现场核），合计 **152 格 13.68 ha、38 个连续区块**。
+- 文件：`layers/gnss/v2_gnss_usable_class_30m.tif`（0/1/2）、`v2_gnss_occlusion_deg_30m.tif`、`v2_gnss_usable_zones.shp`、`v2_gnss_usable_cells.shp`、`v2_gnss_recommended_points.shp`（前五坡体各 1 个推荐核查点：U297 A 7.73°、U249 B 7.56°、U275 B 0.00°、U274 B 0.73°、U353 A 9.33°）、`v2_gnss_display.tif`、`v2_gnss_layer.mxd`。
+- 成图预览（绿色 A / 金色 B，白色晕圈仅助定位不计面积；深紫为综合风险正单元、深边为前五）：[layers/gnss/v2_gnss_layer_preview.png](layers/gnss/v2_gnss_layer_preview.png)。
+- 自动操作实拍与校验：[runs/stage4_gnss_2026-12-21/README.md](automation/runs/stage4_gnss_2026-12-21/README.md)、[实拍总览](automation/runs/stage4_gnss_2026-12-21/evidence_board.png)，独立校验 70/70 通过。
+- 必须一起读的边界：DZ/T 0460-2023 的高压线/微波≥50 m、大功率无线电/电视台>200 m、树冠/建筑高度多路径<0.5 m、24 h 可用率>85%、年沉降<2 mm 等，现有数据无法计算；A/B 仅是可计算口径的踏勘优先级，**必须现场核查，不能当建站审批**。
 
 ## 先看哪份
 

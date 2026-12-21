@@ -1,6 +1,6 @@
-# 自动化操作与截图工具链（Stage 1–3 已运行）
+# 自动化操作与截图工具链（Stage 1–4 已全部运行）
 
-这套工具链在黄杨山样区按顺序做了**静态易发风险图层**（Stage 1）、**物理模拟运动层**（Stage 2）与**综合风险分**（Stage 3），验证了“真实桌面操作 → 中间截图 → 图层落盘 → 独立校验”的整条链路。后续设计院的模型/数据到达时按阶段替换输入；GNSS 可用区还没有做。
+这套工具链在黄杨山样区按顺序做了**静态易发风险图层**（Stage 1）、**物理模拟运动层**（Stage 2，2026-12-21 加运动方向箭头修订）、**综合风险分**（Stage 3）与 **GNSS 监测点可用区层**（Stage 4，初选级），每层都验证了“真实桌面操作 → 中途截图 → 图层落盘 → 独立校验”的整条链路。后续设计院的模型/数据到达时按阶段替换输入。
 
 当前阶段边界：
 
@@ -10,7 +10,7 @@
 | Stage 1 | 静态风险图层：`S_COMBO_MUL` 的 439 个坡体单元风险层 | **已完成**（59/59 校验），产物在 `layers/risk/` |
 | Stage 2 | 物理模拟运动层（D_phi25 SFLM 到达重叠、暴露与行程；2026-12-21 增加暴露坡体运动方向箭头修订） | **已完成**（原版 57/57；箭头修订 48/48），产物在 `layers/motion/` |
 | Stage 3 | 综合风险分（`S_n × E_n`，439 单元中 23 个正分、前五 U297/U249/U275/U274/U353） | **已完成**（64/64 校验），产物在 `layers/composite/` |
-| Stage 4 | GNSS 监测点可用区层（结合前文约束与现场条件） | 待做 |
+| Stage 4 | GNSS 监测点初选可用区层（R>0 的 23 个坡体；遮挡≤15°、坡度10–28°、200m 建成区/水体代理；A 44格+B 108格=152格/13.68ha，38个连续区块，5个推荐核查点） | **已完成（初选级）**（70/70 校验），产物在 `layers/gnss/`；不是建站审批 |
 
 Stage 1 的实际运行记录：[`runs/stage1_risk_2026-12-21/README.md`](runs/stage1_risk_2026-12-21/README.md)、清单 [`manifest.json`](runs/stage1_risk_2026-12-21/manifest.json)、校验 [`validation_report.json`](runs/stage1_risk_2026-12-21/validation_report.json)（59/59 通过）、实拍总览 [`evidence_board.png`](runs/stage1_risk_2026-12-21/evidence_board.png)。图层本体说明见 [`layers/risk/README.md`](../layers/risk/README.md)。
 
@@ -19,6 +19,8 @@ Stage 2 的实际运行记录：[`runs/stage2_motion_2026-12-21/README.md`](runs
 Stage 2 运动方向箭头修订（用户视觉反馈）：[`runs/stage2_motion_arrows_2026-12-21/README.md`](runs/stage2_motion_arrows_2026-12-21/README.md)、校验 [`validation_report.json`](runs/stage2_motion_arrows_2026-12-21/validation_report.json)（48/48 通过）、实拍总览 [`evidence_board.png`](runs/stage2_motion_arrows_2026-12-21/evidence_board.png)。箭头版预览 `layers/motion/v2_motion_layer_preview.png`（无箭头底图 `v2_motion_layer_preview_plain.png` 保留）；箭头数据 `motion_direction_arrows.csv`、`v2_motion_arrows.shp`；ArcMap 箭头版 `v2_motion_display_arrows.tif`、`v2_motion_layer_arrows.mxd`。数值栅格与运动属性未改。
 
 Stage 3 的实际运行记录：[`runs/stage3_composite_2026-12-21/README.md`](runs/stage3_composite_2026-12-21/README.md)、清单 [`manifest.json`](runs/stage3_composite_2026-12-21/manifest.json)、校验 [`validation_report.json`](runs/stage3_composite_2026-12-21/validation_report.json)（64/64 通过）、实拍总览 [`evidence_board.png`](runs/stage3_composite_2026-12-21/evidence_board.png)。图层本体说明见 [`layers/composite/README.md`](../layers/composite/README.md)。
+
+Stage 4 的实际运行记录：[`runs/stage4_gnss_2026-12-21/README.md`](runs/stage4_gnss_2026-12-21/README.md)、清单 [`manifest.json`](runs/stage4_gnss_2026-12-21/manifest.json)、校验 [`validation_report.json`](runs/stage4_gnss_2026-12-21/validation_report.json)（70/70 通过）、实拍总览 [`evidence_board.png`](runs/stage4_gnss_2026-12-21/evidence_board.png)。图层本体说明见 [`layers/gnss/README.md`](../layers/gnss/README.md)。
 
 ## 组成
 
@@ -40,11 +42,16 @@ Stage 3 的实际运行记录：[`runs/stage3_composite_2026-12-21/README.md`](r
 | `bin/build_composite_arcpy.py` | ArcGIS 10.8 / ArcPy：融合 439 面，定义 EPSG:4526，写字段 `uid, area_km2, s_combo, s_norm, e_ha, e_norm, risk_R, risk_score, rank_R, prio_rank, top5`；写空白 `v2_composite_layer.mxd` 壳。 |
 | `bin/verify_stage3.py` | 独立复核 64 项：CUA/截图、从 Stage 1/2 重算 R 并逐单元对齐冻结 v2 的 R/rank、23 个正分/416 个零分、前五与分值、评分栅格逐像元、显示栅格 ColorMap/岩浆调色板低高端点、DBF 独立解析、`.prj`、前两层工程未被改动、MXD 增长与哈希；检查没有加性/其他分数混入、信息声明不含 GNSS。 |
 | `bin/build_composite_report.py` | 生成 Stage 3 的运行 README、深色像素风 `evidence_board.png`、`layers/composite/manifest.json` 与 `layers/composite/README.md`。 |
+| `bin/build_gnss_stage4.py` | Python 3：对 Stage 3 的 23 个 R>0 坡体（2,197 格）用 36 方位/600m/+2m/30m 双线性 DEM 射线算最大遮挡角；坡度10–28°、非 WorldCover 50/80；遮挡≤15°后按距建成区/水体格心≥200m 分 A/B。输出 UInt8 分类 0/1/2、Float32 遮挡栅格、显示调色板（白晕圈仅定位）、预览、可用格/区块/单元统计/推荐点 CSV 与信息 JSON。 |
+| `bin/build_gnss_arcpy.py` | ArcPy：把 152 个可用格写成 30m 方形面 `v2_gnss_usable_cells.shp`、按 zone_id 融合为 38 个连续可用区块 `v2_gnss_usable_zones.shp`、写 5 个推荐核查点 `v2_gnss_recommended_points.shp`（均 EPSG:4526），保存空白 `v2_gnss_layer.mxd`。 |
+| `bin/verify_stage4.py` | 独立复核 70 项：重写射线与距离计算重判 943 候选→152 通过/44A/108B，CSV/分类栅格/遮挡栅格/分区/单元统计/推荐点选择规则一致；三类 shapefile DBF、CRS；显示调色板与晕圈索引；Info 中未测项；CUA 截图与哈希；Stage1–3 工程未被改动。 |
+| `bin/build_gnss_report.py` | 生成 Stage 4 运行 README、深色像素风 `evidence_board.png`、`layers/gnss/README.md` 与 `layers/gnss/manifest.json`。 |
 | `cua/kit.mjs` | 可复用 Operation/Capture 层：单实例启动、等待并关闭迟到的 Getting Started、关闭浮动工具条、Open 对话框、Add Data 对话框、UIA 树读取、RunLog（步骤/事件/截图/校验/清单）。 |
 | `cua/stage1_risk.mjs` | 第一阶段场景：启动 ArcMap → 打开空白工程（截 01）→ Add Data（截 02 对话框）→ 确认，风险色带渲染（截 03）→ 保存工程（截 04）→ 写 `manifest.json`。 |
 | `cua/stage2_motion.mjs` | 第二阶段场景：同一套单实例启动/迟到 Getting Started 处置，打开空白运动工程（截 01）→ Add Data 填 `v2_motion_display.tif`（截 02）→ 渲染到达热色带（截 03）→ 保存（截 04）→ 写 Stage 2 的 `manifest.json`。 |
 | `cua/stage2_motion_arrows.mjs` | 第二阶段箭头修订场景：打开空白箭头版工程（截 01）→ Add Data 填 `v2_motion_display_arrows.tif`（截 02）→ 到达热色带+方向箭头渲染（截 03）→ 保存（截 04）→ 写箭头修订 manifest。 |
 | `cua/stage3_composite.mjs` | 第三阶段场景：单实例 ArcMap，打开空白综合工程（截 01）→ Add Data 填 `v2_composite_display.tif`（截 02）→ 岩浆色带综合分渲染（截 03）→ 保存（截 04）→ 写 Stage 3 的 `manifest.json`。 |
+| `cua/stage4_gnss.mjs` | 第四阶段场景：打开空白 GNSS 工程（截 01）→ Add Data 填 `v2_gnss_display.tif`（截 02）→ 可用区层渲染（截 03）→ 保存（截 04）→ 写 Stage 4 的 `manifest.json`。 |
 | `bin/capture.py` | DPI 感知、临时隐藏 DSH/桌宠覆盖窗、把目标窗口置前、抓 3840×2160 桌面并裁窗口，检查非空白、写 SHA-256。 |
 
 ## 重跑 Stage 1
@@ -144,6 +151,35 @@ await runStage3Composite(cua, {runId: 'stage3_composite_2026-12-21'});
 
 综合风险分 = `100 × min-max(S_COMBO_MUL) × (E_ha/1.08)`；23 个正分、416 个零分；主值栅格 `v2_composite_score_30m.tif`（Float32，单元外 -9999），面 `v2_composite_units.shp`，显示 `v2_composite_display.tif`（深靛紫→紫红→珊瑚橙→亮金，仅正暴露单元着色）。前五 U297 42.19、U249 32.80、U275 29.93、U274 26.52、U353 23.15；与冻结 v2 的 `v2_final_rank.csv` 一致（`rank_R`、`priority_rank` 全等）。这不是概率、不是最终站址。
 
+## 重跑 Stage 4
+
+Stage 4 读取已通过验证的 `layers/composite/composite_unit_attributes.csv`、30 m DEM/slope/WorldCover，在 23 个 R>0 坡体内筛选。规则和边界见 [`layers/gnss/README.md`](../layers/gnss/README.md)：地形遮挡≤15°、坡度10–28°、非 WorldCover 50/80；A 另需距建成区与永久水体格心均≥200m；B 为地形通过但缓冲不足。未测项（高压线/微波/无线电、树冠多路径、24h 可用率、沉降）全部留给现场核查，A/B 不是审批结论。
+
+```powershell
+cd "C:\Users\sango\Desktop\地理信息系统\小组大作业"
+$py3 = "C:\Users\sango\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
+& $py3 automation\bin\build_gnss_stage4.py
+& C:\Python27\ArcGIS10.8\python.exe automation\bin\build_gnss_arcpy.py
+```
+
+先关闭已有 ArcMap，然后在 `cua_run_code` 中：
+
+```js
+const {pathToFileURL} = await import('node:url');
+const {runStage4Gnss} = await import(pathToFileURL(
+  'C:/Users/sango/Desktop/地理信息系统/小组大作业/automation/cua/stage4_gnss.mjs').href);
+await runStage4Gnss(cua, {runId: 'stage4_gnss_2026-12-21'});
+```
+
+再验证并生成报告：
+
+```powershell
+& $py3 automation\bin\verify_stage4.py --run stage4_gnss_2026-12-21
+& $py3 automation\bin\build_gnss_report.py --run stage4_gnss_2026-12-21
+```
+
+本层交付：分类 `v2_gnss_usable_class_30m.tif`（0 不适宜/范围外，1 B 条件，2 A 优先）；遮挡角 `v2_gnss_occlusion_deg_30m.tif`；152 个可用格面、38 个连续区块面、5 个推荐核查点；工程 `v2_gnss_layer.mxd`、显示 `v2_gnss_display.tif`（绿 A / 金 B，白晕圈仅定位不计面积）与预览 `v2_gnss_layer_preview.png`。`build_gnss_arcpy.py` 才建矢量与空工程壳；重跑后需重新 CUA 保存。
+
 ## 操作与截图的经验规则
 
 1. **ArcMap 工具对话框的 UIA 树极慢/会挂**（`getAccessibilityTree` 曾让模态窗 60 秒无响应）。常规主窗口、文件对话框、Add Data 对话框用 UIA 语义动作即可；工具参数窗和渲染结果用**截图与坐标/键盘**，不要在 ArcGIS 工具参数对话框上整树读取。
@@ -161,11 +197,12 @@ Stage 1 的接口先冻结：
 
 - 输入值表：439 行（`uid`、`s_ahp`、`s_critic`、`s_combo`）及单元面积。新数据到达时替换 `data/v2/out/v2_final_rank.csv`/`units_v2.csv` 的对应列，或在 `build_risk_stage1.py` 中换数据位置，保留 `uid` 与 `s_combo` 字段。
 - Stage 2 运动层已落盘：439 个单元的 `motion_unit_attributes.csv` / `v2_motion_units.shp`（`e_ha`、`reach_cel` 等，不含 S）和格网 `v2_motion_reach_count_30m.tif`（UInt16 1–12）、`v2_motion_meandist_30m.tif`（Float32，未到达 -9999）。**不要把 `v2_motion_display*.tif` 当数值输入**。方向箭头是 23 个暴露坡体的净方向汇总（`motion_direction_arrows.csv`；`v2_motion_arrows.shp` 为真线段），不是数值流场，也不能定量测距；设计院若给来更真实的流向/流场，可替换这些箭头与质心定义。
-- Stage 3 综合风险分已落盘（`layers/composite/`）：`composite_unit_attributes.csv` / `v2_composite_units.shp` 含 `s_combo, s_norm, e_ha, e_norm, risk_R, risk_score, rank_R, prio_rank, top5`，另有 `v2_composite_score_30m.tif`（Float32，E=0 单元为 0，单元外 -9999）。Stage 4 的 GNSS 可用区应读本层 `risk_score`/`risk_R`/`top5` 与 `v2_motion_units.shp` 的 E/到达栅格，再结合 DZ/T 0460-2023、前文 15°/50 m 的筛选口径（只作量级参考，非编码停机律）、地形/遮挡与建成区条件；不要直接在综合分上再乘 S/E（会重复计权）。
+- Stage 3 综合风险分已落盘（`layers/composite/`）：`composite_unit_attributes.csv` / `v2_composite_units.shp` 含 `s_combo, s_norm, e_ha, e_norm, risk_R, risk_score, rank_R, prio_rank, top5`，另有 `v2_composite_score_30m.tif`（Float32，E=0 单元为 0，单元外 -9999）。Stage 4 已读本层 `risk_R>0` 的 23 个坡体并落盘 GNSS 初选可用区，不要直接在综合分上再乘 S/E（会重复计权）。
+- Stage 4 GNSS 可用区层（`layers/gnss/`）：`v2_gnss_usable_class_30m.tif`（0/1/2）、`v2_gnss_occlusion_deg_30m.tif`、`v2_gnss_usable_zones.shp`、`v2_gnss_usable_cells.shp`、`v2_gnss_recommended_points.shp`（均 EPSG:4526）与显示/工程。设计院若提供高精度 DEM/DSM、建筑/树冠高度、高压线、微波/无线电发射塔、土地权属或现场观测数据，可替换/补充条件重算 A/B 与推荐点；保留字段 `uid, zone_id, tier, occ_deg, slope_deg, db_m, dw_m, risk_sc, prio_rank`。
 - 设计院若提供独立模型：按其输入准备中间表/栅格，给 `capture.py` 和 `RunLog` 同样的“步骤 → 截图 → 校验 → 清单”约束；新增场景放 `automation/cua/stageN_*.mjs`，不要覆写 Stage 1–3 的产物。
 
 ## 当前边界与没有做
 
-- 已完成 Stage 1 静态易发 S、Stage 2 物理运动/暴露与 Stage 3 综合风险分 R；**没有** GNSS 可用区层、可用区筛选阈值或最终站址。Stage 1 的 `S` 不是概率，Stage 2 的到达来源数不是概率，Stage 3 的 R 是相对监测优先指数（0–100 显示分最大 42.19），都还不是最终站址结论。
+- 四层（Stage 1 静态易发、Stage 2 运动/暴露与方向箭头、Stage 3 综合风险分、Stage 4 GNSS 初选可用区）都已落盘、可重跑、有 CUA 截图/清单与独立验证。Stage 4 只是现有数据下的可计算筛选：**不是建站批准或最终监测网**，高压线/微波/无线电、树冠多路径、24h 可用率>85%、多路径<0.5m、沉降<2mm、权属/供电通信等未测，须现场核查。没有设计院正式数据/模型，当前是黄杨山研究样区的冻结 v2 + 四阶段 CUA 链路。
 - 没有替换设计院数据/模型；样本仍是黄杨山 2026-12-20 的冻结 v2 输出。
 - 没有把 `v2_automation` 做成独立于 DSH 的 exe/MCP 服务；目前 `cua_run_code` 是操作执行器，`kit.mjs` 是库。若需要脱离 DSH 的服务，应先把 UIA 操作层移植为独立进程（注意本机 CUA 的窗口级输入和截屏许可边界）。

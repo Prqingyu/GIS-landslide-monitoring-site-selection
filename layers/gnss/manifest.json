@@ -1,0 +1,302 @@
+{
+  "schema": "dsh-gnss-usable-area/v1",
+  "stage": "stage-4-gnss-monitoring-usable-area-layer",
+  "generated_at": "2026-12-21T10:08:08+08:00",
+  "scope_positive_risk_units": 23,
+  "scope_cells": 2197,
+  "eligible_surface_cells": 943,
+  "counts": {
+    "scope_units": 23,
+    "scope_cells": 2197,
+    "eligible_surface_cells": 943,
+    "terrain_pass_cells": 152,
+    "tierA_cells": 44,
+    "tierB_cells": 108,
+    "usable_cells": 152,
+    "usable_area_ha": 13.68,
+    "tierA_area_ha": 3.96,
+    "tierB_area_ha": 9.72,
+    "zones": 38,
+    "top5_scope_cells": 437,
+    "top5_eligible_cells": 196,
+    "top5_terrain_pass_cells": 55,
+    "top5_tierA_cells": 8,
+    "top5_tierB_cells": 47,
+    "top5_usable_cells": 55,
+    "top5_usable_area_ha": 4.95
+  },
+  "method": {
+    "terrain_ray": {
+      "azimuths": 36,
+      "sight_m": 600,
+      "step_m": 30,
+      "dem": "30 m original DEM, bilinear",
+      "antenna_observe_m": 2.0
+    },
+    "threshold_occlusion_max_deg": 15.0,
+    "slope_deg": [
+      10.0,
+      28.0
+    ],
+    "landcover_exclude_worldcover": [
+      50,
+      80
+    ],
+    "buffer_proxy_m": 200.0,
+    "A_tier_rule": "terrain occlusion<=15 deg AND eligible surface AND dist_built>=200 m AND dist_water>=200 m",
+    "B_tier_rule": "terrain occlusion<=15 deg AND eligible surface AND (dist_built<200 m OR dist_water<200 m)",
+    "tier_names": {
+      "2": "A 优先可用区（地形+代理缓冲通过）",
+      "1": "B 条件可用区（地形通视过，缓冲/冠层待核）",
+      "0": "不可用或不在筛选范围"
+    }
+  },
+  "recommended_points": [
+    {
+      "uid": 297,
+      "priority_rank": 1,
+      "risk_score": 42.1919,
+      "row": 228,
+      "col": 178,
+      "x": "38426273.41",
+      "y": "2456689.82",
+      "slope_deg": 15.42,
+      "wc": 10,
+      "occlusion_deg": 7.73,
+      "dist_built_m": 228.5,
+      "dist_water_m": 240.0,
+      "tier": 2,
+      "recommendation": "A 优先核查"
+    },
+    {
+      "uid": 249,
+      "priority_rank": 2,
+      "risk_score": 32.8037,
+      "row": 176,
+      "col": 40,
+      "x": "38422133.41",
+      "y": "2458249.82",
+      "slope_deg": 13.73,
+      "wc": 10,
+      "occlusion_deg": 7.56,
+      "dist_built_m": 161.6,
+      "dist_water_m": 466.7,
+      "tier": 1,
+      "recommendation": "B 条件核查"
+    },
+    {
+      "uid": 275,
+      "priority_rank": 3,
+      "risk_score": 29.9339,
+      "row": 207,
+      "col": 161,
+      "x": "38425763.41",
+      "y": "2457319.82",
+      "slope_deg": 12.35,
+      "wc": 10,
+      "occlusion_deg": 0.0,
+      "dist_built_m": 108.2,
+      "dist_water_m": 484.7,
+      "tier": 1,
+      "recommendation": "B 条件核查"
+    },
+    {
+      "uid": 274,
+      "priority_rank": 4,
+      "risk_score": 26.5248,
+      "row": 195,
+      "col": 164,
+      "x": "38425853.41",
+      "y": "2457679.82",
+      "slope_deg": 15.04,
+      "wc": 10,
+      "occlusion_deg": 0.73,
+      "dist_built_m": 108.2,
+      "dist_water_m": 284.6,
+      "tier": 1,
+      "recommendation": "B 条件核查"
+    },
+    {
+      "uid": 353,
+      "priority_rank": 5,
+      "risk_score": 23.152,
+      "row": 279,
+      "col": 243,
+      "x": "38428223.41",
+      "y": "2455159.82",
+      "slope_deg": 23.23,
+      "wc": 10,
+      "occlusion_deg": 9.33,
+      "dist_built_m": 324.5,
+      "dist_water_m": 700.4,
+      "tier": 2,
+      "recommendation": "A 优先核查"
+    }
+  ],
+  "contains_GNSS_usable_area": true,
+  "final_station_approval": false,
+  "field_verification_required": [
+    "50 m high-voltage, microwave channel and >200 m radio/TV tower distances: no line/tower data in workspace; must overlay local utility layers and field check.",
+    "Tree canopy height and building-height multipath: 30 m DEM/WorldCover cannot measure canopy or building heights; WC10 tree cover covers most candidate cells; 24h availability>85% and multipath<0.5 m require on-site GNSS observation.",
+    "Geotechnical stability (annual settlement <2 mm), land ownership, power/communication, access, monument design: field survey only.",
+    "WorldCover 50/80 are coarse proxies; small ponds, streams, individual buildings, roads not captured. 30 m ray sampling (10 deg azimuth grid) may miss narrow obstacles."
+  ],
+  "files": [
+    {
+      "file": "v2_gnss_layer_preview.png",
+      "bytes": 726875,
+      "sha256": "31c041a11d08f9bd93d695cc32ba828b0232839239d3acf19f38c86a5db27eac"
+    },
+    {
+      "file": "v2_gnss_display.tif",
+      "bytes": 46607,
+      "sha256": "ce6ddad694a15ef426e5e0c9636d8fbcd9c02490de974fd81f55550e84306f8c"
+    },
+    {
+      "file": "v2_gnss_usable_class_30m.tif",
+      "bytes": 90915,
+      "sha256": "bd61a2c21b83560f8682e6c08121f679b59f6ef4cb66158a0c237c4692f6e8a7"
+    },
+    {
+      "file": "v2_gnss_occlusion_deg_30m.tif",
+      "bytes": 360582,
+      "sha256": "0db507b8f2e26149dff8a38677aaa62be6db16a9a2f418aa84d60adc69b88607"
+    },
+    {
+      "file": "gnss_usable_cells.csv",
+      "bytes": 83022,
+      "sha256": "4821015cd972531ddac29c67f33d1191fda41d19d2f2627d6e00e8ea3c49549e"
+    },
+    {
+      "file": "gnss_zone_cells.csv",
+      "bytes": 16640,
+      "sha256": "fec57112250e73250d71759c091acd285c8d639a3dcff352aa8df937881652bc"
+    },
+    {
+      "file": "gnss_usable_zones.csv",
+      "bytes": 3214,
+      "sha256": "3ed7887fb2fa9754f0c40fe2ff01600b6bd4a8cd879ea1077debd689d0b6f57d"
+    },
+    {
+      "file": "gnss_unit_summary.csv",
+      "bytes": 1984,
+      "sha256": "18ab1f4702e3b6b044004ab8e20003eac30df1bec17646f17cdb91cecd36ba8d"
+    },
+    {
+      "file": "gnss_recommended_points.csv",
+      "bytes": 1256,
+      "sha256": "03a9d85848c7a043eace80e05fa4457f95e6727375ff404e1c5ef4f2926e5eec"
+    },
+    {
+      "file": "v2_gnss_layer_info.json",
+      "bytes": 8207,
+      "sha256": "db46caaeb11b8d5bf81c23b316108e44b5c4951cde1ffa9fd69458e3533a8ded"
+    },
+    {
+      "file": "v2_gnss_layer.mxd",
+      "bytes": 1097728,
+      "sha256": "68d65e4c826d554d11d8105a81e2c7e3002fce85978dc376c824c83548437b41"
+    },
+    {
+      "file": "v2_gnss_usable_cells.shp",
+      "bytes": 20772,
+      "sha256": "1aed7ddf9f08eb79db52eab082a57cc959915259ce650575db87a4dda6483f9d"
+    },
+    {
+      "file": "v2_gnss_usable_cells.shx",
+      "bytes": 1316,
+      "sha256": "0131274bf7f51086cf5835b22b5db65dfb31ab70b0b05ffbe3823dd1972feb24"
+    },
+    {
+      "file": "v2_gnss_usable_cells.dbf",
+      "bytes": 21178,
+      "sha256": "6ad9180b1a85378ab7d12a5400bebe03a2032f0daccaecee0c64b73eee07ca97"
+    },
+    {
+      "file": "v2_gnss_usable_cells.prj",
+      "bytes": 432,
+      "sha256": "1362cb3910f47b2b5b8499a39cbf899ec7e34244bde1f52cdf0f222385746194"
+    },
+    {
+      "file": "v2_gnss_usable_cells.cpg",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "file": "v2_gnss_usable_cells.shp.xml",
+      "bytes": 3672,
+      "sha256": "2162d38d35987e822e2a4294863060c065020ff8c7412ae1b1612fce7c6be2ee"
+    },
+    {
+      "file": "v2_gnss_usable_zones.shp",
+      "bytes": 10236,
+      "sha256": "86580df60b54374ee2076710c7337f080147f0ba00d7ccdec4f9c071c34b443b"
+    },
+    {
+      "file": "v2_gnss_usable_zones.shx",
+      "bytes": 404,
+      "sha256": "fe0e47f83ab198612629c7fbc861c6b5404145bbd40a3c17833f1309728ac66b"
+    },
+    {
+      "file": "v2_gnss_usable_zones.dbf",
+      "bytes": 7220,
+      "sha256": "4ffafb0644ef87ddd3cd63c2ea0a7a32124835da4fcdf60d43254d8eed66a264"
+    },
+    {
+      "file": "v2_gnss_usable_zones.prj",
+      "bytes": 432,
+      "sha256": "1362cb3910f47b2b5b8499a39cbf899ec7e34244bde1f52cdf0f222385746194"
+    },
+    {
+      "file": "v2_gnss_usable_zones.cpg",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "file": "v2_gnss_usable_zones.shp.xml",
+      "bytes": 12528,
+      "sha256": "09fe7f7fe84066cfbc658346af1b1efc7043cd538f8ed797faa03aa93f445694"
+    },
+    {
+      "file": "v2_gnss_usable_zones.sbn",
+      "bytes": 500,
+      "sha256": "dbbc5271ddd00cd9d8eea0450f47b84c6300586480f329fd21a28fc69ef8f3a2"
+    },
+    {
+      "file": "v2_gnss_usable_zones.sbx",
+      "bytes": 140,
+      "sha256": "44dad7793659e325b863ba388b39055296348a60057f3694beef666098297d85"
+    },
+    {
+      "file": "v2_gnss_recommended_points.shp",
+      "bytes": 240,
+      "sha256": "b1a482eebf6f2cbdd3704bde0f8c14782e4ae11d7165e7cfd3ace6236246c596"
+    },
+    {
+      "file": "v2_gnss_recommended_points.shx",
+      "bytes": 140,
+      "sha256": "facfbe28dfd92e34dce20713192bd0753c5fabc7717a5374d594fc4dcb556652"
+    },
+    {
+      "file": "v2_gnss_recommended_points.dbf",
+      "bytes": 957,
+      "sha256": "322fedfca09aaf0ee7f9f5757d3f15725b14f06b6e8887fea0702372fbabdbd4"
+    },
+    {
+      "file": "v2_gnss_recommended_points.prj",
+      "bytes": 432,
+      "sha256": "1362cb3910f47b2b5b8499a39cbf899ec7e34244bde1f52cdf0f222385746194"
+    },
+    {
+      "file": "v2_gnss_recommended_points.cpg",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "file": "v2_gnss_recommended_points.shp.xml",
+      "bytes": 3436,
+      "sha256": "141c6710cf45f1e7c7075dba492028469bc12359e59a5f0447b5f2dc09b8e55b"
+    }
+  ],
+  "run_record": "automation/runs/stage4_gnss_2026-12-21/README.md"
+}

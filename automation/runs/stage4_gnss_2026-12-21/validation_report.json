@@ -1,0 +1,360 @@
+{
+  "schema": "dsh-stage4-validation/v1",
+  "generated_at": "2026-12-21T10:07:02+08:00",
+  "run": "stage4_gnss_2026-12-21",
+  "ok": true,
+  "passed": 70,
+  "total": 70,
+  "checks": [
+    {
+      "name": "manifest status ok / stage stage4-gnss-usable-area",
+      "ok": true,
+      "detail": "('ok', 'stage4-gnss-usable-area')"
+    },
+    {
+      "name": "five steps all ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest own checks all ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Getting Started dismissed",
+      "ok": true,
+      "detail": "['1446552']"
+    },
+    {
+      "name": "four expected GNSS screenshots present",
+      "ok": true,
+      "detail": "['01_blank_gnss_project', '02_add_data_dialog', '03_gnss_layer_rendered', '04_saved_gnss_project']"
+    },
+    {
+      "name": "screenshot exists: 01_blank_gnss_project",
+      "ok": true,
+      "detail": "01_blank_gnss_project.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 01_blank_gnss_project",
+      "ok": true,
+      "detail": "a7b3b2b3961b"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 01_blank_gnss_project",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 01_blank_gnss_project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 02_add_data_dialog",
+      "ok": true,
+      "detail": "02_add_data_dialog.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 02_add_data_dialog",
+      "ok": true,
+      "detail": "5ffcfd6070a7"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 02_add_data_dialog",
+      "ok": true,
+      "detail": "739x501"
+    },
+    {
+      "name": "screenshot foreground target: 02_add_data_dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 03_gnss_layer_rendered",
+      "ok": true,
+      "detail": "03_gnss_layer_rendered.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 03_gnss_layer_rendered",
+      "ok": true,
+      "detail": "06f382f901ed"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 03_gnss_layer_rendered",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 03_gnss_layer_rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 04_saved_gnss_project",
+      "ok": true,
+      "detail": "04_saved_gnss_project.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 04_saved_gnss_project",
+      "ok": true,
+      "detail": "27181f6b077b"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 04_saved_gnss_project",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 04_saved_gnss_project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 GNSS screenshot full-res/nonblank",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Stage-3 positive scope 23 units; top5 order matches frozen composite",
+      "ok": true,
+      "detail": "[297, 249, 275, 274, 353]"
+    },
+    {
+      "name": "scope R>0 cells = 2,197; surface-eligible = 943",
+      "ok": true,
+      "detail": "scope=2197 eligible=943"
+    },
+    {
+      "name": "independent D_phi-independent ray recomputation gives 152 pass, 44 A, 108 B",
+      "ok": true,
+      "detail": "pass=152 A=44 B=108"
+    },
+    {
+      "name": "usable cells CSV has 943 rows, one per eligible surface cell",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every CSV occlusion reproduces (max diff) and azimuth/over15 match",
+      "ok": true,
+      "detail": "max |docc| 0.004999 deg"
+    },
+    {
+      "name": "every CSV built/water distance reproduces within 0.11 m",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV terrain_ok / tier exactly reproduce (occlusion<=15, slope 10-28, non-built/water, buffers>=200m)",
+      "ok": true,
+      "detail": "tier mismatch=0"
+    },
+    {
+      "name": "usable cells all inside R>0 units and eligible surface; 416 other units excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV risk_score/priority_rank match Stage-3 composite per uid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "class TIFF is 311x289, values only 0/1/2",
+      "ok": true,
+      "detail": "mode=L values=[0, 1, 2]"
+    },
+    {
+      "name": "class TIFF equals recomputed tier grid cell by cell; 152 usable cells; 205 is not in numeric class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "occlusion TIFF Float32 311x289 with nodata -9999 and exactly 2,197 evaluated scope cells",
+      "ok": true,
+      "detail": "valid=2197"
+    },
+    {
+      "name": "occlusion raster values at 943 eligible cells match CSV dump within 0.005 deg",
+      "ok": true,
+      "detail": "range 0.0..39.4 deg"
+    },
+    {
+      "name": "38 contiguous zones, zone-cell table 152 cells; sum cells/area match 13.68 ha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "each zone is single uid/tier and cell counts/area match its cells",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zone cells all A/B usable and 44 A cells / 108 B cells in zone-cell table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unit summary 23 rows; sums scope 2197, eligible 943, usable 152, A44/B108",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "top-5 priority units: scope 437, eligible 196, usable 55 (A8+B47, 4.95 ha)",
+      "ok": true,
+      "detail": "[{'uid': 297, 'priority_rank': 1, 'usable_cells': 29, 'tierA_cells': 6, 'tierB_cells': 23, 'usable_area_ha': 2.61}, {'uid': 249, 'priority_rank': 2, 'usable_cells': 6, 'tierA_cells': 0, 'tierB_cells': 6, 'usable_area_ha': 0.54}, {'uid': 275, 'priority_rank': 3, 'usable_cells': 8, 'tierA_cells': 0, 'tierB_cells': 8, 'usable_area_ha': 0.72}, {'uid': 274, 'priority_rank': 4, 'usable_cells': 10, 'tierA_cells': 0, 'tierB_cells': 10, 'usable_area_ha': 0.9}, {'uid': 353, 'priority_rank': 5, 'usable_cells': 2, 'tierA_cells': 2, 'tierB_cells': 0, 'usable_area_ha': 0.18}]"
+    },
+    {
+      "name": "recommended points: 5 rows, one per top-5 uid, all inside usable tiers, fields complete",
+      "ok": true,
+      "detail": "[{'uid': 297.0, 'priority_rank': 1.0, 'tier': 2.0, 'occlusion_deg': 7.73, 'x': 38426273.41, 'y': 2456689.82}, {'uid': 249.0, 'priority_rank': 2.0, 'tier': 1.0, 'occlusion_deg': 7.56, 'x': 38422133.41, 'y': 2458249.82}, {'uid': 275.0, 'priority_rank': 3.0, 'tier': 1.0, 'occlusion_deg': 0.0, 'x': 38425763.41, 'y': 2457319.82}, {'uid': 274.0, 'priority_rank': 4.0, 'tier': 1.0, 'occlusion_deg': 0.73, 'x': 38425853.41, 'y': 2457679.82}, {'uid': 353.0, 'priority_rank': 5.0, 'tier': 2.0, 'occlusion_deg': 9.33, 'x': 38428223.41, 'y': 2455159.82}]"
+    },
+    {
+      "name": "recommended points equal deterministic best tier-then-lowest-occlusion cell in each top-5 unit",
+      "ok": true,
+      "detail": "[(297, 2, 7.73, 228, 178, 38426273.41, 2456689.82), (249, 1, 7.56, 176, 40, 38422133.41, 2458249.82), (275, 1, 0.0, 207, 161, 38425763.41, 2457319.82), (274, 1, 0.73, 195, 164, 38425853.41, 2457679.82), (353, 2, 9.33, 279, 243, 38428223.41, 2455159.82)]"
+    },
+    {
+      "name": "every recommended point is a real eligible usable cell in gnss_usable_cells.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GNSS display TIFF P-mode 311x289 with ColorMap tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "display palette has A green / B gold / halo / priority fills at expected indices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "display raster still has exactly 44 A-palette and 108 B-palette cells; halo index 205 present",
+      "ok": true,
+      "detail": "idx203=44 idx204=108 halo205=475"
+    },
+    {
+      "name": "class raster does not include halo index; exact numeric usable 44+108",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GNSS preview at report size 2362x2210",
+      "ok": true,
+      "detail": "(2362, 2210)"
+    },
+    {
+      "name": "info records A/B rules, occlusion<=15, slope 10-28, buffers 200m, halo not usable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "info counts match actual: 152 usable (13.68 ha), A44 (3.96), B108 (9.72), zones38, top5 55",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "info explicitly records field-required constraints (50m lines, radio, canopy, 24h, multipath)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shapefile components present: v2_gnss_usable_cells.shp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shapefile DBF independent parse v2_gnss_usable_cells.shp: 152 records, fields present",
+      "ok": true,
+      "detail": "['Id', 'zone_id', 'uid', 'tier', 'occ_deg', 'slope_deg', 'db_m', 'dw_m', 'risk_sc', 'prio_rank']"
+    },
+    {
+      "name": "shapefile CRS EPSG:4526: v2_gnss_usable_cells.shp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cells DBF tier counts A/B and uid/zone fields linkable to CSV",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shapefile components present: v2_gnss_usable_zones.shp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shapefile DBF independent parse v2_gnss_usable_zones.shp: 38 records, fields present",
+      "ok": true,
+      "detail": "['zone_id', 'uid', 'tier', 'n_cells', 'area_ha', 'occ_min', 'occ_mean', 'occ_max', 'db_min', 'dw_min', 'risk_sc', 'prio_rank']"
+    },
+    {
+      "name": "shapefile CRS EPSG:4526: v2_gnss_usable_zones.shp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zones DBF sums cells 152 and area 13.68 ha; tier set {1,2}",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shapefile components present: v2_gnss_recommended_points.shp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shapefile DBF independent parse v2_gnss_recommended_points.shp: 5 records, fields present",
+      "ok": true,
+      "detail": "['Id', 'uid', 'prio_rank', 'tier', 'occ_deg', 'slope_deg', 'db_m', 'dw_m', 'risk_sc']"
+    },
+    {
+      "name": "shapefile CRS EPSG:4526: v2_gnss_recommended_points.shp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recommended points DBF uid/tier/occ values match CSV within rounding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GNSS project MXD grew from blank shell and exists",
+      "ok": true,
+      "detail": "1097728"
+    },
+    {
+      "name": "prior project still present: risk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prior project still present: motion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prior project still present: motion arrows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prior project still present: composite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest output hash matches current file: v2_gnss_layer.mxd",
+      "ok": true,
+      "detail": "68d65e4c826d"
+    },
+    {
+      "name": "manifest output hash matches current file: v2_gnss_display.tif",
+      "ok": true,
+      "detail": "ce6ddad694a1"
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "schema": "dsh-auto-run/v1",
+  "run_id": "stage4_gnss_2026-12-21",
+  "stage": "stage4-gnss-usable-area",
+  "started_at": "2026-12-21T10:04:01+08:00",
+  "finished_at": "2026-12-21T10:05:26+08:00",
+  "status": "ok",
+  "title": "Stage 4：GNSS 监测点可用区层在 ArcMap 10.8 中的自动加载与截图",
+  "summary": "在 Stage 3 的 23 个正综合风险坡体内，按 30 m DEM 36 方位/600 m 地形遮挡≤15°、坡度10–28°、非建成/水体筛选出 152 个 30 m 可用格（13.68 ha）；其中 A级（距建成区与水体均≥200 m 的代理缓冲通过）44 格 3.96 ha，B级条件可用 108 格 9.72 ha；为前五优先坡体各推荐 1 个核查点。仅为初选可用区，须现场核查，非建站审批。",
+  "git_head": "987eae9ee3fc5fd282c6f4000205d6cfaf66e6d2",
+  "app": {
+    "name": "ArcMap 10.8",
+    "executable": "D:\\ARCGIS\\Desktop10.8\\bin\\ArcMap.exe",
+    "main_window": "2166796",
+    "add_dialog_window": "5706514",
+    "add_dialog_screenshot": {
+      "name": "02_add_data_dialog",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/02_add_data_dialog.png"
+    }
+  },
+  "steps": [
+    {
+      "id": "launch",
+      "title": "启动 ArcMap 10.8、关闭迟到的 Getting Started、清理浮动工具条",
+      "status": "ok",
+      "started_at": "2026-12-21T10:04:01+08:00",
+      "finished_at": "2026-12-21T10:04:24+08:00"
+    },
+    {
+      "id": "open-shell",
+      "title": "通过 Open 对话框打开空白 GNSS 可用区工程",
+      "status": "ok",
+      "started_at": "2026-12-21T10:04:24+08:00",
+      "finished_at": "2026-12-21T10:04:39+08:00"
+    },
+    {
+      "id": "add-data",
+      "title": "用 Add Data 对话框读入 GNSS 可用区显示栅格",
+      "status": "ok",
+      "started_at": "2026-12-21T10:04:39+08:00",
+      "finished_at": "2026-12-21T10:04:51+08:00"
+    },
+    {
+      "id": "confirm-add",
+      "title": "确认 Add，验证 GNSS 可用区层进入内容列表并按嵌入色表渲染",
+      "status": "ok",
+      "started_at": "2026-12-21T10:04:51+08:00",
+      "finished_at": "2026-12-21T10:05:14+08:00"
+    },
+    {
+      "id": "save-project",
+      "title": "保存 GNSS 可用区工程并确认 MXD 写回文件",
+      "status": "ok",
+      "started_at": "2026-12-21T10:05:14+08:00",
+      "finished_at": "2026-12-21T10:05:26+08:00"
+    }
+  ],
+  "screenshots": [
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "a7b3b2b3961b4acf8de2f780fe0c203237322791b9b632a2e634a7b3105cd004",
+      "bytes": 355207,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 2166796,
+      "title": "v2_gnss_layer.mxd - ArcMap",
+      "foreground_hwnd": 2166796,
+      "foreground_target": true,
+      "mean": [
+        249.636,
+        249.785,
+        249.848
+      ],
+      "stddev": [
+        24.277,
+        24.418,
+        24.268
+      ],
+      "overlays_hidden": 3,
+      "note": "After opening the blank GNSS usable-area shell via the Open dialog; before any Add Data.",
+      "timestamp": "2026-12-21T10:04:39+0800",
+      "name": "01_blank_gnss_project",
+      "caption": "01｜空白工程：GNSS 可用区与推荐核查点尚未读入。",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/01_blank_gnss_project.png",
+      "fullscreen_file": "automation/runs/stage4_gnss_2026-12-21/fullscreen/01_blank_gnss_project.png",
+      "quality_ok": true
+    },
+    {
+      "width": 739,
+      "height": 501,
+      "sha256": "5ffcfd6070a71af644f1c589ab85e0b8340ae4334200a211d8645359b933cf40",
+      "bytes": 103020,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        1552,
+        789,
+        739,
+        501
+      ],
+      "crop_box": [
+        1552,
+        789,
+        2291,
+        1290
+      ],
+      "hwnd": 5706514,
+      "title": "Add Data",
+      "foreground_hwnd": 5706514,
+      "foreground_target": true,
+      "mean": [
+        228.026,
+        229.617,
+        228.593
+      ],
+      "stddev": [
+        47.144,
+        45.551,
+        47.074
+      ],
+      "overlays_hidden": 4,
+      "note": "Add Data dialog filled with the GNSS usable-area display GeoTIFF path; Add not yet invoked in this frame.",
+      "timestamp": "2026-12-21T10:04:51+0800",
+      "name": "02_add_data_dialog",
+      "caption": "02｜Add Data 对话框：Name 框内填入 v2_gnss_display.tif 的路径。",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/02_add_data_dialog.png",
+      "quality_ok": true
+    },
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "06f382f901eddad2eaf8a8da168b95c683f072ff712619d88b0b18ede7d5cbda",
+      "bytes": 725683,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 2166796,
+      "title": "v2_gnss_layer.mxd - ArcMap",
+      "foreground_hwnd": 2166796,
+      "foreground_target": true,
+      "mean": [
+        240.14,
+        240.471,
+        240.095
+      ],
+      "stddev": [
+        33.925,
+        33.502,
+        34.085
+      ],
+      "overlays_hidden": 3,
+      "note": "After Add Data of v2_gnss_display.tif through ArcMap GUI; screenshot before project save.",
+      "timestamp": "2026-12-21T10:05:14+0800",
+      "name": "03_gnss_layer_rendered",
+      "caption": "03｜GNSS 可用区层已加入数据框：绿色=A 优先可用格，黄色=B 条件可用格；深紫为综合风险正分单元，深边为前五坡体。",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/03_gnss_layer_rendered.png",
+      "fullscreen_file": "automation/runs/stage4_gnss_2026-12-21/fullscreen/03_gnss_layer_rendered.png",
+      "quality_ok": true
+    },
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "27181f6b077bc4ab416411073e1fa405d20352b105d171eea74955e7b4fee1a2",
+      "bytes": 725697,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 2166796,
+      "title": "v2_gnss_layer.mxd - ArcMap",
+      "foreground_hwnd": 2166796,
+      "foreground_target": true,
+      "mean": [
+        240.18,
+        240.484,
+        240.088
+      ],
+      "stddev": [
+        33.8,
+        33.486,
+        34.104
+      ],
+      "overlays_hidden": 3,
+      "note": "After invoking the ArcMap Save toolbar button.",
+      "timestamp": "2026-12-21T10:05:26+0800",
+      "name": "04_saved_gnss_project",
+      "caption": "04｜保存后的 GNSS 可用区工程：可用格分级与优先坡体底图保留。",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/04_saved_gnss_project.png",
+      "quality_ok": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "project title shows v2_gnss_layer.mxd",
+      "ok": true,
+      "detail": "v2_gnss_layer.mxd - ArcMap"
+    },
+    {
+      "name": "screenshot:01_blank_gnss_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=a7b3b2b3961b"
+    },
+    {
+      "name": "screenshot:02_add_data_dialog:full-res-foreground",
+      "ok": true,
+      "detail": "739x501, fg=true, overlays_hidden=4, sha256=5ffcfd6070a7"
+    },
+    {
+      "name": "GNSS usable-area display layer present in TOC",
+      "ok": true,
+      "detail": "- [1/921792/0/1586855368] TreeItem selected=true expanded=false valueWritable=true \"v2_gnss_display.tif\" = \"v2_gnss_display.tif\" patterns=[\"SelectionItem\", \"ExpandCollapse\", \"ScrollItem\", \"Value\"]"
+    },
+    {
+      "name": "project still titled v2_gnss_layer.mxd",
+      "ok": true,
+      "detail": "- [42/2166796] Window \"v2_gnss_layer.mxd - ArcMap\" patterns=[\"Transform\", \"Window\"]"
+    },
+    {
+      "name": "screenshot:03_gnss_layer_rendered:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=06f382f901ed"
+    },
+    {
+      "name": "rendered screenshot is full-res foreground",
+      "ok": true,
+      "detail": "3840x2088; fg=true"
+    },
+    {
+      "name": "MXD mtime changed after Save",
+      "ok": true,
+      "detail": "before=1797818633789, after=1797818723505, size 792064->1097728"
+    },
+    {
+      "name": "screenshot:04_saved_gnss_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=27181f6b077b"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-21T10:04:01+08:00",
+      "kind": "step_start",
+      "step": "launch",
+      "title": "启动 ArcMap 10.8、关闭迟到的 Getting Started、清理浮动工具条"
+    },
+    {
+      "at": "2026-12-21T10:04:14+08:00",
+      "kind": "invoke",
+      "purpose": "dismiss-GettingStarted",
+      "windowId": "1446552"
+    },
+    {
+      "at": "2026-12-21T10:04:24+08:00",
+      "kind": "note",
+      "purpose": "app-ready",
+      "main_window": "2166796",
+      "title": "无标题 - ArcMap"
+    },
+    {
+      "at": "2026-12-21T10:04:24+08:00",
+      "kind": "step_end",
+      "step": "launch",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T10:04:24+08:00",
+      "kind": "step_start",
+      "step": "open-shell",
+      "title": "通过 Open 对话框打开空白 GNSS 可用区工程"
+    },
+    {
+      "at": "2026-12-21T10:04:33+08:00",
+      "kind": "invoke",
+      "purpose": "open-project",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\gnss\\v2_gnss_layer.mxd"
+    },
+    {
+      "at": "2026-12-21T10:04:35+08:00",
+      "kind": "invoke",
+      "purpose": "open-dialog-confirm",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\gnss\\v2_gnss_layer.mxd"
+    },
+    {
+      "at": "2026-12-21T10:04:37+08:00",
+      "kind": "note",
+      "purpose": "project-opened",
+      "expected_title": "v2_gnss_layer.mxd"
+    },
+    {
+      "at": "2026-12-21T10:04:37+08:00",
+      "kind": "check",
+      "name": "project title shows v2_gnss_layer.mxd",
+      "ok": true,
+      "detail": "v2_gnss_layer.mxd - ArcMap"
+    },
+    {
+      "at": "2026-12-21T10:04:39+08:00",
+      "kind": "check",
+      "name": "screenshot:01_blank_gnss_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=a7b3b2b3961b"
+    },
+    {
+      "at": "2026-12-21T10:04:39+08:00",
+      "kind": "screenshot",
+      "name": "01_blank_gnss_project",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/01_blank_gnss_project.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_gnss_layer.mxd - ArcMap",
+      "caption": "01｜空白工程：GNSS 可用区与推荐核查点尚未读入。"
+    },
+    {
+      "at": "2026-12-21T10:04:39+08:00",
+      "kind": "step_end",
+      "step": "open-shell",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T10:04:39+08:00",
+      "kind": "step_start",
+      "step": "add-data",
+      "title": "用 Add Data 对话框读入 GNSS 可用区显示栅格"
+    },
+    {
+      "at": "2026-12-21T10:04:49+08:00",
+      "kind": "invoke",
+      "purpose": "add-data-open-dialog",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\gnss\\v2_gnss_display.tif"
+    },
+    {
+      "at": "2026-12-21T10:04:51+08:00",
+      "kind": "check",
+      "name": "screenshot:02_add_data_dialog:full-res-foreground",
+      "ok": true,
+      "detail": "739x501, fg=true, overlays_hidden=4, sha256=5ffcfd6070a7"
+    },
+    {
+      "at": "2026-12-21T10:04:51+08:00",
+      "kind": "screenshot",
+      "name": "02_add_data_dialog",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/02_add_data_dialog.png",
+      "width": 739,
+      "height": 501,
+      "title": "Add Data",
+      "caption": "02｜Add Data 对话框：Name 框内填入 v2_gnss_display.tif 的路径。"
+    },
+    {
+      "at": "2026-12-21T10:04:51+08:00",
+      "kind": "step_end",
+      "step": "add-data",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T10:04:51+08:00",
+      "kind": "step_start",
+      "step": "confirm-add",
+      "title": "确认 Add，验证 GNSS 可用区层进入内容列表并按嵌入色表渲染"
+    },
+    {
+      "at": "2026-12-21T10:04:51+08:00",
+      "kind": "invoke",
+      "purpose": "add-data-confirm",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\gnss\\v2_gnss_display.tif"
+    },
+    {
+      "at": "2026-12-21T10:05:05+08:00",
+      "kind": "check",
+      "name": "GNSS usable-area display layer present in TOC",
+      "ok": true,
+      "detail": "- [1/921792/0/1586855368] TreeItem selected=true expanded=false valueWritable=true \"v2_gnss_display.tif\" = \"v2_gnss_display.tif\" patterns=[\"SelectionItem\", \"ExpandCollapse\", \"ScrollItem\", \"Value\"]"
+    },
+    {
+      "at": "2026-12-21T10:05:13+08:00",
+      "kind": "check",
+      "name": "project still titled v2_gnss_layer.mxd",
+      "ok": true,
+      "detail": "- [42/2166796] Window \"v2_gnss_layer.mxd - ArcMap\" patterns=[\"Transform\", \"Window\"]"
+    },
+    {
+      "at": "2026-12-21T10:05:14+08:00",
+      "kind": "check",
+      "name": "screenshot:03_gnss_layer_rendered:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=06f382f901ed"
+    },
+    {
+      "at": "2026-12-21T10:05:14+08:00",
+      "kind": "screenshot",
+      "name": "03_gnss_layer_rendered",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/03_gnss_layer_rendered.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_gnss_layer.mxd - ArcMap",
+      "caption": "03｜GNSS 可用区层已加入数据框：绿色=A 优先可用格，黄色=B 条件可用格；深紫为综合风险正分单元，深边为前五坡体。"
+    },
+    {
+      "at": "2026-12-21T10:05:14+08:00",
+      "kind": "check",
+      "name": "rendered screenshot is full-res foreground",
+      "ok": true,
+      "detail": "3840x2088; fg=true"
+    },
+    {
+      "at": "2026-12-21T10:05:14+08:00",
+      "kind": "step_end",
+      "step": "confirm-add",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T10:05:14+08:00",
+      "kind": "step_start",
+      "step": "save-project",
+      "title": "保存 GNSS 可用区工程并确认 MXD 写回文件"
+    },
+    {
+      "at": "2026-12-21T10:05:23+08:00",
+      "kind": "invoke",
+      "purpose": "save-project",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\gnss\\v2_gnss_layer.mxd"
+    },
+    {
+      "at": "2026-12-21T10:05:25+08:00",
+      "kind": "check",
+      "name": "MXD mtime changed after Save",
+      "ok": true,
+      "detail": "before=1797818633789, after=1797818723505, size 792064->1097728"
+    },
+    {
+      "at": "2026-12-21T10:05:26+08:00",
+      "kind": "check",
+      "name": "screenshot:04_saved_gnss_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=27181f6b077b"
+    },
+    {
+      "at": "2026-12-21T10:05:26+08:00",
+      "kind": "screenshot",
+      "name": "04_saved_gnss_project",
+      "file": "automation/runs/stage4_gnss_2026-12-21/screenshots/04_saved_gnss_project.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_gnss_layer.mxd - ArcMap",
+      "caption": "04｜保存后的 GNSS 可用区工程：可用格分级与优先坡体底图保留。"
+    },
+    {
+      "at": "2026-12-21T10:05:26+08:00",
+      "kind": "step_end",
+      "step": "save-project",
+      "status": "ok"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "layers/gnss/v2_gnss_layer.mxd",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/v2_gnss_display.tif",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/v2_gnss_usable_class_30m.tif",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/v2_gnss_occlusion_deg_30m.tif",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/v2_gnss_usable_cells.shp",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/v2_gnss_usable_zones.shp",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/v2_gnss_recommended_points.shp",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/v2_gnss_layer_preview.png",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/gnss_usable_cells.csv",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/gnss_usable_zones.csv",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/gnss_recommended_points.csv",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/gnss/v2_gnss_layer_info.json",
+      "exists_at_start": true
+    }
+  ],
+  "limitations": [
+    "这只是初选可用区：A/B 分级只基于可计算的 30m DEM 地形遮挡（36方位、600m、+2m）和 WorldCover 的建成区/水体代理距离；不是合规认证或最终建站结论。",
+    "DZ/T 0460-2023 的高压线/微波通道≥50m、距大功率无线电/电视发射源>200m：项目没有线路/发射塔数据，未做判定，须叠加本地线路资料并现场核查。",
+    "树冠/建筑冠层高度、24h 数据可用率>85%、多路径<0.5m、年沉降<2mm、供电/通信/防雷/土地权属：现有数据无法验证，全部需现场“三现”确认和观测测试。",
+    "地形遮挡只按 36 方位×600m×30m DEM 双线性采样；WorldCover 10 覆盖 R>0 坡体的大部分，30m 网格无法分辨单株树/单栋楼；WorldCover 50/80 是粗代理，不是地物调查。",
+    "筛选只覆盖 23 个正综合风险坡体；R=0 的坡体/非坡体单元不在本轮筛选范围内。A=44格3.96ha，B=108格9.72ha，合计152格13.68ha；前五优先坡体含55格4.95ha（A8+B47）。",
+    "推荐核查点每个前五坡体只取 1 格（偏好 A 级，其次最低遮挡角），不是必须建站的位置，也不替代 v2 的 13 个高程带候选表；本层未重写 Stage1–3 文件。"
+  ],
+  "design_institute_handoff": {
+    "intended_use": "设计院若提供高精度 DEM/DSM、建筑与树冠高度、高压线/微波/发射塔、土地权属或实测遮挡资料，可替换对应条件后重算 A/B 类和推荐点；可用区网格与分区/属性字段契约保留。",
+    "contract": "23 个正风险单元的 30m 网格；class 0/1/2；字段 uid, zone_id, tier, occ_deg, slope_deg, db_m, dw_m, risk_sc, prio_rank；每阶段数值可回溯到 Stage3 R 与 v2 地形。"
+  },
+  "inputs": [
+    {
+      "file": "layers/gnss/v2_gnss_layer.mxd",
+      "bytes": 792064,
+      "sha256": "305a044c584b97d19f8570df0cd59afab77270f73fc2244ed392281b74f3fc96"
+    },
+    {
+      "file": "layers/gnss/v2_gnss_display.tif",
+      "bytes": 46607,
+      "sha256": "ce6ddad694a15ef426e5e0c9636d8fbcd9c02490de974fd81f55550e84306f8c"
+    },
+    {
+      "file": "layers/gnss/v2_gnss_layer_preview.png",
+      "bytes": 726875,
+      "sha256": "31c041a11d08f9bd93d695cc32ba828b0232839239d3acf19f38c86a5db27eac"
+    },
+    {
+      "file": "layers/gnss/v2_gnss_usable_zones.shp",
+      "bytes": 10236,
+      "sha256": "86580df60b54374ee2076710c7337f080147f0ba00d7ccdec4f9c071c34b443b"
+    },
+    {
+      "file": "layers/gnss/gnss_recommended_points.csv",
+      "bytes": 1256,
+      "sha256": "03a9d85848c7a043eace80e05fa4457f95e6727375ff404e1c5ef4f2926e5eec"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "layers/gnss/v2_gnss_layer.mxd",
+      "bytes": 1097728,
+      "sha256": "68d65e4c826d554d11d8105a81e2c7e3002fce85978dc376c824c83548437b41"
+    },
+    {
+      "file": "layers/gnss/v2_gnss_display.tif",
+      "bytes": 46607,
+      "sha256": "ce6ddad694a15ef426e5e0c9636d8fbcd9c02490de974fd81f55550e84306f8c"
+    }
+  ],
+  "stage_boundary": "GNSS screening usable-area layer only; field verification required; not an approved station design or monitor network plan"
+}

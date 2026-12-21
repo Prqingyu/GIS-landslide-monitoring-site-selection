@@ -1,0 +1,255 @@
+{
+  "stage": "stage-4-gnss-monitoring-usable-area-layer",
+  "scope": {
+    "positive_composite_units": 23,
+    "top5_primary_units": [
+      297,
+      249,
+      275,
+      274,
+      353
+    ],
+    "outside_scope": "unit risk R=0 or not a slope unit: classified 0 / not screened"
+  },
+  "method": {
+    "terrain_ray": {
+      "azimuths": 36,
+      "sight_m": 600,
+      "step_m": 30,
+      "dem": "30 m original DEM, bilinear",
+      "antenna_observe_m": 2.0
+    },
+    "threshold_occlusion_max_deg": 15.0,
+    "slope_deg": [
+      10.0,
+      28.0
+    ],
+    "landcover_exclude_worldcover": [
+      50,
+      80
+    ],
+    "buffer_proxy_m": 200.0,
+    "A_tier_rule": "terrain occlusion<=15 deg AND eligible surface AND dist_built>=200 m AND dist_water>=200 m",
+    "B_tier_rule": "terrain occlusion<=15 deg AND eligible surface AND (dist_built<200 m OR dist_water<200 m)",
+    "tier_names": {
+      "2": "A 优先可用区（地形+代理缓冲通过）",
+      "1": "B 条件可用区（地形通视过，缓冲/冠层待核）",
+      "0": "不可用或不在筛选范围"
+    }
+  },
+  "counts": {
+    "scope_units": 23,
+    "scope_cells": 2197,
+    "eligible_surface_cells": 943,
+    "terrain_pass_cells": 152,
+    "tierA_cells": 44,
+    "tierB_cells": 108,
+    "usable_cells": 152,
+    "usable_area_ha": 13.68,
+    "tierA_area_ha": 3.96,
+    "tierB_area_ha": 9.72,
+    "zones": 38,
+    "top5_scope_cells": 437,
+    "top5_eligible_cells": 196,
+    "top5_terrain_pass_cells": 55,
+    "top5_tierA_cells": 8,
+    "top5_tierB_cells": 47,
+    "top5_usable_cells": 55,
+    "top5_usable_area_ha": 4.95
+  },
+  "top5_unit_summary": [
+    {
+      "uid": 297,
+      "priority_rank": 1,
+      "risk_score": 42.19,
+      "risk_R": 0.4219185762473763,
+      "s_norm": 0.5626,
+      "e_ha": 0.81,
+      "unit_cells": 160,
+      "eligible_surface_cells": 70,
+      "terrain_ok_cells": 29,
+      "tierA_cells": 6,
+      "tierB_cells": 23,
+      "usable_cells": 29,
+      "usable_area_ha": 2.61,
+      "occlusion_min_deg": 1.03,
+      "occlusion_median_deg": 15.38,
+      "recommended_cell": "228,178"
+    },
+    {
+      "uid": 249,
+      "priority_rank": 2,
+      "risk_score": 32.8,
+      "risk_R": 0.3280370460297624,
+      "s_norm": 0.328,
+      "e_ha": 1.08,
+      "unit_cells": 62,
+      "eligible_surface_cells": 26,
+      "terrain_ok_cells": 6,
+      "tierA_cells": 0,
+      "tierB_cells": 6,
+      "usable_cells": 6,
+      "usable_area_ha": 0.54,
+      "occlusion_min_deg": 7.56,
+      "occlusion_median_deg": 23.19,
+      "recommended_cell": "176,40"
+    },
+    {
+      "uid": 275,
+      "priority_rank": 3,
+      "risk_score": 29.93,
+      "risk_R": 0.2993390037655558,
+      "s_norm": 0.5132,
+      "e_ha": 0.63,
+      "unit_cells": 97,
+      "eligible_surface_cells": 46,
+      "terrain_ok_cells": 8,
+      "tierA_cells": 0,
+      "tierB_cells": 8,
+      "usable_cells": 8,
+      "usable_area_ha": 0.72,
+      "occlusion_min_deg": 0.0,
+      "occlusion_median_deg": 22.02,
+      "recommended_cell": "207,161"
+    },
+    {
+      "uid": 274,
+      "priority_rank": 4,
+      "risk_score": 26.52,
+      "risk_R": 0.2652482841877631,
+      "s_norm": 0.6366,
+      "e_ha": 0.45,
+      "unit_cells": 53,
+      "eligible_surface_cells": 25,
+      "terrain_ok_cells": 10,
+      "tierA_cells": 0,
+      "tierB_cells": 10,
+      "usable_cells": 10,
+      "usable_area_ha": 0.9,
+      "occlusion_min_deg": 0.73,
+      "occlusion_median_deg": 23.38,
+      "recommended_cell": "195,164"
+    },
+    {
+      "uid": 353,
+      "priority_rank": 5,
+      "risk_score": 23.15,
+      "risk_R": 0.231519865309527,
+      "s_norm": 0.9261,
+      "e_ha": 0.27,
+      "unit_cells": 65,
+      "eligible_surface_cells": 29,
+      "terrain_ok_cells": 2,
+      "tierA_cells": 2,
+      "tierB_cells": 0,
+      "usable_cells": 2,
+      "usable_area_ha": 0.18,
+      "occlusion_min_deg": 3.65,
+      "occlusion_median_deg": 29.36,
+      "recommended_cell": "279,243"
+    }
+  ],
+  "recommended_points": [
+    {
+      "uid": 297,
+      "priority_rank": 1,
+      "risk_score": 42.1919,
+      "row": 228,
+      "col": 178,
+      "x": "38426273.41",
+      "y": "2456689.82",
+      "slope_deg": 15.42,
+      "wc": 10,
+      "occlusion_deg": 7.73,
+      "dist_built_m": 228.5,
+      "dist_water_m": 240.0,
+      "tier": 2,
+      "recommendation": "A 优先核查"
+    },
+    {
+      "uid": 249,
+      "priority_rank": 2,
+      "risk_score": 32.8037,
+      "row": 176,
+      "col": 40,
+      "x": "38422133.41",
+      "y": "2458249.82",
+      "slope_deg": 13.73,
+      "wc": 10,
+      "occlusion_deg": 7.56,
+      "dist_built_m": 161.6,
+      "dist_water_m": 466.7,
+      "tier": 1,
+      "recommendation": "B 条件核查"
+    },
+    {
+      "uid": 275,
+      "priority_rank": 3,
+      "risk_score": 29.9339,
+      "row": 207,
+      "col": 161,
+      "x": "38425763.41",
+      "y": "2457319.82",
+      "slope_deg": 12.35,
+      "wc": 10,
+      "occlusion_deg": 0.0,
+      "dist_built_m": 108.2,
+      "dist_water_m": 484.7,
+      "tier": 1,
+      "recommendation": "B 条件核查"
+    },
+    {
+      "uid": 274,
+      "priority_rank": 4,
+      "risk_score": 26.5248,
+      "row": 195,
+      "col": 164,
+      "x": "38425853.41",
+      "y": "2457679.82",
+      "slope_deg": 15.04,
+      "wc": 10,
+      "occlusion_deg": 0.73,
+      "dist_built_m": 108.2,
+      "dist_water_m": 284.6,
+      "tier": 1,
+      "recommendation": "B 条件核查"
+    },
+    {
+      "uid": 353,
+      "priority_rank": 5,
+      "risk_score": 23.152,
+      "row": 279,
+      "col": 243,
+      "x": "38428223.41",
+      "y": "2455159.82",
+      "slope_deg": 23.23,
+      "wc": 10,
+      "occlusion_deg": 9.33,
+      "dist_built_m": 324.5,
+      "dist_water_m": 700.4,
+      "tier": 2,
+      "recommendation": "A 优先核查"
+    }
+  ],
+  "prior_knowledge_used": [
+    "DZ/T 0460-2023 notes: obstacle elevation angle <=15 deg; reflectors/tall buildings/water >200 m; high-voltage/microwave >=50 m; 24h availability >85%; multipath <0.5 m; stable reference station.",
+    "Prior v2 GNSS ray method: 36 azimuths, 600 m, 30 m step, bilinear DEM, +2 m observation height; prior v2 candidate rule slope 10-28 deg, WorldCover not 50/80, distance to built-up >=20 m.",
+    "This layer upgrades the proxy buffer to 200 m for built-up and water where calculable; keeps slope 10-28 as a siting proxy, not a statutory DZ/T threshold."
+  ],
+  "not_tested_field_required": [
+    "50 m high-voltage, microwave channel and >200 m radio/TV tower distances: no line/tower data in workspace; must overlay local utility layers and field check.",
+    "Tree canopy height and building-height multipath: 30 m DEM/WorldCover cannot measure canopy or building heights; WC10 tree cover covers most candidate cells; 24h availability>85% and multipath<0.5 m require on-site GNSS observation.",
+    "Geotechnical stability (annual settlement <2 mm), land ownership, power/communication, access, monument design: field survey only.",
+    "WorldCover 50/80 are coarse proxies; small ponds, streams, individual buildings, roads not captured. 30 m ray sampling (10 deg azimuth grid) may miss narrow obstacles."
+  ],
+  "frontier_between_A_B": "A/B only distinguish computable terrain view and 200 m built/water buffers. Neither A nor B is a final approved GNSS station; recommended points are screening samples for field verification.",
+  "prior_v2_gnss_comparison": {
+    "old_candidates": 13,
+    "old_occ_le15": 6,
+    "note": "v2 GNSS candidates were per-band rough points; this Stage-4 layer is a cell-level usable-area screen and its recommended points differ by design."
+  },
+  "display": {
+    "halo_note": "display raster v2_gnss_display.tif (and the preview) draws a one-cell pale halo around usable cells purely for legibility at overview scale; the halo is NOT usable area. Official usable cells are exactly the 152 cells / 13.68 ha in v2_gnss_usable_class_30m.tif (class 1/2) and the zone shapefile.",
+    "halo_palette_index": 205
+  }
+}
