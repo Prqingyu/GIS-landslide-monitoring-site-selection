@@ -1,0 +1,253 @@
+{
+  "stage": "stage-3-composite-risk-score",
+  "main_model": "D",
+  "main_scenario": "phi25",
+  "main_S": "S_COMBO_MUL",
+  "formula": "S_n = min-max(S_COMBO_MUL); E_n = E_ha / max(E_ha); R = S_n * E_n; risk_score = 100 * R",
+  "norms": {
+    "S_min": 25.05744549240941,
+    "S_max": 70.39218289204634,
+    "E_max_ha": 1.08,
+    "note": "min-max is over all 439 units; E_n uses max E=1.08 ha; risk_score is R on a 0-100 relative index scale, not probability"
+  },
+  "n_units": 439,
+  "n_units_positive": 23,
+  "risk_R_positive_range": [
+    0.013345987325377184,
+    0.42191857624737633
+  ],
+  "risk_score_positive_range": [
+    1.3345987325377184,
+    42.19185762473764
+  ],
+  "risk_score_all_range": [
+    0.0,
+    42.19185762473764
+  ],
+  "top5": [
+    {
+      "rank": 1,
+      "uid": 297,
+      "risk_R": 0.421919,
+      "risk_score": 42.19,
+      "s_combo": 50.561,
+      "s_norm": 0.5626,
+      "e_ha": 0.81,
+      "e_norm": 0.75,
+      "cx": 38426581.48,
+      "cy": 2456875.44
+    },
+    {
+      "rank": 2,
+      "uid": 249,
+      "risk_R": 0.328037,
+      "risk_score": 32.8,
+      "s_combo": 39.929,
+      "s_norm": 0.328,
+      "e_ha": 1.08,
+      "e_norm": 1.0,
+      "cx": 38422010.99,
+      "cy": 2458348.53
+    },
+    {
+      "rank": 3,
+      "uid": 275,
+      "risk_R": 0.299339,
+      "risk_score": 29.93,
+      "s_combo": 48.321,
+      "s_norm": 0.5132,
+      "e_ha": 0.63,
+      "e_norm": 0.5833,
+      "cx": 38425852.79,
+      "cy": 2457430.85
+    },
+    {
+      "rank": 4,
+      "uid": 274,
+      "risk_R": 0.265248,
+      "risk_score": 26.52,
+      "s_combo": 53.917,
+      "s_norm": 0.6366,
+      "e_ha": 0.45,
+      "e_norm": 0.4167,
+      "cx": 38425954.17,
+      "cy": 2457678.69
+    },
+    {
+      "rank": 5,
+      "uid": 353,
+      "risk_R": 0.23152,
+      "risk_score": 23.15,
+      "s_combo": 67.041,
+      "s_norm": 0.9261,
+      "e_ha": 0.27,
+      "e_norm": 0.25,
+      "cx": 38428273.26,
+      "cy": 2455309.36
+    }
+  ],
+  "top10": [
+    {
+      "uid": 297,
+      "risk_score": 42.19,
+      "rank": 1
+    },
+    {
+      "uid": 249,
+      "risk_score": 32.8,
+      "rank": 2
+    },
+    {
+      "uid": 275,
+      "risk_score": 29.93,
+      "rank": 3
+    },
+    {
+      "uid": 274,
+      "risk_score": 26.52,
+      "rank": 4
+    },
+    {
+      "uid": 353,
+      "risk_score": 23.15,
+      "rank": 5
+    },
+    {
+      "uid": 331,
+      "risk_score": 22.35,
+      "rank": 6
+    },
+    {
+      "uid": 244,
+      "risk_score": 18.83,
+      "rank": 7
+    },
+    {
+      "uid": 247,
+      "risk_score": 12.54,
+      "rank": 8
+    },
+    {
+      "uid": 109,
+      "risk_score": 12.24,
+      "rank": 9
+    },
+    {
+      "uid": 330,
+      "risk_score": 10.02,
+      "rank": 10
+    }
+  ],
+  "colorbar": {
+    "style": "continuous magma-like ramp: deep indigo low -> violet -> magenta -> coral -> orange -> bright gold high; only R>0 units coloured",
+    "stops_t_rgb": [
+      {
+        "t": 0.0,
+        "rgb": [
+          42,
+          12,
+          88
+        ]
+      },
+      {
+        "t": 0.12,
+        "rgb": [
+          74,
+          15,
+          116
+        ]
+      },
+      {
+        "t": 0.25,
+        "rgb": [
+          113,
+          19,
+          140
+        ]
+      },
+      {
+        "t": 0.38,
+        "rgb": [
+          154,
+          31,
+          145
+        ]
+      },
+      {
+        "t": 0.5,
+        "rgb": [
+          197,
+          54,
+          128
+        ]
+      },
+      {
+        "t": 0.62,
+        "rgb": [
+          231,
+          84,
+          100
+        ]
+      },
+      {
+        "t": 0.73,
+        "rgb": [
+          248,
+          119,
+          69
+        ]
+      },
+      {
+        "t": 0.83,
+        "rgb": [
+          253,
+          157,
+          43
+        ]
+      },
+      {
+        "t": 0.92,
+        "rgb": [
+          253,
+          198,
+          53
+        ]
+      },
+      {
+        "t": 1.0,
+        "rgb": [
+          252,
+          232,
+          90
+        ]
+      }
+    ],
+    "range": [
+      1.3345987325377184,
+      42.19185762473764
+    ],
+    "major_ticks": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ]
+  },
+  "map_note": "Only the 23 units with R>0 are coloured; grey relief units have E=0 and therefore R=0 (not missing values).",
+  "comparison_with_frozen_v2": {
+    "reference": "data/v2/out/v2_final_rank.csv",
+    "max_abs_diff_R": 9.71445146547012e-17,
+    "priority_rank_equal": true,
+    "top5_equal": true
+  },
+  "source_layers": {
+    "risk_static": "layers/risk/risk_layer_attributes.csv (s_combo)",
+    "motion_exposure": "layers/motion/motion_unit_attributes.csv (e_ha)"
+  },
+  "gnss_included": false,
+  "boundary": "integrated unit-level risk score only; no GNSS usable-area layer, no GNSS candidate points and no final site selection"
+}

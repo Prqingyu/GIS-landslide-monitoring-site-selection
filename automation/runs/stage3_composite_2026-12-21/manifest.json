@@ -1,0 +1,576 @@
+{
+  "schema": "dsh-auto-run/v1",
+  "run_id": "stage3_composite_2026-12-21",
+  "stage": "stage3-composite-risk",
+  "started_at": "2026-12-21T09:33:52+08:00",
+  "finished_at": "2026-12-21T09:35:35+08:00",
+  "status": "ok",
+  "title": "Stage 3：综合风险分（静态易发 S_n × 运动暴露 E_n）在 ArcMap 10.8 中的自动叠加与截图",
+  "summary": "把 Stage 1 的 S_COMBO_MUL 与 Stage 2 的 D_phi25 暴露 E 归一化后相乘：R = S_n × E_n，risk_score = 100R；439 个坡体单元中 23 个正分、前五为 U297/U249/U275/U274/U353。本层尚不含 GNSS 可用区或最终站址。",
+  "git_head": "5dd3b7d66f47f14892fae65793fcbc4dcaa7290d",
+  "app": {
+    "name": "ArcMap 10.8",
+    "executable": "D:\\ARCGIS\\Desktop10.8\\bin\\ArcMap.exe",
+    "main_window": "2035600",
+    "add_dialog_window": "1380224",
+    "add_dialog_screenshot": {
+      "name": "02_add_data_dialog",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/02_add_data_dialog.png"
+    }
+  },
+  "steps": [
+    {
+      "id": "launch",
+      "title": "启动 ArcMap 10.8、关闭迟到的 Getting Started、清理浮动工具条",
+      "status": "ok",
+      "started_at": "2026-12-21T09:33:53+08:00",
+      "finished_at": "2026-12-21T09:34:19+08:00"
+    },
+    {
+      "id": "open-shell",
+      "title": "通过 Open 对话框打开空白综合风险工程",
+      "status": "ok",
+      "started_at": "2026-12-21T09:34:19+08:00",
+      "finished_at": "2026-12-21T09:34:37+08:00"
+    },
+    {
+      "id": "add-data",
+      "title": "用 Add Data 对话框读入综合风险分显示栅格",
+      "status": "ok",
+      "started_at": "2026-12-21T09:34:37+08:00",
+      "finished_at": "2026-12-21T09:34:52+08:00"
+    },
+    {
+      "id": "confirm-add",
+      "title": "确认 Add，验证综合风险栅格进入内容列表并按嵌入色表渲染",
+      "status": "ok",
+      "started_at": "2026-12-21T09:34:52+08:00",
+      "finished_at": "2026-12-21T09:35:21+08:00"
+    },
+    {
+      "id": "save-project",
+      "title": "保存综合风险工程并确认 MXD 写回文件",
+      "status": "ok",
+      "started_at": "2026-12-21T09:35:21+08:00",
+      "finished_at": "2026-12-21T09:35:35+08:00"
+    }
+  ],
+  "screenshots": [
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "04fcceb260e9ef1522f68dfc22a855ed0e036fe5152b9da3a658542eea8f79fe",
+      "bytes": 371958,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 2035600,
+      "title": "v2_composite_layer.mxd - ArcMap",
+      "foreground_hwnd": 2035600,
+      "foreground_target": true,
+      "mean": [
+        249.566,
+        249.715,
+        249.778
+      ],
+      "stddev": [
+        24.506,
+        24.648,
+        24.5
+      ],
+      "overlays_hidden": 4,
+      "note": "After opening the blank composite-layer shell via the Open dialog; before any Add Data.",
+      "timestamp": "2026-12-21T09:34:37+0800",
+      "name": "01_blank_composite_project",
+      "caption": "01｜空白工程：仅有空数据框，综合风险分图层尚未读入。",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/01_blank_composite_project.png",
+      "fullscreen_file": "automation/runs/stage3_composite_2026-12-21/fullscreen/01_blank_composite_project.png",
+      "quality_ok": true
+    },
+    {
+      "width": 739,
+      "height": 501,
+      "sha256": "3785afef6e234313053952156975f5e01619f384e17f762d2ff55bbb14228294",
+      "bytes": 103042,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        1552,
+        789,
+        739,
+        501
+      ],
+      "crop_box": [
+        1552,
+        789,
+        2291,
+        1290
+      ],
+      "hwnd": 1380224,
+      "title": "Add Data",
+      "foreground_hwnd": 1380224,
+      "foreground_target": true,
+      "mean": [
+        228.024,
+        229.615,
+        228.591
+      ],
+      "stddev": [
+        47.149,
+        45.555,
+        47.078
+      ],
+      "overlays_hidden": 5,
+      "note": "Add Data dialog filled with the composite display GeoTIFF path; Add not yet invoked in this frame.",
+      "timestamp": "2026-12-21T09:34:52+0800",
+      "name": "02_add_data_dialog",
+      "caption": "02｜Add Data 对话框：Name 框内填入 v2_composite_display.tif 的路径。",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/02_add_data_dialog.png",
+      "quality_ok": true
+    },
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "ead4a658449449263a24afd706f887a990c97ad4bef2018830a717c30132583f",
+      "bytes": 843419,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 2035600,
+      "title": "v2_composite_layer.mxd - ArcMap",
+      "foreground_hwnd": 2035600,
+      "foreground_target": true,
+      "mean": [
+        237.411,
+        237.756,
+        237.789
+      ],
+      "stddev": [
+        42.265,
+        41.997,
+        41.446
+      ],
+      "overlays_hidden": 4,
+      "note": "After Add Data of v2_composite_display.tif through ArcMap GUI; screenshot before project save.",
+      "timestamp": "2026-12-21T09:35:21+0800",
+      "name": "03_composite_layer_rendered",
+      "caption": "03｜综合风险分已加入数据框：深靛紫=低正分，紫红/珊瑚橙=中高，亮金=最高；仅正暴露单元着色。",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/03_composite_layer_rendered.png",
+      "fullscreen_file": "automation/runs/stage3_composite_2026-12-21/fullscreen/03_composite_layer_rendered.png",
+      "quality_ok": true
+    },
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "f73400706d558e1fe70c0ed2455c62d89f6d806954076bf6eed988bef90e84ef",
+      "bytes": 843363,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 2035600,
+      "title": "v2_composite_layer.mxd - ArcMap",
+      "foreground_hwnd": 2035600,
+      "foreground_target": true,
+      "mean": [
+        237.451,
+        237.769,
+        237.782
+      ],
+      "stddev": [
+        42.166,
+        41.986,
+        41.461
+      ],
+      "overlays_hidden": 4,
+      "note": "After invoking the ArcMap Save toolbar button.",
+      "timestamp": "2026-12-21T09:35:35+0800",
+      "name": "04_saved_composite_project",
+      "caption": "04｜保存后的综合风险工程，正暴露单元的综合分热色带仍可见，等待下一阶段 GNSS 可用区。",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/04_saved_composite_project.png",
+      "quality_ok": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "project title shows v2_composite_layer.mxd",
+      "ok": true,
+      "detail": "v2_composite_layer.mxd - ArcMap"
+    },
+    {
+      "name": "screenshot:01_blank_composite_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=4, sha256=04fcceb260e9"
+    },
+    {
+      "name": "screenshot:02_add_data_dialog:full-res-foreground",
+      "ok": true,
+      "detail": "739x501, fg=true, overlays_hidden=5, sha256=3785afef6e23"
+    },
+    {
+      "name": "composite display layer present in TOC",
+      "ok": true,
+      "detail": "- [1/725114/0/1582995528] TreeItem selected=true expanded=false valueWritable=true \"v2_composite_display.tif\" = \"v2_composite_display.tif\" patterns=[\"SelectionItem\", \"ExpandCollapse\", \"ScrollItem\", \"V"
+    },
+    {
+      "name": "project still titled v2_composite_layer.mxd",
+      "ok": true,
+      "detail": "- [42/2035600] Window \"v2_composite_layer.mxd - ArcMap\" patterns=[\"Transform\", \"Window\"]"
+    },
+    {
+      "name": "screenshot:03_composite_layer_rendered:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=4, sha256=ead4a6584494"
+    },
+    {
+      "name": "rendered screenshot is full-res foreground",
+      "ok": true,
+      "detail": "3840x2088; fg=true"
+    },
+    {
+      "name": "MXD mtime changed after Save",
+      "ok": true,
+      "detail": "before=1797816798776, after=1797816932948, size 792064->1097728"
+    },
+    {
+      "name": "screenshot:04_saved_composite_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=4, sha256=f73400706d55"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-21T09:33:53+08:00",
+      "kind": "step_start",
+      "step": "launch",
+      "title": "启动 ArcMap 10.8、关闭迟到的 Getting Started、清理浮动工具条"
+    },
+    {
+      "at": "2026-12-21T09:34:05+08:00",
+      "kind": "invoke",
+      "purpose": "dismiss-GettingStarted",
+      "windowId": "4264610"
+    },
+    {
+      "at": "2026-12-21T09:34:19+08:00",
+      "kind": "note",
+      "purpose": "app-ready",
+      "main_window": "2035600",
+      "title": "无标题 - ArcMap"
+    },
+    {
+      "at": "2026-12-21T09:34:19+08:00",
+      "kind": "step_end",
+      "step": "launch",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T09:34:19+08:00",
+      "kind": "step_start",
+      "step": "open-shell",
+      "title": "通过 Open 对话框打开空白综合风险工程"
+    },
+    {
+      "at": "2026-12-21T09:34:30+08:00",
+      "kind": "invoke",
+      "purpose": "open-project",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\composite\\v2_composite_layer.mxd"
+    },
+    {
+      "at": "2026-12-21T09:34:32+08:00",
+      "kind": "invoke",
+      "purpose": "open-dialog-confirm",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\composite\\v2_composite_layer.mxd"
+    },
+    {
+      "at": "2026-12-21T09:34:35+08:00",
+      "kind": "note",
+      "purpose": "project-opened",
+      "expected_title": "v2_composite_layer.mxd"
+    },
+    {
+      "at": "2026-12-21T09:34:35+08:00",
+      "kind": "check",
+      "name": "project title shows v2_composite_layer.mxd",
+      "ok": true,
+      "detail": "v2_composite_layer.mxd - ArcMap"
+    },
+    {
+      "at": "2026-12-21T09:34:37+08:00",
+      "kind": "check",
+      "name": "screenshot:01_blank_composite_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=4, sha256=04fcceb260e9"
+    },
+    {
+      "at": "2026-12-21T09:34:37+08:00",
+      "kind": "screenshot",
+      "name": "01_blank_composite_project",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/01_blank_composite_project.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_composite_layer.mxd - ArcMap",
+      "caption": "01｜空白工程：仅有空数据框，综合风险分图层尚未读入。"
+    },
+    {
+      "at": "2026-12-21T09:34:37+08:00",
+      "kind": "step_end",
+      "step": "open-shell",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T09:34:37+08:00",
+      "kind": "step_start",
+      "step": "add-data",
+      "title": "用 Add Data 对话框读入综合风险分显示栅格"
+    },
+    {
+      "at": "2026-12-21T09:34:49+08:00",
+      "kind": "invoke",
+      "purpose": "add-data-open-dialog",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\composite\\v2_composite_display.tif"
+    },
+    {
+      "at": "2026-12-21T09:34:52+08:00",
+      "kind": "check",
+      "name": "screenshot:02_add_data_dialog:full-res-foreground",
+      "ok": true,
+      "detail": "739x501, fg=true, overlays_hidden=5, sha256=3785afef6e23"
+    },
+    {
+      "at": "2026-12-21T09:34:52+08:00",
+      "kind": "screenshot",
+      "name": "02_add_data_dialog",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/02_add_data_dialog.png",
+      "width": 739,
+      "height": 501,
+      "title": "Add Data",
+      "caption": "02｜Add Data 对话框：Name 框内填入 v2_composite_display.tif 的路径。"
+    },
+    {
+      "at": "2026-12-21T09:34:52+08:00",
+      "kind": "step_end",
+      "step": "add-data",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T09:34:52+08:00",
+      "kind": "step_start",
+      "step": "confirm-add",
+      "title": "确认 Add，验证综合风险栅格进入内容列表并按嵌入色表渲染"
+    },
+    {
+      "at": "2026-12-21T09:34:52+08:00",
+      "kind": "invoke",
+      "purpose": "add-data-confirm",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\composite\\v2_composite_display.tif"
+    },
+    {
+      "at": "2026-12-21T09:35:08+08:00",
+      "kind": "check",
+      "name": "composite display layer present in TOC",
+      "ok": true,
+      "detail": "- [1/725114/0/1582995528] TreeItem selected=true expanded=false valueWritable=true \"v2_composite_display.tif\" = \"v2_composite_display.tif\" patterns=[\"SelectionItem\", \"ExpandCollapse\", \"ScrollItem\", \"V"
+    },
+    {
+      "at": "2026-12-21T09:35:19+08:00",
+      "kind": "check",
+      "name": "project still titled v2_composite_layer.mxd",
+      "ok": true,
+      "detail": "- [42/2035600] Window \"v2_composite_layer.mxd - ArcMap\" patterns=[\"Transform\", \"Window\"]"
+    },
+    {
+      "at": "2026-12-21T09:35:21+08:00",
+      "kind": "check",
+      "name": "screenshot:03_composite_layer_rendered:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=4, sha256=ead4a6584494"
+    },
+    {
+      "at": "2026-12-21T09:35:21+08:00",
+      "kind": "screenshot",
+      "name": "03_composite_layer_rendered",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/03_composite_layer_rendered.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_composite_layer.mxd - ArcMap",
+      "caption": "03｜综合风险分已加入数据框：深靛紫=低正分，紫红/珊瑚橙=中高，亮金=最高；仅正暴露单元着色。"
+    },
+    {
+      "at": "2026-12-21T09:35:21+08:00",
+      "kind": "check",
+      "name": "rendered screenshot is full-res foreground",
+      "ok": true,
+      "detail": "3840x2088; fg=true"
+    },
+    {
+      "at": "2026-12-21T09:35:21+08:00",
+      "kind": "step_end",
+      "step": "confirm-add",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T09:35:21+08:00",
+      "kind": "step_start",
+      "step": "save-project",
+      "title": "保存综合风险工程并确认 MXD 写回文件"
+    },
+    {
+      "at": "2026-12-21T09:35:32+08:00",
+      "kind": "invoke",
+      "purpose": "save-project",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\composite\\v2_composite_layer.mxd"
+    },
+    {
+      "at": "2026-12-21T09:35:34+08:00",
+      "kind": "check",
+      "name": "MXD mtime changed after Save",
+      "ok": true,
+      "detail": "before=1797816798776, after=1797816932948, size 792064->1097728"
+    },
+    {
+      "at": "2026-12-21T09:35:35+08:00",
+      "kind": "check",
+      "name": "screenshot:04_saved_composite_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=4, sha256=f73400706d55"
+    },
+    {
+      "at": "2026-12-21T09:35:35+08:00",
+      "kind": "screenshot",
+      "name": "04_saved_composite_project",
+      "file": "automation/runs/stage3_composite_2026-12-21/screenshots/04_saved_composite_project.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_composite_layer.mxd - ArcMap",
+      "caption": "04｜保存后的综合风险工程，正暴露单元的综合分热色带仍可见，等待下一阶段 GNSS 可用区。"
+    },
+    {
+      "at": "2026-12-21T09:35:35+08:00",
+      "kind": "step_end",
+      "step": "save-project",
+      "status": "ok"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "layers/composite/v2_composite_layer.mxd",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/composite/v2_composite_display.tif",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/composite/v2_composite_score_30m.tif",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/composite/v2_composite_units.shp",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/composite/v2_composite_layer_preview.png",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/composite/composite_unit_attributes.csv",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/composite/v2_composite_layer_info.json",
+      "exists_at_start": true
+    }
+  ],
+  "limitations": [
+    "本层是坡体单元级综合风险分 R = S_n × E_n（主方案），显示分 = 100R；尚未叠加 GNSS 约束，也不是最终监测站址。",
+    "S 是 0–100 相对易发性指数；E 是 D_phi25 到达建成区的暴露面积；R 是相对监测优先指数，不是概率或货币损失。",
+    "只有 23 个有建成区暴露的坡体单元 R>0；其余 416 个 E=0、R=0，不代表没有滑坡可能（S 仍可能高），只是本层在该运动情景下没有触及建成区。",
+    "乘性方案要求“易发”与“暴露”同时不低；若需取舍不同的易发/暴露权衡，须另跑加性敏感性，本层不混入。",
+    "显示色带为深靛紫（低正分）→紫红→珊瑚橙→亮金（高正分）；仅正暴露单元着色，灰色为 R=0 单元；只作读图，数值请读单波段评分栅格或 shapefile。",
+    "依赖 Stage 1 的 S 与 Stage 2 的 D_phi25/E；它们由 v1 几何和 v2 冻结结果产生，不含设计院新数据。"
+  ],
+  "design_institute_handoff": {
+    "intended_use": "后续设计院提供更实际的易发 S、运动参数/模型或暴露 E 时，按 uid 替换对应单元表后重跑本层；GNSS 层最后用综合风险分作为候选区的优先依据并与其它约束叠加。",
+    "stage_3_inputs": [
+      "layers/risk/risk_layer_attributes.csv (s_combo)",
+      "layers/motion/motion_unit_attributes.csv (e_ha)"
+    ],
+    "contract": "439 个 uid；S_COMBO_MUL（或新 S）与 E_ha 非负；R = minmax(S) × (E/max E) 为主方案；保留 uid/risk_R/risk_score/rank_R/prio_rank 字段契约。"
+  },
+  "inputs": [
+    {
+      "file": "layers/composite/v2_composite_layer.mxd",
+      "bytes": 792064,
+      "sha256": "ff18c37d8761967c9e3a751c4240461f29fd7dc3f4373ef186ab235fe6f8ae80"
+    },
+    {
+      "file": "layers/composite/v2_composite_display.tif",
+      "bytes": 44825,
+      "sha256": "e4a332582075a408ce67ad0bd4ae16d1fd6147911169c82b6455f3f7b99d1dad"
+    },
+    {
+      "file": "layers/composite/v2_composite_layer_preview.png",
+      "bytes": 946557,
+      "sha256": "560d490e507367bb59063c589573f5549765d3db861c56bada8339b0552721a9"
+    },
+    {
+      "file": "layers/composite/composite_unit_attributes.csv",
+      "bytes": 33368,
+      "sha256": "3d484b7624d3c9c67bfb504fb2dfe278f5ee0fc37ca8680e3cdd7ac1d229a334"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "layers/composite/v2_composite_layer.mxd",
+      "bytes": 1097728,
+      "sha256": "d08f3f52bf32288fa06108788302aff1f370c0304ad57e5c66ace612504f1dc7"
+    },
+    {
+      "file": "layers/composite/v2_composite_display.tif",
+      "bytes": 44825,
+      "sha256": "e4a332582075a408ce67ad0bd4ae16d1fd6147911169c82b6455f3f7b99d1dad"
+    }
+  ],
+  "stage_boundary": "integrated unit-level risk score (S_n x E_n) only; no GNSS usable area, GNSS candidate points or final site selection yet"
+}

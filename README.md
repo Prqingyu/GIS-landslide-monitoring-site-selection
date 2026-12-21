@@ -12,9 +12,9 @@
 
 v2 文件：`scripts/v2/`（`16_v2_curvature.py`、`v2_motion.py`、`v2_factors.py`、`v2_ahp.py`、`v2_models.py`、`v2_risk.py`、`v2_ahp_sensitivity.py`、`v2_motion_sensitivity.py`、`v2_case_study.py`、`v2_gnss.py`、`v2_inertia_check.py`、`v2_figs.py`）；输出 `data/v2/out/` 与 `figs/v2_01`–`v2_06`；来源附录 `v2_文献核实_2026-12-20.md`、`v2_地质数据补查_2026-12-20.md`（`data/v2/geo/` 只收入小体积单元汇总，不收入 geo3al/CN-faults 栅格或 shp）。重跑顺序见报告 §7.2。
 
-## 分层推进：Stage 1 静态风险图层 → Stage 2 物理模拟运动层（2026-12-21）
+## 分层推进：Stage 1 静态风险 → Stage 2 物理运动 → Stage 3 综合风险分（2026-12-21）
 
-按“先风险图层 → 再物理模拟运动层 → 再综合风险分 → 最后 GNSS 监测点可用区层”的顺序推进，不提前合成后几层。**现在已完成前两层：静态易发 S 与 D_phi25 物理模拟到达/暴露；还没有综合风险分、最终排名或 GNSS 可用区。**
+按“先风险图层 → 再物理模拟运动层 → 再综合风险分 → 最后 GNSS 监测点可用区层”的顺序推进，不提前做最后一层。**现在已完成三层：静态易发 S、D_phi25 物理模拟到达/暴露，以及由二者合成的综合风险分 R；GNSS 可用区层还没有做。**
 
 ### Stage 1：静态易发风险 S（已完成）
 - 图层本体与字段说明：[layers/risk/README.md](layers/risk/README.md)；数据：`layers/risk/v2_risk_units.shp`、`layers/risk/v2_risk_static_30m.tif`、调色板显示栅格 `layers/risk/v2_risk_display.tif`、工程 `layers/risk/v2_risk_layer.mxd`。
@@ -25,7 +25,13 @@ v2 文件：`scripts/v2/`（`16_v2_curvature.py`、`v2_motion.py`、`v2_factors.
 - 运动层本体与字段说明：[layers/motion/README.md](layers/motion/README.md)；主值栅格 `layers/motion/v2_motion_reach_count_30m.tif`（每格可到达的来源坡体数 1–12，17,943 格 / 16.149 km²）、平均最短路径 `layers/motion/v2_motion_meandist_30m.tif`、运动/暴露坡体面 `layers/motion/v2_motion_units.shp`、显示层 `layers/motion/v2_motion_display.tif`、工程 `layers/motion/v2_motion_layer.mxd`。
 - 成图预览（连续热色带：浅金=少来源 → 橙 → 深酒红=多来源；大色带明显）：[layers/motion/v2_motion_layer_preview.png](layers/motion/v2_motion_layer_preview.png)。D_phi25 触及建成区 64 格 = 5.76 ha，23 个单元 E>0，单坡体最大 E=1.08 ha（U249）；这是运动/暴露，不含 S 乘积。
 - 自动操作实拍与校验：[runs/stage2_motion_2026-12-21/README.md](automation/runs/stage2_motion_2026-12-21/README.md)、[实拍总览](automation/runs/stage2_motion_2026-12-21/evidence_board.png)，独立校验 57/57 通过。
-- 自动化与截图工具链：[automation/README.md](automation/README.md)（`cua/kit.mjs`、`cua/stage1_risk.mjs`、`cua/stage2_motion.mjs`、`bin/capture.py` 等）。
+
+### Stage 3：综合风险分（已完成）
+- 综合风险分与字段说明：[layers/composite/README.md](layers/composite/README.md)；公式 `S_n = min-max(S_COMBO_MUL)`、`E_n = E_ha/1.08`、`R = S_n × E_n`、显示分 `100R`。数据：`layers/composite/v2_composite_units.shp`、`layers/composite/v2_composite_score_30m.tif`、显示栅格 `layers/composite/v2_composite_display.tif`、工程 `layers/composite/v2_composite_layer.mxd`。
+- 结果：439 个单元中 23 个正分（2,197 个 30m 格）、416 个 E=0 零分。综合风险前五 **U297 42.19、U249 32.80、U275 29.93、U274 26.52、U353 23.15**（R×100）；与冻结 v2 主方案 D_phi25 + S_COMBO_MUL 的 R/排名逐单元一致。R=0 只是未暴露，不代表无易发性；这不是概率或最终站址。
+- 成图预览（连续 magma-like 色带：深靛紫低 → 紫红 → 珊瑚橙 → 亮金高，仅正暴露单元着色；大色带 + 前五列表/编号）：[layers/composite/v2_composite_layer_preview.png](layers/composite/v2_composite_layer_preview.png)。
+- 自动操作实拍与校验：[runs/stage3_composite_2026-12-21/README.md](automation/runs/stage3_composite_2026-12-21/README.md)、[实拍总览](automation/runs/stage3_composite_2026-12-21/evidence_board.png)，独立校验 64/64 通过。
+- 自动化与截图工具链：[automation/README.md](automation/README.md)（`cua/kit.mjs`、`cua/stage1_risk.mjs`、`cua/stage2_motion.mjs`、`cua/stage3_composite.mjs`、`bin/capture.py` 等）。
 
 ## 先看哪份
 

@@ -1,0 +1,267 @@
+{
+  "schema": "dsh-composite-layer/v1",
+  "stage": "stage-3-composite-risk-score",
+  "generated_at": "2026-12-21T09:37:07+08:00",
+  "main_model": "D",
+  "main_scenario": "phi25",
+  "main_S": "S_COMBO_MUL",
+  "formula": "S_n = min-max(S_COMBO_MUL); E_n = E_ha / max(E_ha); R = S_n * E_n; risk_score = 100 * R",
+  "norms": {
+    "S_min": 25.05744549240941,
+    "S_max": 70.39218289204634,
+    "E_max_ha": 1.08,
+    "note": "min-max is over all 439 units; E_n uses max E=1.08 ha; risk_score is R on a 0-100 relative index scale, not probability"
+  },
+  "n_units": 439,
+  "n_units_positive": 23,
+  "risk_R_positive_range": [
+    0.013345987325377184,
+    0.42191857624737633
+  ],
+  "risk_score_positive_range": [
+    1.3345987325377184,
+    42.19185762473764
+  ],
+  "top5": [
+    {
+      "rank": 1,
+      "uid": 297,
+      "risk_R": 0.421919,
+      "risk_score": 42.19,
+      "s_combo": 50.561,
+      "s_norm": 0.5626,
+      "e_ha": 0.81,
+      "e_norm": 0.75,
+      "cx": 38426581.48,
+      "cy": 2456875.44
+    },
+    {
+      "rank": 2,
+      "uid": 249,
+      "risk_R": 0.328037,
+      "risk_score": 32.8,
+      "s_combo": 39.929,
+      "s_norm": 0.328,
+      "e_ha": 1.08,
+      "e_norm": 1.0,
+      "cx": 38422010.99,
+      "cy": 2458348.53
+    },
+    {
+      "rank": 3,
+      "uid": 275,
+      "risk_R": 0.299339,
+      "risk_score": 29.93,
+      "s_combo": 48.321,
+      "s_norm": 0.5132,
+      "e_ha": 0.63,
+      "e_norm": 0.5833,
+      "cx": 38425852.79,
+      "cy": 2457430.85
+    },
+    {
+      "rank": 4,
+      "uid": 274,
+      "risk_R": 0.265248,
+      "risk_score": 26.52,
+      "s_combo": 53.917,
+      "s_norm": 0.6366,
+      "e_ha": 0.45,
+      "e_norm": 0.4167,
+      "cx": 38425954.17,
+      "cy": 2457678.69
+    },
+    {
+      "rank": 5,
+      "uid": 353,
+      "risk_R": 0.23152,
+      "risk_score": 23.15,
+      "s_combo": 67.041,
+      "s_norm": 0.9261,
+      "e_ha": 0.27,
+      "e_norm": 0.25,
+      "cx": 38428273.26,
+      "cy": 2455309.36
+    }
+  ],
+  "display": {
+    "style": "continuous magma-like ramp: deep indigo low -> violet -> magenta -> coral -> orange -> bright gold high; only R>0 units coloured",
+    "stops_t_rgb": [
+      {
+        "t": 0.0,
+        "rgb": [
+          42,
+          12,
+          88
+        ]
+      },
+      {
+        "t": 0.12,
+        "rgb": [
+          74,
+          15,
+          116
+        ]
+      },
+      {
+        "t": 0.25,
+        "rgb": [
+          113,
+          19,
+          140
+        ]
+      },
+      {
+        "t": 0.38,
+        "rgb": [
+          154,
+          31,
+          145
+        ]
+      },
+      {
+        "t": 0.5,
+        "rgb": [
+          197,
+          54,
+          128
+        ]
+      },
+      {
+        "t": 0.62,
+        "rgb": [
+          231,
+          84,
+          100
+        ]
+      },
+      {
+        "t": 0.73,
+        "rgb": [
+          248,
+          119,
+          69
+        ]
+      },
+      {
+        "t": 0.83,
+        "rgb": [
+          253,
+          157,
+          43
+        ]
+      },
+      {
+        "t": 0.92,
+        "rgb": [
+          253,
+          198,
+          53
+        ]
+      },
+      {
+        "t": 1.0,
+        "rgb": [
+          252,
+          232,
+          90
+        ]
+      }
+    ],
+    "range": [
+      1.3345987325377184,
+      42.19185762473764
+    ],
+    "major_ticks": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ]
+  },
+  "contains_GNSS_usable_area": false,
+  "contains_GNSS_candidates": false,
+  "comparison_with_frozen_v2": {
+    "reference": "data/v2/out/v2_final_rank.csv",
+    "max_abs_diff_R": 9.71445146547012e-17,
+    "priority_rank_equal": true,
+    "top5_equal": true
+  },
+  "files": [
+    {
+      "file": "v2_composite_layer_preview.png",
+      "bytes": 946557,
+      "sha256": "560d490e507367bb59063c589573f5549765d3db861c56bada8339b0552721a9"
+    },
+    {
+      "file": "v2_composite_display.tif",
+      "bytes": 44825,
+      "sha256": "e4a332582075a408ce67ad0bd4ae16d1fd6147911169c82b6455f3f7b99d1dad"
+    },
+    {
+      "file": "v2_composite_score_30m.tif",
+      "bytes": 360582,
+      "sha256": "0539f2f037820313c0e39fe9987a47ea687cf6f7409dd58cff3cc8b3af9c8969"
+    },
+    {
+      "file": "composite_unit_attributes.csv",
+      "bytes": 33368,
+      "sha256": "3d484b7624d3c9c67bfb504fb2dfe278f5ee0fc37ca8680e3cdd7ac1d229a334"
+    },
+    {
+      "file": "v2_composite_layer_info.json",
+      "bytes": 5032,
+      "sha256": "c0ddae2b63c334fd077d0bfd3a8ecac6261d888fde0c88f4e08f653735c5915d"
+    },
+    {
+      "file": "v2_composite_units.shp",
+      "bytes": 294700,
+      "sha256": "a31bd92fc1118d25dfb4c496ccbdfc117be89cd45ca0c5d1b71e09d07248b44e"
+    },
+    {
+      "file": "v2_composite_units.shx",
+      "bytes": 3612,
+      "sha256": "633b54139259ae806d94dcc910a0d83b266f663e95544803cb6b5295748feb31"
+    },
+    {
+      "file": "v2_composite_units.dbf",
+      "bytes": 74577,
+      "sha256": "c7f8bcf4581d645655cb0971edeeabddcdf0e1676801c7dc9620a53d93dd911f"
+    },
+    {
+      "file": "v2_composite_units.prj",
+      "bytes": 432,
+      "sha256": "1362cb3910f47b2b5b8499a39cbf899ec7e34244bde1f52cdf0f222385746194"
+    },
+    {
+      "file": "v2_composite_units.cpg",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "file": "v2_composite_units.shp.xml",
+      "bytes": 10600,
+      "sha256": "fb8c0e47b99577ed2ef9d76dbf9bb903d3191e5ce7883185976900cab0660777"
+    },
+    {
+      "file": "v2_composite_units.sbn",
+      "bytes": 4476,
+      "sha256": "0f3b83c0cfa03dd54be603aac0882b1210447fa62f3cfff96f016dc3fe9f72ee"
+    },
+    {
+      "file": "v2_composite_units.sbx",
+      "bytes": 460,
+      "sha256": "802615ae534e52d70483d22857a599a1624bc565eecf7baecea99eb7153c00f4"
+    },
+    {
+      "file": "v2_composite_layer.mxd",
+      "bytes": 1097728,
+      "sha256": "d08f3f52bf32288fa06108788302aff1f370c0304ad57e5c66ace612504f1dc7"
+    }
+  ],
+  "run_record": "automation/runs/stage3_composite_2026-12-21/README.md"
+}

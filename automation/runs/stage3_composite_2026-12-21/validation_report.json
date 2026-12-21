@@ -1,0 +1,330 @@
+{
+  "schema": "dsh-stage3-validation/v1",
+  "generated_at": "2026-12-21T09:38:23+08:00",
+  "run": "stage3_composite_2026-12-21",
+  "ok": true,
+  "passed": 64,
+  "total": 64,
+  "checks": [
+    {
+      "name": "manifest exists and status ok",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "manifest stage is stage3-composite-risk",
+      "ok": true,
+      "detail": "stage3-composite-risk"
+    },
+    {
+      "name": "manifest has exactly expected steps all ok",
+      "ok": true,
+      "detail": "['launch', 'open-shell', 'add-data', 'confirm-add', 'save-project']"
+    },
+    {
+      "name": "manifest own checks all ok",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Getting Started dialog was actually dismissed",
+      "ok": true,
+      "detail": "['4264610']"
+    },
+    {
+      "name": "no failure events",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all four expected screenshots present",
+      "ok": true,
+      "detail": "['01_blank_composite_project', '02_add_data_dialog', '03_composite_layer_rendered', '04_saved_composite_project']"
+    },
+    {
+      "name": "screenshot exists: 01_blank_composite_project",
+      "ok": true,
+      "detail": "01_blank_composite_project.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 01_blank_composite_project",
+      "ok": true,
+      "detail": "04fcceb260e9"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 01_blank_composite_project",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 01_blank_composite_project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 02_add_data_dialog",
+      "ok": true,
+      "detail": "02_add_data_dialog.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 02_add_data_dialog",
+      "ok": true,
+      "detail": "3785afef6e23"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 02_add_data_dialog",
+      "ok": true,
+      "detail": "739x501"
+    },
+    {
+      "name": "screenshot foreground target: 02_add_data_dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 03_composite_layer_rendered",
+      "ok": true,
+      "detail": "03_composite_layer_rendered.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 03_composite_layer_rendered",
+      "ok": true,
+      "detail": "ead4a6584494"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 03_composite_layer_rendered",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 03_composite_layer_rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 04_saved_composite_project",
+      "ok": true,
+      "detail": "04_saved_composite_project.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 04_saved_composite_project",
+      "ok": true,
+      "detail": "f73400706d55"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 04_saved_composite_project",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 04_saved_composite_project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 rendered shot is full-res and nonblank",
+      "ok": true,
+      "detail": "[42.265, 41.997, 41.446]"
+    },
+    {
+      "name": "Stage-1 S range and Stage-2 Emax match frozen sources",
+      "ok": true,
+      "detail": "S 25.057..70.392, Emax 1.08"
+    },
+    {
+      "name": "composite attribute table has 439 unique units",
+      "ok": true,
+      "detail": "439"
+    },
+    {
+      "name": "composite required columns present",
+      "ok": true,
+      "detail": "['uid', 'area_km2', 's_combo', 's_norm', 'e_ha', 'e_norm', 'risk_R', 'risk_score', 'rank_R', 'priority_rank', 'top5']"
+    },
+    {
+      "name": "composite contains no additive P05 or alternative score columns",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "composite CSV reproduces S_n, E_n, R, 100R exactly from Stage 1+2",
+      "ok": true,
+      "detail": "max |dR|=9.71e-17"
+    },
+    {
+      "name": "composite ranks match recomputation (unique priority rank 1..439)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "composite risk_R equals frozen v2 final R for all 439 units",
+      "ok": true,
+      "detail": "max diff 0"
+    },
+    {
+      "name": "composite % score equals frozen R_pct within 2-decimal rounding; ranks equal v2",
+      "ok": true,
+      "detail": "max |score-R_pct|=0.0048"
+    },
+    {
+      "name": "23 positive-risk units and 416 zero-risk units",
+      "ok": true,
+      "detail": "positive=23"
+    },
+    {
+      "name": "composite top five are U297, U249, U275, U274, U353 with 42.19/32.80/29.93/26.52/23.15",
+      "ok": true,
+      "detail": "[{'uid': 297, 'risk_score': 42.19}, {'uid': 249, 'risk_score': 32.8}, {'uid': 275, 'risk_score': 29.93}, {'uid': 274, 'risk_score': 26.52}, {'uid': 353, 'risk_score': 23.15}]"
+    },
+    {
+      "name": "top5 flag is exactly five units and R>0 range 1.3346..42.1919",
+      "ok": true,
+      "detail": "top5 flag=5 min pos=1.3346 max=42.1919"
+    },
+    {
+      "name": "composite top5 all have E>0 and positive S_n",
+      "ok": true,
+      "detail": "[{'uid': 297, 's_norm': 0.563, 'e_ha': 0.81, 'e_norm': 0.75}, {'uid': 249, 's_norm': 0.328, 'e_ha': 1.08, 'e_norm': 1.0}, {'uid': 275, 's_norm': 0.513, 'e_ha': 0.63, 'e_norm': 0.583}, {'uid': 274, 's_norm': 0.637, 'e_ha': 0.45, 'e_norm': 0.417}, {'uid': 353, 's_norm': 0.926, 'e_ha': 0.27, 'e_norm': 0.25}]"
+    },
+    {
+      "name": "score TIFF is Float32 311x289 with nodata -9999 tag",
+      "ok": true,
+      "detail": "mode=F nodata=-9999"
+    },
+    {
+      "name": "score TIFF equals unit risk_score by uid on all unit cells; outside units -9999",
+      "ok": true,
+      "detail": "unit cells=39475, positive cells=2197, zero cells=37278"
+    },
+    {
+      "name": "score raster positive cells 2,197 with zeros 37,278 inside 39,475 unit cells",
+      "ok": true,
+      "detail": "max=42.1919"
+    },
+    {
+      "name": "composite display TIFF is palette GeoTIFF with embedded ColorMap",
+      "ok": true,
+      "detail": "mode=P size=(289, 311)"
+    },
+    {
+      "name": "composite display palette has >=180 distinct colours (continuous ramp)",
+      "ok": true,
+      "detail": "231"
+    },
+    {
+      "name": "composite display shape 311x289",
+      "ok": true,
+      "detail": "(311, 289)"
+    },
+    {
+      "name": "composite display positive non-edge cells use ramp indices 1..192",
+      "ok": true,
+      "detail": "positive nonedge levels 1..192, boundary 201"
+    },
+    {
+      "name": "composite display zero-risk unit interiors stay neutral background (>=216), not coloured ramp",
+      "ok": true,
+      "detail": "min bg=216"
+    },
+    {
+      "name": "composite display low/high palette endpoints match magma ramp",
+      "ok": true,
+      "detail": "low=[42, 12, 88] high=[252, 232, 90]"
+    },
+    {
+      "name": "info formula and norms declare R = S_n * E_n with E_max 1.08 and S min/max",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "info reports 439 units, 23 positive, v2 max diff ~0, top5 order",
+      "ok": true,
+      "detail": "9.71445146547012e-17"
+    },
+    {
+      "name": "info stage boundary: no GNSS and composite only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "composite display ramp style is magma-like with 5-point ticks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "composite polished preview size 2302x2210",
+      "ok": true,
+      "detail": "(2302, 2210)"
+    },
+    {
+      "name": "composite shapefile component present: v2_composite_units.shp",
+      "ok": true,
+      "detail": "294700"
+    },
+    {
+      "name": "composite shapefile component present: v2_composite_units.shx",
+      "ok": true,
+      "detail": "3612"
+    },
+    {
+      "name": "composite shapefile component present: v2_composite_units.dbf",
+      "ok": true,
+      "detail": "74577"
+    },
+    {
+      "name": "composite shapefile component present: v2_composite_units.prj",
+      "ok": true,
+      "detail": "432"
+    },
+    {
+      "name": "composite DBF parsed independently with 439 active records",
+      "ok": true,
+      "detail": "439"
+    },
+    {
+      "name": "composite DBF fields include risk/rank/top5 and are <=10 chars",
+      "ok": true,
+      "detail": "['uid', 'area_km2', 's_combo', 's_norm', 'e_ha', 'e_norm', 'risk_R', 'risk_score', 'rank_R', 'prio_rank', 'top5']"
+    },
+    {
+      "name": "composite DBF uid set matches CSV",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "composite DBF risk_R/risk_score/rank/prio/top5 agree with CSV",
+      "ok": true,
+      "detail": "max diff R 4.73e-13, score 4.73e-11"
+    },
+    {
+      "name": "composite DBF top five ranking",
+      "ok": true,
+      "detail": "[{'uid': 297, 'risk_score': 42.19}, {'uid': 249, 'risk_score': 32.8}, {'uid': 275, 'risk_score': 29.93}, {'uid': 274, 'risk_score': 26.52}, {'uid': 353, 'risk_score': 23.15}]"
+    },
+    {
+      "name": "composite shapefile .prj is CGCS2000 zone-38 Gauss-Kruger EPSG:4526",
+      "ok": true,
+      "detail": "PROJCS[\"CGCS2000_3_Degree_GK_Zone_38\",GEOGCS[\"GCS_China_Geodetic_Coord"
+    },
+    {
+      "name": "Stage-1 risk MXD and Stage-2 motion MXD remain (not overwritten)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "composite project MXD exists and grew from blank shell (has layer)",
+      "ok": true,
+      "detail": "1097728"
+    },
+    {
+      "name": "manifest output hash matches current file: v2_composite_layer.mxd",
+      "ok": true,
+      "detail": "d08f3f52bf32"
+    },
+    {
+      "name": "manifest output hash matches current file: v2_composite_display.tif",
+      "ok": true,
+      "detail": "e4a332582075"
+    }
+  ]
+}
