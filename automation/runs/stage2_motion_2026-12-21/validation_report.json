@@ -1,0 +1,295 @@
+{
+  "schema": "dsh-stage2-validation/v1",
+  "generated_at": "2026-12-21T09:27:03+08:00",
+  "run": "stage2_motion_2026-12-21",
+  "ok": true,
+  "passed": 57,
+  "total": 57,
+  "checks": [
+    {
+      "name": "manifest exists and status ok",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "manifest stage is stage2-motion-layer",
+      "ok": true,
+      "detail": "stage2-motion-layer"
+    },
+    {
+      "name": "manifest has exactly expected steps all ok",
+      "ok": true,
+      "detail": "['launch', 'open-shell', 'add-data', 'confirm-add', 'save-project']"
+    },
+    {
+      "name": "manifest own checks all ok",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Getting Started dialog was actually dismissed",
+      "ok": true,
+      "detail": "['1183814']"
+    },
+    {
+      "name": "no failure events",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all four expected screenshots present",
+      "ok": true,
+      "detail": "['01_blank_motion_project', '02_add_data_dialog', '03_motion_layer_rendered', '04_saved_motion_project']"
+    },
+    {
+      "name": "screenshot exists: 01_blank_motion_project",
+      "ok": true,
+      "detail": "01_blank_motion_project.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 01_blank_motion_project",
+      "ok": true,
+      "detail": "cb6059698476"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 01_blank_motion_project",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 01_blank_motion_project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 02_add_data_dialog",
+      "ok": true,
+      "detail": "02_add_data_dialog.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 02_add_data_dialog",
+      "ok": true,
+      "detail": "3785afef6e23"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 02_add_data_dialog",
+      "ok": true,
+      "detail": "739x501"
+    },
+    {
+      "name": "screenshot foreground target: 02_add_data_dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 03_motion_layer_rendered",
+      "ok": true,
+      "detail": "03_motion_layer_rendered.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 03_motion_layer_rendered",
+      "ok": true,
+      "detail": "130a41797389"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 03_motion_layer_rendered",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 03_motion_layer_rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot exists: 04_saved_motion_project",
+      "ok": true,
+      "detail": "04_saved_motion_project.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 04_saved_motion_project",
+      "ok": true,
+      "detail": "f4869efa3f87"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 04_saved_motion_project",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 04_saved_motion_project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 rendered shot is full-res and nonblank",
+      "ok": true,
+      "detail": "[43.636, 43.43, 45.373]"
+    },
+    {
+      "name": "motion unit table has 439 unique uids",
+      "ok": true,
+      "detail": "439"
+    },
+    {
+      "name": "motion table is exactly D_phi25 unit metrics (uid aligned)",
+      "ok": true,
+      "detail": "E sum=5.76, reach sum=27049"
+    },
+    {
+      "name": "motion table excludes S/composite risk columns",
+      "ok": true,
+      "detail": "['uid', 'area_km2', 'e_ha', 'reach_cells', 'reach_km2', 'dmax_m', 'dmean_m', 'lowext_m', 'states', 'expanded']"
+    },
+    {
+      "name": "E_total 5.76 ha over 23 units; Emax 1.08 ha",
+      "ok": true,
+      "detail": "sum=5.76 n>0=23 max=1.08"
+    },
+    {
+      "name": "top exposure units are U249, U297, U275, U244, U331",
+      "ok": true,
+      "detail": "[{'uid': 249, 'e_ha': 1.08}, {'uid': 297, 'e_ha': 0.81}, {'uid': 275, 'e_ha': 0.63}, {'uid': 244, 'e_ha': 0.54}, {'uid': 331, 'e_ha': 0.54}]"
+    },
+    {
+      "name": "dmax mean ~211.0 m (D_phi25 source consistency)",
+      "ok": true,
+      "detail": "211.0"
+    },
+    {
+      "name": "frozen D_phi25 mask: 17,943 reached cells, max 12 source units, mean 1.507",
+      "ok": true,
+      "detail": "union=17943 max=12 mean=1.507"
+    },
+    {
+      "name": "arrival-count distribution matches frozen D_phi25",
+      "ok": true,
+      "detail": "{1: 12639, 2: 3162, 3: 1257, 4: 462, 5: 231, 6: 106, 7: 59, 8: 9, 9: 3, 10: 4, 11: 8, 12: 3}"
+    },
+    {
+      "name": "reach-count TIFF is 16-bit integer 311x289 with geotiff keys",
+      "ok": true,
+      "detail": "mode=I;16 size=(289, 311) dtype=int32"
+    },
+    {
+      "name": "reach-count TIFF equals frozen D_phi25 nsrc cell by cell",
+      "ok": true,
+      "detail": "n=17943"
+    },
+    {
+      "name": "mean-distance TIFF is Float32 with nodata -9999 tag",
+      "ok": true,
+      "detail": "mode=F nodata=-9999"
+    },
+    {
+      "name": "mean-distance valid only on reached cells, finite nonnegative; 0 at sources",
+      "ok": true,
+      "detail": "valid=17943 zero=9765 max=622.84"
+    },
+    {
+      "name": "motion display TIFF is palette GeoTIFF with embedded ColorMap",
+      "ok": true,
+      "detail": "mode=P size=(289, 311)"
+    },
+    {
+      "name": "motion display palette has >=180 distinct colours (continuous ramp)",
+      "ok": true,
+      "detail": "235"
+    },
+    {
+      "name": "motion display uses .prj/CRS-consistent grid extent 289x311",
+      "ok": true,
+      "detail": "(311, 289)"
+    },
+    {
+      "name": "motion display arrival cells use palette indices 1..192 (not default stretch)",
+      "ok": true,
+      "detail": "arrival levels=1..175, background>=201, boundary=201"
+    },
+    {
+      "name": "display ramp low count is pale gold and high is deep wine",
+      "ok": true,
+      "detail": "low rgb=[255, 237, 160] high rgb=[128, 0, 38]"
+    },
+    {
+      "name": "info declares YlOrRd-like continuous motion ramp and boundary (no S/composite)",
+      "ok": true,
+      "detail": "continuous YlOrRd-like heat ramp (pale gold low -> amber/orange -> red -> deep wine high); encodes arrival overlap count, not risk S or probability"
+    },
+    {
+      "name": "info reports correct arrival/exposure/distance stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "motion preview at polishing report size",
+      "ok": true,
+      "detail": "(2272, 2190)"
+    },
+    {
+      "name": "motion shapefile component present: v2_motion_units.shp",
+      "ok": true,
+      "detail": "294700"
+    },
+    {
+      "name": "motion shapefile component present: v2_motion_units.shx",
+      "ok": true,
+      "detail": "3612"
+    },
+    {
+      "name": "motion shapefile component present: v2_motion_units.dbf",
+      "ok": true,
+      "detail": "68399"
+    },
+    {
+      "name": "motion shapefile component present: v2_motion_units.prj",
+      "ok": true,
+      "detail": "432"
+    },
+    {
+      "name": "motion DBF parsed independently with 439 active records",
+      "ok": true,
+      "detail": "439"
+    },
+    {
+      "name": "motion DBF has required motion fields and no s_combo/rank_s",
+      "ok": true,
+      "detail": "['uid', 'e_ha', 'reach_cel', 'reach_km2', 'dmax_m', 'dmean_m', 'lowext_m', 'states', 'expanded', 'area_km2']"
+    },
+    {
+      "name": "motion DBF uid set matches CSV",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "motion DBF E/runout/state fields agree with CSV",
+      "ok": true,
+      "detail": "max E diff 0, max dmax diff 0"
+    },
+    {
+      "name": "motion shapefile .prj is CGCS2000 zone-38 Gauss-Kruger EPSG:4526",
+      "ok": true,
+      "detail": "PROJCS[\"CGCS2000_3_Degree_GK_Zone_38\",GEOGCS[\"GCS_China_Geodetic_Coordinate_Syst"
+    },
+    {
+      "name": "Stage-1 risk MXD still exists (not overwritten by motion stage)",
+      "ok": true,
+      "detail": "1097728"
+    },
+    {
+      "name": "motion project MXD exists and grew from blank shell (has layer)",
+      "ok": true,
+      "detail": "1097728"
+    },
+    {
+      "name": "manifest output hash matches current file: v2_motion_layer.mxd",
+      "ok": true,
+      "detail": "0c6a88f34131"
+    },
+    {
+      "name": "manifest output hash matches current file: v2_motion_display.tif",
+      "ok": true,
+      "detail": "24e8847a8301"
+    }
+  ]
+}

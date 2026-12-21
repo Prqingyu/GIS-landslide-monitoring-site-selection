@@ -1,0 +1,206 @@
+{
+  "stage": "stage-2-physical-motion-layer",
+  "component": "motion arrival / overlap / exposure from D",
+  "motion_model": "D (Holmgren multi-direction x=4 + Flow-R proportional persistence + SFLM energy height)",
+  "scenario": "phi25",
+  "parameters": {
+    "phi_deg": 25.0,
+    "e0_m": 0.0,
+    "vmax_m_per_s": 20.0,
+    "emax_m": 20.39,
+    "x": 4.0,
+    "persistence": "proportional",
+    "p_min": 0.02,
+    "topk": 4,
+    "up_eps": 0.02,
+    "break_loss": 0.0,
+    "elevation_source": "original DEM (not filled DEM)",
+    "accumulation": "decision D_phi25 frozen v2 main motion scenario"
+  },
+  "arrival_grid": {
+    "meaning": "nsrc(cell): number of distinct slope units whose simulated motion reaches the cell; not probability",
+    "union_cells": 17943,
+    "union_area_km2": 16.149,
+    "values": [
+      1,
+      12
+    ],
+    "distribution_nonzero": {
+      "1": 12639,
+      "2": 3162,
+      "3": 1257,
+      "4": 462,
+      "5": 231,
+      "6": 106,
+      "7": 59,
+      "8": 9,
+      "9": 3,
+      "10": 4,
+      "11": 8,
+      "12": 3
+    },
+    "mean_units_per_union_cell": 1.507
+  },
+  "exposure": {
+    "E_total_ha": 5.76,
+    "built_touched_cells": 64,
+    "n_units_with_E": 23,
+    "E_max_ha": 1.08,
+    "built_cells_ge2": 7,
+    "built_cells_ge3": 2,
+    "mean_units_per_built_touched": 1.141,
+    "note": "E_U = sum over reached built cells c of 900 m2 / n(c); n(c)=number of source units reaching c. Non-overlapping total exposure = 5.76 ha.",
+    "top_units_by_E": [
+      {
+        "uid": 249,
+        "e_ha": 1.08,
+        "dmax_m": 120.0,
+        "lowext_m": 0.0
+      },
+      {
+        "uid": 297,
+        "e_ha": 0.81,
+        "dmax_m": 72.43,
+        "lowext_m": 0.0
+      },
+      {
+        "uid": 275,
+        "e_ha": 0.63,
+        "dmax_m": 120.0,
+        "lowext_m": 30.0
+      },
+      {
+        "uid": 244,
+        "e_ha": 0.54,
+        "dmax_m": 162.43,
+        "lowext_m": 0.0
+      },
+      {
+        "uid": 331,
+        "e_ha": 0.54,
+        "dmax_m": 90.0,
+        "lowext_m": 0.0
+      },
+      {
+        "uid": 274,
+        "e_ha": 0.45,
+        "dmax_m": 84.85,
+        "lowext_m": 0.0
+      },
+      {
+        "uid": 247,
+        "e_ha": 0.27,
+        "dmax_m": 30.0,
+        "lowext_m": 0.0
+      },
+      {
+        "uid": 353,
+        "e_ha": 0.27,
+        "dmax_m": 294.85,
+        "lowext_m": 0.0
+      },
+      {
+        "uid": 301,
+        "e_ha": 0.18,
+        "dmax_m": 42.43,
+        "lowext_m": 0.0
+      },
+      {
+        "uid": 330,
+        "e_ha": 0.18,
+        "dmax_m": 90.0,
+        "lowext_m": 0.0
+      }
+    ]
+  },
+  "distance_grid": {
+    "meaning": "mean shortest path length (m) from the sources of each reaching unit to the cell; sources are 0 m; averaged over reaching units; -9999 where un-reached",
+    "valid_cells": 17943,
+    "nonzero_cells": 8178,
+    "max_mean_m": 622.84
+  },
+  "colorbar": {
+    "style": "continuous YlOrRd-like heat ramp (pale gold low -> amber/orange -> red -> deep wine high); encodes arrival overlap count, not risk S or probability",
+    "stops_t_rgb": [
+      {
+        "t": 0.0,
+        "rgb": [
+          255,
+          237,
+          160
+        ]
+      },
+      {
+        "t": 0.15,
+        "rgb": [
+          254,
+          217,
+          118
+        ]
+      },
+      {
+        "t": 0.3,
+        "rgb": [
+          254,
+          178,
+          76
+        ]
+      },
+      {
+        "t": 0.42,
+        "rgb": [
+          253,
+          141,
+          60
+        ]
+      },
+      {
+        "t": 0.54,
+        "rgb": [
+          252,
+          100,
+          45
+        ]
+      },
+      {
+        "t": 0.65,
+        "rgb": [
+          252,
+          78,
+          42
+        ]
+      },
+      {
+        "t": 0.76,
+        "rgb": [
+          227,
+          34,
+          27
+        ]
+      },
+      {
+        "t": 0.88,
+        "rgb": [
+          189,
+          0,
+          38
+        ]
+      },
+      {
+        "t": 1.0,
+        "rgb": [
+          128,
+          0,
+          38
+        ]
+      }
+    ],
+    "range": [
+      1,
+      12
+    ],
+    "major_tick_step": 2
+  },
+  "boundary": "physical motion arrival/exposure only; S not multiplied; no composite risk score or ranking yet",
+  "reference": "v2 report 2026-12-20 D_phi25; scripts/v2/v2_motion.py mfd"
+}
