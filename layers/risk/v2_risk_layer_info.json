@@ -1,0 +1,174 @@
+{
+  "stage": "stage-1-static-risk-layer",
+  "scheme": "S_COMBO_MUL (v2 main static susceptibility)",
+  "value_field": "s_combo",
+  "value_range": [
+    25.0574,
+    70.3922
+  ],
+  "score_note": "0-100 relative susceptibility index, not a probability; exposure/runout not included",
+  "colorbar": {
+    "style": "continuous RdYlBu_r (blue=low -> pale yellow -> orange -> dark red=high)",
+    "stops_t_rgb": [
+      {
+        "t": 0.0,
+        "rgb": [
+          49,
+          54,
+          149
+        ]
+      },
+      {
+        "t": 0.1,
+        "rgb": [
+          69,
+          117,
+          180
+        ]
+      },
+      {
+        "t": 0.25,
+        "rgb": [
+          116,
+          173,
+          209
+        ]
+      },
+      {
+        "t": 0.4,
+        "rgb": [
+          171,
+          217,
+          233
+        ]
+      },
+      {
+        "t": 0.5,
+        "rgb": [
+          224,
+          243,
+          248
+        ]
+      },
+      {
+        "t": 0.58,
+        "rgb": [
+          255,
+          255,
+          191
+        ]
+      },
+      {
+        "t": 0.68,
+        "rgb": [
+          254,
+          224,
+          144
+        ]
+      },
+      {
+        "t": 0.78,
+        "rgb": [
+          253,
+          174,
+          97
+        ]
+      },
+      {
+        "t": 0.88,
+        "rgb": [
+          244,
+          109,
+          67
+        ]
+      },
+      {
+        "t": 0.95,
+        "rgb": [
+          215,
+          48,
+          39
+        ]
+      },
+      {
+        "t": 1.0,
+        "rgb": [
+          165,
+          0,
+          38
+        ]
+      }
+    ],
+    "major_tick_step": 5
+  },
+  "reference_quintiles": {
+    "note": "equal-frequency cut positions shown as thin marks only; not thresholds and not used for coloring",
+    "breaks": [
+      41.945288,
+      46.705415,
+      51.442211,
+      56.656679
+    ],
+    "counts": [
+      88,
+      88,
+      87,
+      88,
+      88
+    ]
+  },
+  "top10_s": [
+    {
+      "uid": 80,
+      "s_combo": 70.3922,
+      "rank_s": 1
+    },
+    {
+      "uid": 109,
+      "s_combo": 69.4519,
+      "rank_s": 2
+    },
+    {
+      "uid": 181,
+      "s_combo": 69.2973,
+      "rank_s": 3
+    },
+    {
+      "uid": 45,
+      "s_combo": 68.1176,
+      "rank_s": 4
+    },
+    {
+      "uid": 204,
+      "s_combo": 68.0001,
+      "rank_s": 5
+    },
+    {
+      "uid": 58,
+      "s_combo": 67.9534,
+      "rank_s": 6
+    },
+    {
+      "uid": 353,
+      "s_combo": 67.041,
+      "rank_s": 7
+    },
+    {
+      "uid": 55,
+      "s_combo": 66.408,
+      "rank_s": 8
+    },
+    {
+      "uid": 32,
+      "s_combo": 66.1706,
+      "rank_s": 9
+    },
+    {
+      "uid": 101,
+      "s_combo": 65.8567,
+      "rank_s": 10
+    }
+  ],
+  "exposure_included": false,
+  "motion_included": false
+}

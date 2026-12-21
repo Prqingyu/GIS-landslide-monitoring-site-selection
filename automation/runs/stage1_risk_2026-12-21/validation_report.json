@@ -1,0 +1,377 @@
+{
+  "schema": "dsh-stage1-validation/v1",
+  "generated_at": "2026-12-21T09:11:41+08:00",
+  "run": "stage1_risk_2026-12-21",
+  "ok": true,
+  "passed": 59,
+  "total": 59,
+  "checks": [
+    {
+      "name": "manifest exists and status ok",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "manifest stage is stage1-risk-layer",
+      "ok": true,
+      "detail": "stage1-risk-layer"
+    },
+    {
+      "name": "manifest has exactly expected steps all ok",
+      "ok": true,
+      "detail": [
+        "launch",
+        "open-shell",
+        "add-data",
+        "confirm-add",
+        "save-project"
+      ]
+    },
+    {
+      "name": "manifest own checks all ok",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "Getting Started dialog was actually dismissed",
+      "ok": true,
+      "detail": [
+        "856696"
+      ]
+    },
+    {
+      "name": "no failure events",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all four expected screenshots present",
+      "ok": true,
+      "detail": [
+        "01_blank_risk_project",
+        "02_add_data_dialog",
+        "03_risk_layer_rendered",
+        "04_saved_risk_project"
+      ]
+    },
+    {
+      "name": "screenshot exists: 01_blank_risk_project",
+      "ok": true,
+      "detail": "01_blank_risk_project.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 01_blank_risk_project",
+      "ok": true,
+      "detail": "8908e13f48e0"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 01_blank_risk_project",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 01_blank_risk_project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot readable / non-blank: 01_blank_risk_project",
+      "ok": true,
+      "detail": [
+        24.373,
+        24.52,
+        24.375
+      ]
+    },
+    {
+      "name": "screenshot exists: 02_add_data_dialog",
+      "ok": true,
+      "detail": "02_add_data_dialog.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 02_add_data_dialog",
+      "ok": true,
+      "detail": "3785afef6e23"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 02_add_data_dialog",
+      "ok": true,
+      "detail": "739x501"
+    },
+    {
+      "name": "screenshot foreground target: 02_add_data_dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot readable / non-blank: 02_add_data_dialog",
+      "ok": true,
+      "detail": [
+        47.149,
+        45.555,
+        47.078
+      ]
+    },
+    {
+      "name": "screenshot exists: 03_risk_layer_rendered",
+      "ok": true,
+      "detail": "03_risk_layer_rendered.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 03_risk_layer_rendered",
+      "ok": true,
+      "detail": "ad8b5c7d023f"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 03_risk_layer_rendered",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 03_risk_layer_rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot readable / non-blank: 03_risk_layer_rendered",
+      "ok": true,
+      "detail": [
+        43.779,
+        42.024,
+        43.975
+      ]
+    },
+    {
+      "name": "screenshot exists: 04_saved_risk_project",
+      "ok": true,
+      "detail": "04_saved_risk_project.png"
+    },
+    {
+      "name": "screenshot hash matches manifest: 04_saved_risk_project",
+      "ok": true,
+      "detail": "bf7de257cfba"
+    },
+    {
+      "name": "screenshot dimensions match manifest: 04_saved_risk_project",
+      "ok": true,
+      "detail": "3840x2088"
+    },
+    {
+      "name": "screenshot foreground target: 04_saved_risk_project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot readable / non-blank: 04_saved_risk_project",
+      "ok": true,
+      "detail": [
+        43.684,
+        42.012,
+        43.988
+      ]
+    },
+    {
+      "name": "03 rendered shot has enough detail",
+      "ok": true,
+      "detail": [
+        43.779,
+        42.024,
+        43.975
+      ]
+    },
+    {
+      "name": "attribute table has 439 unique units",
+      "ok": true,
+      "detail": 439
+    },
+    {
+      "name": "all 439 v2 scores joined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "s_combo reproduces v2 S_COMBO_MUL within 1e-6",
+      "ok": true,
+      "detail": "max_abs_diff=0"
+    },
+    {
+      "name": "s_combo range 25.057..70.392",
+      "ok": true,
+      "detail": "25.057..70.392"
+    },
+    {
+      "name": "top five static S units are 80,109,181,45,204",
+      "ok": true,
+      "detail": [
+        80,
+        109,
+        181,
+        45,
+        204
+      ]
+    },
+    {
+      "name": "top five static S values match v2",
+      "ok": true,
+      "detail": [
+        70.392,
+        69.452,
+        69.297,
+        68.118,
+        68.0
+      ]
+    },
+    {
+      "name": "reference quintile class counts [88,88,87,88,88]",
+      "ok": true,
+      "detail": [
+        88,
+        88,
+        87,
+        88,
+        88
+      ]
+    },
+    {
+      "name": "rank_s is a full permutation 1..439",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unit areas positive and total ~35.5 km2",
+      "ok": true,
+      "detail": 35.528
+    },
+    {
+      "name": "shapefile component present: v2_risk_units.shp",
+      "ok": true,
+      "detail": 294700
+    },
+    {
+      "name": "shapefile component present: v2_risk_units.shx",
+      "ok": true,
+      "detail": 3612
+    },
+    {
+      "name": "shapefile component present: v2_risk_units.dbf",
+      "ok": true,
+      "detail": 53409
+    },
+    {
+      "name": "shapefile component present: v2_risk_units.prj",
+      "ok": true,
+      "detail": 432
+    },
+    {
+      "name": "DBF parsed independently, 439 active records",
+      "ok": true,
+      "detail": 439
+    },
+    {
+      "name": "DBF has required numeric fields",
+      "ok": true,
+      "detail": [
+        "uid",
+        "s_ahp",
+        "s_critic",
+        "s_combo",
+        "s_norm",
+        "s_class",
+        "rank_s",
+        "area_km2"
+      ]
+    },
+    {
+      "name": "DBF uid set equals CSV uid set",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DBF s_combo equals CSV s_combo",
+      "ok": true,
+      "detail": "max_abs_diff=4.99e-11"
+    },
+    {
+      "name": "DBF top five static S uid order",
+      "ok": true,
+      "detail": [
+        80,
+        109,
+        181,
+        45,
+        204
+      ]
+    },
+    {
+      "name": "shapefile .prj defines CGCS2000 zone-38 Gauss-Kruger",
+      "ok": true,
+      "detail": "PROJCS[\"CGCS2000_3_Degree_GK_Zone_38\",GEOGCS[\"GCS_China_Geodetic_Coordinate_System_2000\",D"
+    },
+    {
+      "name": "display raster is palette GeoTIFF with embedded ColorMap (tag 320)",
+      "ok": true,
+      "detail": "mode=P size=(289, 311) tags=[256, 257, 258, 259, 262, 273, 278, 279, 284, 320, 33550, 33922, 34735, 34736, 34737]"
+    },
+    {
+      "name": "display raster palette has many distinct colours (continuous ramp)",
+      "ok": true,
+      "detail": 243
+    },
+    {
+      "name": "display raster has valid grid extent 289x311",
+      "ok": true,
+      "detail": [
+        311,
+        289
+      ]
+    },
+    {
+      "name": "static raster is Float32 311x289 with nodata -9999 tag",
+      "ok": true,
+      "detail": "mode=F shape=(311, 289) nodata=-9999"
+    },
+    {
+      "name": "static raster valid values equal S range",
+      "ok": true,
+      "detail": "n=39475 min=25.057 max=70.392"
+    },
+    {
+      "name": "static raster cells equal unit S values by uid (and nodata outside units)",
+      "ok": true,
+      "detail": "max_abs_diff=0 mask_cells=39475 outside_ok=True"
+    },
+    {
+      "name": "polished preview exists at report size",
+      "ok": true,
+      "detail": [
+        2272,
+        2190
+      ]
+    },
+    {
+      "name": "risk layer info declares continuous colorbar and no exposure/motion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "risk project MXD exists and grew from shell (has layer)",
+      "ok": true,
+      "detail": 1097728
+    },
+    {
+      "name": "manifest output hash matches current file: v2_risk_layer.mxd",
+      "ok": true,
+      "detail": "01eb64b4ad10e3692d7151b5c6261c63f8f8e791582abcb82d3f5e1d1ae73309"
+    },
+    {
+      "name": "manifest output hash matches current file: v2_risk_display.tif",
+      "ok": true,
+      "detail": "7a56b457d97546c70d56108670a981261bd7d61c16fe25352f072eaa680e9700"
+    },
+    {
+      "name": "manifest input hash still matches preview",
+      "ok": true,
+      "detail": "note: preview is rebuilt before run; manifest records its hash"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "dsh-risk-layer/v1",
+  "stage": "stage-1-static-risk-layer",
+  "generated_at": "2026-12-21T09:10:57+08:00",
+  "scheme": "S_COMBO_MUL",
+  "crs": "EPSG:4526 (CGCS2000 / 3-degree GK zone 38)",
+  "cell_m": 30,
+  "n_units": 439,
+  "value_range": [
+    25.0574,
+    70.3922
+  ],
+  "exposure_included": false,
+  "motion_included": false,
+  "display": {
+    "style": "continuous RdYlBu_r (blue=low -> pale yellow -> orange -> dark red=high)",
+    "stops_t_rgb": [
+      {
+        "t": 0.0,
+        "rgb": [
+          49,
+          54,
+          149
+        ]
+      },
+      {
+        "t": 0.1,
+        "rgb": [
+          69,
+          117,
+          180
+        ]
+      },
+      {
+        "t": 0.25,
+        "rgb": [
+          116,
+          173,
+          209
+        ]
+      },
+      {
+        "t": 0.4,
+        "rgb": [
+          171,
+          217,
+          233
+        ]
+      },
+      {
+        "t": 0.5,
+        "rgb": [
+          224,
+          243,
+          248
+        ]
+      },
+      {
+        "t": 0.58,
+        "rgb": [
+          255,
+          255,
+          191
+        ]
+      },
+      {
+        "t": 0.68,
+        "rgb": [
+          254,
+          224,
+          144
+        ]
+      },
+      {
+        "t": 0.78,
+        "rgb": [
+          253,
+          174,
+          97
+        ]
+      },
+      {
+        "t": 0.88,
+        "rgb": [
+          244,
+          109,
+          67
+        ]
+      },
+      {
+        "t": 0.95,
+        "rgb": [
+          215,
+          48,
+          39
+        ]
+      },
+      {
+        "t": 1.0,
+        "rgb": [
+          165,
+          0,
+          38
+        ]
+      }
+    ],
+    "major_tick_step": 5
+  },
+  "reference_quintiles": {
+    "note": "equal-frequency cut positions shown as thin marks only; not thresholds and not used for coloring",
+    "breaks": [
+      41.945288,
+      46.705415,
+      51.442211,
+      56.656679
+    ],
+    "counts": [
+      88,
+      88,
+      87,
+      88,
+      88
+    ]
+  },
+  "files": [
+    {
+      "file": "v2_risk_layer_preview.png",
+      "bytes": 918461,
+      "sha256": "30cc0c4274d58c35453596aab5027d9aa071503071cc2570521fc8e6312ab356"
+    },
+    {
+      "file": "v2_risk_display.tif",
+      "bytes": 39985,
+      "sha256": "7a56b457d97546c70d56108670a981261bd7d61c16fe25352f072eaa680e9700"
+    },
+    {
+      "file": "v2_risk_static_30m.tif",
+      "bytes": 360582,
+      "sha256": "7077b1fccd2f5714a0d8cf76932a6b447201d33778e23e4030c167dcb642700d"
+    },
+    {
+      "file": "v2_risk_units.shp",
+      "bytes": 294700,
+      "sha256": "a31bd92fc1118d25dfb4c496ccbdfc117be89cd45ca0c5d1b71e09d07248b44e"
+    },
+    {
+      "file": "v2_risk_units.shx",
+      "bytes": 3612,
+      "sha256": "633b54139259ae806d94dcc910a0d83b266f663e95544803cb6b5295748feb31"
+    },
+    {
+      "file": "v2_risk_units.dbf",
+      "bytes": 53409,
+      "sha256": "ea87b2c952bd41eb48074a34c13c98ae52b2ee60ebcbc717e63ed27d0c56e1e9"
+    },
+    {
+      "file": "v2_risk_units.prj",
+      "bytes": 432,
+      "sha256": "1362cb3910f47b2b5b8499a39cbf899ec7e34244bde1f52cdf0f222385746194"
+    },
+    {
+      "file": "v2_risk_units.cpg",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "file": "v2_risk_units.shp.xml",
+      "bytes": 9595,
+      "sha256": "29f34dfbe3a483951aa302f8956659aebf3132e765af27e6ccbb8397b168f82d"
+    },
+    {
+      "file": "v2_risk_units.sbn",
+      "bytes": 4476,
+      "sha256": "0f3b83c0cfa03dd54be603aac0882b1210447fa62f3cfff96f016dc3fe9f72ee"
+    },
+    {
+      "file": "v2_risk_units.sbx",
+      "bytes": 460,
+      "sha256": "802615ae534e52d70483d22857a599a1624bc565eecf7baecea99eb7153c00f4"
+    },
+    {
+      "file": "risk_layer_attributes.csv",
+      "bytes": 39850,
+      "sha256": "b52f7a0fce67bc6838d0edadf280a1cc42e8704fd03465ea919f292772f1bb47"
+    },
+    {
+      "file": "v2_risk_layer_info.json",
+      "bytes": 2905,
+      "sha256": "f52c3fc4234a70a42997eb0d45ccac62bb3334dbb3c8961484a51c5eeeb9aa53"
+    },
+    {
+      "file": "v2_risk_layer.mxd",
+      "bytes": 1097728,
+      "sha256": "01eb64b4ad10e3692d7151b5c6261c63f8f8e791582abcb82d3f5e1d1ae73309"
+    }
+  ],
+  "run_record": "automation/runs/stage1_risk_2026-12-21/README.md"
+}

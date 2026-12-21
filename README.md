@@ -12,6 +12,15 @@
 
 v2 文件：`scripts/v2/`（`16_v2_curvature.py`、`v2_motion.py`、`v2_factors.py`、`v2_ahp.py`、`v2_models.py`、`v2_risk.py`、`v2_ahp_sensitivity.py`、`v2_motion_sensitivity.py`、`v2_case_study.py`、`v2_gnss.py`、`v2_inertia_check.py`、`v2_figs.py`）；输出 `data/v2/out/` 与 `figs/v2_01`–`v2_06`；来源附录 `v2_文献核实_2026-12-20.md`、`v2_地质数据补查_2026-12-20.md`（`data/v2/geo/` 只收入小体积单元汇总，不收入 geo3al/CN-faults 栅格或 shp）。重跑顺序见报告 §7.2。
 
+## 分层推进：Stage 1 静态风险图层（2026-12-21）
+
+按“先风险图层 → 再物理模拟运动层 → 再综合风险分 → 最后 GNSS 监测点可用区层”的顺序推进，不提前合成后几层。**现在只完成第一层：静态易发性风险 S**（v2 `S_COMBO_MUL`，439 个坡体单元，25.06–70.39；不含运动、暴露或 GNSS 约束）。
+
+- 图层本体与字段说明：[layers/risk/README.md](layers/risk/README.md)；数据：`layers/risk/v2_risk_units.shp`、`layers/risk/v2_risk_static_30m.tif`、调色板显示栅格 `layers/risk/v2_risk_display.tif`、工程 `layers/risk/v2_risk_layer.mxd`。
+- 成图预览（连续 `RdYlBu_r` 色带：冷蓝低 → 浅黄 → 深红高，右侧大色带/大刻度）：[layers/risk/v2_risk_layer_preview.png](layers/risk/v2_risk_layer_preview.png)。
+- 自动操作实拍（电脑操作 + 中途截图，全分辨率）：[runs/stage1_risk_2026-12-21/README.md](automation/runs/stage1_risk_2026-12-21/README.md)、[实拍总览](automation/runs/stage1_risk_2026-12-21/evidence_board.png)，独立校验 59/59 通过。
+- 自动化与截图工具链：[automation/README.md](automation/README.md)（`cua/kit.mjs`、`cua/stage1_risk.mjs`、`bin/capture.py` 等）。
+
 ## 先看哪份
 
 | 文件 | 作用 |
