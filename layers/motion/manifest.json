@@ -1,7 +1,7 @@
 {
-  "schema": "dsh-motion-layer/v1",
+  "schema": "dsh-motion-layer/v2-arrows",
   "stage": "stage-2-physical-motion-layer",
-  "generated_at": "2026-12-21T09:25:10+08:00",
+  "generated_at": "2026-12-21T09:49:35+08:00",
   "motion_model": "D_phi25 (multi-direction Holmgren x=4 + proportional persistence + SFLM energy height)",
   "crs": "EPSG:4526 (CGCS2000 / 3-degree GK zone 38)",
   "cell_m": 30,
@@ -147,6 +147,11 @@
   "files": [
     {
       "file": "v2_motion_layer_preview.png",
+      "bytes": 1173918,
+      "sha256": "254818e8c131486260fb92945b03480bc6e4fc243920453798a13e22c1c9b287"
+    },
+    {
+      "file": "v2_motion_layer_preview_plain.png",
       "bytes": 1155004,
       "sha256": "a85454250eb66137c9247903a2ddf24d5a09b1e191da577d909e2377a5becfd9"
     },
@@ -154,6 +159,11 @@
       "file": "v2_motion_display.tif",
       "bytes": 41685,
       "sha256": "24e8847a8301279f7b7e343040a5702012722a1f062b673edce5b3a3ee899017"
+    },
+    {
+      "file": "v2_motion_display_arrows.tif",
+      "bytes": 42017,
+      "sha256": "0a712b216e6a8d4ddc6d8d88218c010dbe8c3e174328b3f9c79978239a412dc1"
     },
     {
       "file": "v2_motion_reach_count_30m.tif",
@@ -174,6 +184,26 @@
       "file": "v2_motion_layer_info.json",
       "bytes": 4475,
       "sha256": "629e3b6e07c1958ff46989133bedf54645e8706d7e9faabd7e36e0e215817b51"
+    },
+    {
+      "file": "motion_direction_arrows.csv",
+      "bytes": 3465,
+      "sha256": "41421941b6a17dbea1122f03caf420d4f37bbcfab58489c9768568da6d1d574d"
+    },
+    {
+      "file": "motion_direction_arrows_info.json",
+      "bytes": 2464,
+      "sha256": "174cfc87e49e219c1d85ea7e934c5842a1def360bc16a1fa5a0fbeaf5f9a71c7"
+    },
+    {
+      "file": "v2_motion_layer.mxd",
+      "bytes": 1097728,
+      "sha256": "0c6a88f34131dd1619ee512bd4d24e767a3a66b5b2b58e62ca5b3d4443d78d45"
+    },
+    {
+      "file": "v2_motion_layer_arrows.mxd",
+      "bytes": 1097728,
+      "sha256": "e6feb45d128880aa8d1395886f3d06e26bc732ffd65131c36e2b6db392e60f29"
     },
     {
       "file": "v2_motion_units.shp",
@@ -216,10 +246,107 @@
       "sha256": "802615ae534e52d70483d22857a599a1624bc565eecf7baecea99eb7153c00f4"
     },
     {
-      "file": "v2_motion_layer.mxd",
-      "bytes": 1097728,
-      "sha256": "0c6a88f34131dd1619ee512bd4d24e767a3a66b5b2b58e62ca5b3d4443d78d45"
+      "file": "v2_motion_arrows.shp",
+      "bytes": 2124,
+      "sha256": "5ce2bf4d0d2da5a292d79d621d8bb3b9a1ade0584178259081bcf99582f32de0"
+    },
+    {
+      "file": "v2_motion_arrows.shx",
+      "bytes": 284,
+      "sha256": "7825ea15426571fe277b2ebd52dd2f81e60f78fe45b6a1e0bfceab999ce5deb0"
+    },
+    {
+      "file": "v2_motion_arrows.dbf",
+      "bytes": 2567,
+      "sha256": "4285657feded6a5129cb5d7778eb93c65308f44d9e10d72804bf50800014e466"
+    },
+    {
+      "file": "v2_motion_arrows.prj",
+      "bytes": 432,
+      "sha256": "1362cb3910f47b2b5b8499a39cbf899ec7e34244bde1f52cdf0f222385746194"
+    },
+    {
+      "file": "v2_motion_arrows.cpg",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "file": "v2_motion_arrows.shp.xml",
+      "bytes": 3072,
+      "sha256": "54f62c2c3d4122d9cc33abef649643787d25559748970f82f4728546f8f0b7c1"
     }
   ],
-  "run_record": "automation/runs/stage2_motion_2026-12-21/README.md"
+  "run_record": "automation/runs/stage2_motion_2026-12-21/README.md",
+  "visual_revision": "direction arrows added to 23 exposed units; numeric grids unchanged",
+  "arrow_info": {
+    "stage": "stage-2-motion-direction-arrows",
+    "purpose": "visual annotation of net motion direction for every exposed landslide body (E>0) in D_phi25",
+    "n_arrows": 23,
+    "scope": "23 slope units whose D_phi25 motion reaches built-up cells; the other 416 units have E=0 and no arrow",
+    "tail_definition": "centroid of all source cells of the unit (for glyph, pulled back along the same direction when source-to-exposure distance < 400 m)",
+    "head_definition": "exposure-weighted centroid of reached built-up cells (WorldCover 50), weight 1/n(c) where n(c) is number of source units reaching cell c",
+    "direction_definition": "net vector from source-cell centroid to exposed-built-up centroid; azimuth degrees clockwise from north",
+    "min_display_length_m": 400.0,
+    "display_note": "arrow glyph length is held to at least 400 m (~86 px in the 2272-wide preview) for legibility; direction is the true simulated net direction, length/head is not a measured travel distance end-point. True source/exposure centroids and length are in the CSV; v2_motion_arrows.shp stores the true source->exposure segment.",
+    "top5_exposure_units_cyan": [
+      249,
+      297,
+      275,
+      244,
+      331
+    ],
+    "other_units_white": 18,
+    "preview": {
+      "plain_kept": "layers/motion/v2_motion_layer_preview_plain.png",
+      "annotated": "layers/motion/v2_motion_layer_preview.png",
+      "colors": {
+        "cyan": [
+          32,
+          232,
+          242
+        ],
+        "white": [
+          255,
+          255,
+          255
+        ],
+        "outline": [
+          19,
+          23,
+          27
+        ]
+      }
+    },
+    "arcmap_overlay": {
+      "file": "layers/motion/v2_motion_display_arrows.tif",
+      "base_display": "layers/motion/v2_motion_display.tif",
+      "overlay_palette_indices": {
+        "202": "outline",
+        "203": "white arrow core",
+        "204": "cyan arrow core"
+      },
+      "note": "arrows are burned into the display GeoTIFF at the 30 m grid; numeric reach-count and mean-distance TIFFs are unchanged"
+    },
+    "direction_stats": {
+      "azimuth_range_deg": [
+        11.8,
+        359.6
+      ],
+      "source_to_exposed_range_m": [
+        22.36,
+        457.75
+      ],
+      "n_units_shortened_for_display": 22
+    },
+    "full_239_remaining_units_note": "Not drawn: 416 source units with E=0 are part of the reach background, but drawing 439 arrows would be illegible. The motion grid and 439-unit attributes keep their full information."
+  },
+  "display_arrows_palette_indices": {
+    "202": "outline",
+    "203": "white arrow",
+    "204": "cyan arrow"
+  },
+  "run_records": {
+    "base_motion": "../automation/runs/stage2_motion_2026-12-21/README.md",
+    "arrow_revision": "automation/runs/stage2_motion_arrows_2026-12-21/README.md"
+  }
 }

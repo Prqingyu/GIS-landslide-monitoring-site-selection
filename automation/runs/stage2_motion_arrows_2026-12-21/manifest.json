@@ -1,0 +1,576 @@
+{
+  "schema": "dsh-auto-run/v1",
+  "run_id": "stage2_motion_arrows_2026-12-21",
+  "stage": "stage2-motion-arrows",
+  "started_at": "2026-12-21T09:45:41+08:00",
+  "finished_at": "2026-12-21T09:47:07+08:00",
+  "status": "ok",
+  "title": "Stage 2 修订：物理模拟运动层增加坡体运动方向箭头，并在 ArcMap 10.8 中实拍",
+  "summary": "在原 D_phi25 运动到达重叠热色带上增加净运动方向箭头：23 个触及建成区的坡体各一支（源区质心 → 加权到达建成区质心），青色为暴露 E 前五、白色为其余暴露单元；箭头长度仅为视觉最小长度，方向来自模拟质心向量。",
+  "git_head": "c3b5252833908a55366417bd5507548bc41bdeb3",
+  "app": {
+    "name": "ArcMap 10.8",
+    "executable": "D:\\ARCGIS\\Desktop10.8\\bin\\ArcMap.exe",
+    "main_window": "4264722",
+    "add_dialog_window": "1314718",
+    "add_dialog_screenshot": {
+      "name": "02_add_data_dialog",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/02_add_data_dialog.png"
+    }
+  },
+  "steps": [
+    {
+      "id": "launch",
+      "title": "启动 ArcMap 10.8、关闭迟到的 Getting Started、清理浮动工具条",
+      "status": "ok",
+      "started_at": "2026-12-21T09:45:41+08:00",
+      "finished_at": "2026-12-21T09:46:05+08:00"
+    },
+    {
+      "id": "open-shell",
+      "title": "通过 Open 对话框打开空白箭头版运动工程",
+      "status": "ok",
+      "started_at": "2026-12-21T09:46:05+08:00",
+      "finished_at": "2026-12-21T09:46:20+08:00"
+    },
+    {
+      "id": "add-data",
+      "title": "用 Add Data 对话框读入带箭头的运动显示栅格",
+      "status": "ok",
+      "started_at": "2026-12-21T09:46:20+08:00",
+      "finished_at": "2026-12-21T09:46:32+08:00"
+    },
+    {
+      "id": "confirm-add",
+      "title": "确认 Add，验证带箭头的运动层进入内容列表并按嵌入色表渲染",
+      "status": "ok",
+      "started_at": "2026-12-21T09:46:32+08:00",
+      "finished_at": "2026-12-21T09:46:55+08:00"
+    },
+    {
+      "id": "save-project",
+      "title": "保存箭头版运动工程并确认 MXD 写回文件",
+      "status": "ok",
+      "started_at": "2026-12-21T09:46:55+08:00",
+      "finished_at": "2026-12-21T09:47:07+08:00"
+    }
+  ],
+  "screenshots": [
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "0099b4bf9dfeb0f9a2accc724fd64e441297cddb388e322266f48286e13a7486",
+      "bytes": 355702,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 4264722,
+      "title": "v2_motion_layer_arrows.mxd - ArcMap",
+      "foreground_hwnd": 4264722,
+      "foreground_target": true,
+      "mean": [
+        249.629,
+        249.778,
+        249.841
+      ],
+      "stddev": [
+        24.306,
+        24.447,
+        24.298
+      ],
+      "overlays_hidden": 3,
+      "note": "After opening the blank motion-arrows shell via the Open dialog; before any Add Data.",
+      "timestamp": "2026-12-21T09:46:20+0800",
+      "name": "01_blank_motion_arrows_project",
+      "caption": "01｜空白箭头版运动工程：所有箭头与到达热色带都尚未读入。",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/01_blank_motion_arrows_project.png",
+      "fullscreen_file": "automation/runs/stage2_motion_arrows_2026-12-21/fullscreen/01_blank_motion_arrows_project.png",
+      "quality_ok": true
+    },
+    {
+      "width": 739,
+      "height": 501,
+      "sha256": "5ffcfd6070a71af644f1c589ab85e0b8340ae4334200a211d8645359b933cf40",
+      "bytes": 103020,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        1552,
+        789,
+        739,
+        501
+      ],
+      "crop_box": [
+        1552,
+        789,
+        2291,
+        1290
+      ],
+      "hwnd": 1314718,
+      "title": "Add Data",
+      "foreground_hwnd": 1314718,
+      "foreground_target": true,
+      "mean": [
+        228.026,
+        229.617,
+        228.593
+      ],
+      "stddev": [
+        47.144,
+        45.551,
+        47.074
+      ],
+      "overlays_hidden": 4,
+      "note": "Add Data dialog filled with the arrow-overlay display GeoTIFF path; Add not yet invoked in this frame.",
+      "timestamp": "2026-12-21T09:46:31+0800",
+      "name": "02_add_data_dialog",
+      "caption": "02｜Add Data 对话框：Name 框内填入 v2_motion_display_arrows.tif 的路径。",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/02_add_data_dialog.png",
+      "quality_ok": true
+    },
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "6f8df5605af1cd25c5d083074ea92f6f9fe0d302192df522e8351caef29f617f",
+      "bytes": 864142,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 4264722,
+      "title": "v2_motion_layer_arrows.mxd - ArcMap",
+      "foreground_hwnd": 4264722,
+      "foreground_target": true,
+      "mean": [
+        237.668,
+        237.528,
+        235.907
+      ],
+      "stddev": [
+        43.712,
+        43.411,
+        45.305
+      ],
+      "overlays_hidden": 3,
+      "note": "After Add Data of v2_motion_display_arrows.tif through ArcMap GUI; screenshot before project save.",
+      "timestamp": "2026-12-21T09:46:55+0800",
+      "name": "03_motion_arrows_layer_rendered",
+      "caption": "03｜箭头版运动层已加入数据框：浅金→深酒红为到达重叠，青色/白色箭头为暴露坡体的净运动方向。",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/03_motion_arrows_layer_rendered.png",
+      "fullscreen_file": "automation/runs/stage2_motion_arrows_2026-12-21/fullscreen/03_motion_arrows_layer_rendered.png",
+      "quality_ok": true
+    },
+    {
+      "width": 3840,
+      "height": 2088,
+      "sha256": "50970ea97b346f157060a4b115894ca26141f4f0d9e4146b6151b3620e454850",
+      "bytes": 864079,
+      "screen": [
+        3840,
+        2160
+      ],
+      "bounds": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "crop_box": [
+        0,
+        0,
+        3840,
+        2088
+      ],
+      "hwnd": 4264722,
+      "title": "v2_motion_layer_arrows.mxd - ArcMap",
+      "foreground_hwnd": 4264722,
+      "foreground_target": true,
+      "mean": [
+        237.708,
+        237.541,
+        235.9
+      ],
+      "stddev": [
+        43.617,
+        43.401,
+        45.318
+      ],
+      "overlays_hidden": 3,
+      "note": "After invoking the ArcMap Save toolbar button.",
+      "timestamp": "2026-12-21T09:47:07+0800",
+      "name": "04_saved_motion_arrows_project",
+      "caption": "04｜保存后的箭头版运动工程：到达重叠热色带与净运动方向箭头同时保留。",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/04_saved_motion_arrows_project.png",
+      "quality_ok": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "project title shows v2_motion_layer_arrows.mxd",
+      "ok": true,
+      "detail": "v2_motion_layer_arrows.mxd - ArcMap"
+    },
+    {
+      "name": "screenshot:01_blank_motion_arrows_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=0099b4bf9dfe"
+    },
+    {
+      "name": "screenshot:02_add_data_dialog:full-res-foreground",
+      "ok": true,
+      "detail": "739x501, fg=true, overlays_hidden=4, sha256=5ffcfd6070a7"
+    },
+    {
+      "name": "arrow motion display layer present in TOC",
+      "ok": true,
+      "detail": "- [1/1314904/0/1585331560] TreeItem selected=true expanded=false valueWritable=true \"v2_motion_display_arrows.tif\" = \"v2_motion_display_arrows.tif\" patterns=[\"SelectionItem\", \"ExpandCollapse\", \"Scroll"
+    },
+    {
+      "name": "project still titled v2_motion_layer_arrows.mxd",
+      "ok": true,
+      "detail": "- [42/4264722] Window \"v2_motion_layer_arrows.mxd - ArcMap\" patterns=[\"Transform\", \"Window\"]"
+    },
+    {
+      "name": "screenshot:03_motion_arrows_layer_rendered:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=6f8df5605af1"
+    },
+    {
+      "name": "rendered screenshot is full-res foreground",
+      "ok": true,
+      "detail": "3840x2088; fg=true"
+    },
+    {
+      "name": "MXD mtime changed after Save",
+      "ok": true,
+      "detail": "before=1797817501714, after=1797817624408, size 792064->1097728"
+    },
+    {
+      "name": "screenshot:04_saved_motion_arrows_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=50970ea97b34"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-21T09:45:41+08:00",
+      "kind": "step_start",
+      "step": "launch",
+      "title": "启动 ArcMap 10.8、关闭迟到的 Getting Started、清理浮动工具条"
+    },
+    {
+      "at": "2026-12-21T09:45:55+08:00",
+      "kind": "invoke",
+      "purpose": "dismiss-GettingStarted",
+      "windowId": "8655452"
+    },
+    {
+      "at": "2026-12-21T09:46:05+08:00",
+      "kind": "note",
+      "purpose": "app-ready",
+      "main_window": "4264722",
+      "title": "无标题 - ArcMap"
+    },
+    {
+      "at": "2026-12-21T09:46:05+08:00",
+      "kind": "step_end",
+      "step": "launch",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T09:46:05+08:00",
+      "kind": "step_start",
+      "step": "open-shell",
+      "title": "通过 Open 对话框打开空白箭头版运动工程"
+    },
+    {
+      "at": "2026-12-21T09:46:13+08:00",
+      "kind": "invoke",
+      "purpose": "open-project",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\motion\\v2_motion_layer_arrows.mxd"
+    },
+    {
+      "at": "2026-12-21T09:46:15+08:00",
+      "kind": "invoke",
+      "purpose": "open-dialog-confirm",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\motion\\v2_motion_layer_arrows.mxd"
+    },
+    {
+      "at": "2026-12-21T09:46:18+08:00",
+      "kind": "note",
+      "purpose": "project-opened",
+      "expected_title": "v2_motion_layer_arrows.mxd"
+    },
+    {
+      "at": "2026-12-21T09:46:18+08:00",
+      "kind": "check",
+      "name": "project title shows v2_motion_layer_arrows.mxd",
+      "ok": true,
+      "detail": "v2_motion_layer_arrows.mxd - ArcMap"
+    },
+    {
+      "at": "2026-12-21T09:46:20+08:00",
+      "kind": "check",
+      "name": "screenshot:01_blank_motion_arrows_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=0099b4bf9dfe"
+    },
+    {
+      "at": "2026-12-21T09:46:20+08:00",
+      "kind": "screenshot",
+      "name": "01_blank_motion_arrows_project",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/01_blank_motion_arrows_project.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_motion_layer_arrows.mxd - ArcMap",
+      "caption": "01｜空白箭头版运动工程：所有箭头与到达热色带都尚未读入。"
+    },
+    {
+      "at": "2026-12-21T09:46:20+08:00",
+      "kind": "step_end",
+      "step": "open-shell",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T09:46:20+08:00",
+      "kind": "step_start",
+      "step": "add-data",
+      "title": "用 Add Data 对话框读入带箭头的运动显示栅格"
+    },
+    {
+      "at": "2026-12-21T09:46:29+08:00",
+      "kind": "invoke",
+      "purpose": "add-data-open-dialog",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\motion\\v2_motion_display_arrows.tif"
+    },
+    {
+      "at": "2026-12-21T09:46:32+08:00",
+      "kind": "check",
+      "name": "screenshot:02_add_data_dialog:full-res-foreground",
+      "ok": true,
+      "detail": "739x501, fg=true, overlays_hidden=4, sha256=5ffcfd6070a7"
+    },
+    {
+      "at": "2026-12-21T09:46:32+08:00",
+      "kind": "screenshot",
+      "name": "02_add_data_dialog",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/02_add_data_dialog.png",
+      "width": 739,
+      "height": 501,
+      "title": "Add Data",
+      "caption": "02｜Add Data 对话框：Name 框内填入 v2_motion_display_arrows.tif 的路径。"
+    },
+    {
+      "at": "2026-12-21T09:46:32+08:00",
+      "kind": "step_end",
+      "step": "add-data",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T09:46:32+08:00",
+      "kind": "step_start",
+      "step": "confirm-add",
+      "title": "确认 Add，验证带箭头的运动层进入内容列表并按嵌入色表渲染"
+    },
+    {
+      "at": "2026-12-21T09:46:32+08:00",
+      "kind": "invoke",
+      "purpose": "add-data-confirm",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\motion\\v2_motion_display_arrows.tif"
+    },
+    {
+      "at": "2026-12-21T09:46:45+08:00",
+      "kind": "check",
+      "name": "arrow motion display layer present in TOC",
+      "ok": true,
+      "detail": "- [1/1314904/0/1585331560] TreeItem selected=true expanded=false valueWritable=true \"v2_motion_display_arrows.tif\" = \"v2_motion_display_arrows.tif\" patterns=[\"SelectionItem\", \"ExpandCollapse\", \"Scroll"
+    },
+    {
+      "at": "2026-12-21T09:46:54+08:00",
+      "kind": "check",
+      "name": "project still titled v2_motion_layer_arrows.mxd",
+      "ok": true,
+      "detail": "- [42/4264722] Window \"v2_motion_layer_arrows.mxd - ArcMap\" patterns=[\"Transform\", \"Window\"]"
+    },
+    {
+      "at": "2026-12-21T09:46:55+08:00",
+      "kind": "check",
+      "name": "screenshot:03_motion_arrows_layer_rendered:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=6f8df5605af1"
+    },
+    {
+      "at": "2026-12-21T09:46:55+08:00",
+      "kind": "screenshot",
+      "name": "03_motion_arrows_layer_rendered",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/03_motion_arrows_layer_rendered.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_motion_layer_arrows.mxd - ArcMap",
+      "caption": "03｜箭头版运动层已加入数据框：浅金→深酒红为到达重叠，青色/白色箭头为暴露坡体的净运动方向。"
+    },
+    {
+      "at": "2026-12-21T09:46:55+08:00",
+      "kind": "check",
+      "name": "rendered screenshot is full-res foreground",
+      "ok": true,
+      "detail": "3840x2088; fg=true"
+    },
+    {
+      "at": "2026-12-21T09:46:55+08:00",
+      "kind": "step_end",
+      "step": "confirm-add",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-21T09:46:55+08:00",
+      "kind": "step_start",
+      "step": "save-project",
+      "title": "保存箭头版运动工程并确认 MXD 写回文件"
+    },
+    {
+      "at": "2026-12-21T09:47:04+08:00",
+      "kind": "invoke",
+      "purpose": "save-project",
+      "file": "C:\\Users\\sango\\Desktop\\地理信息系统\\小组大作业\\layers\\motion\\v2_motion_layer_arrows.mxd"
+    },
+    {
+      "at": "2026-12-21T09:47:05+08:00",
+      "kind": "check",
+      "name": "MXD mtime changed after Save",
+      "ok": true,
+      "detail": "before=1797817501714, after=1797817624408, size 792064->1097728"
+    },
+    {
+      "at": "2026-12-21T09:47:07+08:00",
+      "kind": "check",
+      "name": "screenshot:04_saved_motion_arrows_project:full-res-foreground",
+      "ok": true,
+      "detail": "3840x2088, fg=true, overlays_hidden=3, sha256=50970ea97b34"
+    },
+    {
+      "at": "2026-12-21T09:47:07+08:00",
+      "kind": "screenshot",
+      "name": "04_saved_motion_arrows_project",
+      "file": "automation/runs/stage2_motion_arrows_2026-12-21/screenshots/04_saved_motion_arrows_project.png",
+      "width": 3840,
+      "height": 2088,
+      "title": "v2_motion_layer_arrows.mxd - ArcMap",
+      "caption": "04｜保存后的箭头版运动工程：到达重叠热色带与净运动方向箭头同时保留。"
+    },
+    {
+      "at": "2026-12-21T09:47:07+08:00",
+      "kind": "step_end",
+      "step": "save-project",
+      "status": "ok"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "layers/motion/v2_motion_layer.mxd",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/motion/v2_motion_display.tif",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/motion/v2_motion_layer_arrows.mxd",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/motion/v2_motion_display_arrows.tif",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/motion/v2_motion_layer_preview.png",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/motion/motion_direction_arrows.csv",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/motion/v2_motion_arrows.shp",
+      "exists_at_start": true
+    },
+    {
+      "file": "layers/motion/motion_direction_arrows_info.json",
+      "exists_at_start": true
+    }
+  ],
+  "limitations": [
+    "箭头只标 23 个 E>0 的暴露坡体；其余 416 个坡体 E=0，不画箭头，避免 439 支箭头遮挡。它们仍显示在到达热色带背景中。",
+    "箭头方向 = 源格质心 → 按 1/n(c) 加权的到达建成区质心；不是单条流线，也不表示每个分支的方向。",
+    "为读图清楚，实际质心距不足 400 m 的箭头沿同一方向延长到 400 m 视觉长度，箭头端固定在建成区质心、尾向后拉；箭头长度不是行程/距离比例。真值见 motion_direction_arrows.csv 与 v2_motion_arrows.shp（真实源→暴露质心线段）。",
+    "青色 = 暴露 E_ha 前五（U249、U297、U275、U244、U331）；白色 = 其余 18 个暴露坡体。",
+    "ArcMap 显示用的是把箭头烧进 30 m 调色板栅格 v2_motion_display_arrows.tif 的版本；原 v2_motion_display.tif 与数值栅格未被改动。显示栅格新增调色板索引 202 轮廓、203 白箭头、204 青箭头。",
+    "本修订仍只是运动/暴露层，未乘静态 S，不含综合风险分与 GNSS 可用区；综合分和 GNSS 的既有产物不改。"
+  ],
+  "design_institute_handoff": {
+    "intended_use": "后续设计院运动模型给出更可靠的到达/流向时，可沿用 motion_direction_arrows.csv 字段契约（uid, source/exposed 质心, azimuth, tail/head 显示坐标）重算箭头并重新出图。",
+    "contract": "uid 与 23 个暴露单元；source_east/north, exposed_east/north, azimuth clockwise from north；阴影显示坐标 tail/head 与 source_to_exposed_m 分开保留。"
+  },
+  "inputs": [
+    {
+      "file": "layers/motion/v2_motion_layer_arrows.mxd",
+      "bytes": 792064,
+      "sha256": "da1776b2a9e3a284f776be5dd78c342512829f341794e93ddb9178b4dd103379"
+    },
+    {
+      "file": "layers/motion/v2_motion_display_arrows.tif",
+      "bytes": 42017,
+      "sha256": "0a712b216e6a8d4ddc6d8d88218c010dbe8c3e174328b3f9c79978239a412dc1"
+    },
+    {
+      "file": "layers/motion/v2_motion_layer_preview.png",
+      "bytes": 1173918,
+      "sha256": "254818e8c131486260fb92945b03480bc6e4fc243920453798a13e22c1c9b287"
+    },
+    {
+      "file": "layers/motion/motion_direction_arrows.csv",
+      "bytes": 3465,
+      "sha256": "41421941b6a17dbea1122f03caf420d4f37bbcfab58489c9768568da6d1d574d"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "layers/motion/v2_motion_layer_arrows.mxd",
+      "bytes": 1097728,
+      "sha256": "e6feb45d128880aa8d1395886f3d06e26bc732ffd65131c36e2b6db392e60f29"
+    },
+    {
+      "file": "layers/motion/v2_motion_display_arrows.tif",
+      "bytes": 42017,
+      "sha256": "0a712b216e6a8d4ddc6d8d88218c010dbe8c3e174328b3f9c79978239a412dc1"
+    }
+  ],
+  "stage_boundary": "motion layer visual annotation revision only; no S product, composite risk change or GNSS usable area"
+}

@@ -8,13 +8,15 @@
 |---|---|---|
 | 基础设施 | CUA 的健壮 UI 操作、窗口处置、全分辨率截图、运行清单、截图校验 | **已完成并在 Stage 1 实跑** |
 | Stage 1 | 静态风险图层：`S_COMBO_MUL` 的 439 个坡体单元风险层 | **已完成**（59/59 校验），产物在 `layers/risk/` |
-| Stage 2 | 物理模拟运动层（D_phi25 SFLM 到达重叠、暴露与行程） | **已完成**（57/57 校验），产物在 `layers/motion/` |
+| Stage 2 | 物理模拟运动层（D_phi25 SFLM 到达重叠、暴露与行程；2026-12-21 增加暴露坡体运动方向箭头修订） | **已完成**（原版 57/57；箭头修订 48/48），产物在 `layers/motion/` |
 | Stage 3 | 综合风险分（`S_n × E_n`，439 单元中 23 个正分、前五 U297/U249/U275/U274/U353） | **已完成**（64/64 校验），产物在 `layers/composite/` |
 | Stage 4 | GNSS 监测点可用区层（结合前文约束与现场条件） | 待做 |
 
 Stage 1 的实际运行记录：[`runs/stage1_risk_2026-12-21/README.md`](runs/stage1_risk_2026-12-21/README.md)、清单 [`manifest.json`](runs/stage1_risk_2026-12-21/manifest.json)、校验 [`validation_report.json`](runs/stage1_risk_2026-12-21/validation_report.json)（59/59 通过）、实拍总览 [`evidence_board.png`](runs/stage1_risk_2026-12-21/evidence_board.png)。图层本体说明见 [`layers/risk/README.md`](../layers/risk/README.md)。
 
 Stage 2 的实际运行记录：[`runs/stage2_motion_2026-12-21/README.md`](runs/stage2_motion_2026-12-21/README.md)、清单 [`manifest.json`](runs/stage2_motion_2026-12-21/manifest.json)、校验 [`validation_report.json`](runs/stage2_motion_2026-12-21/validation_report.json)（57/57 通过）、实拍总览 [`evidence_board.png`](runs/stage2_motion_2026-12-21/evidence_board.png)。图层本体说明见 [`layers/motion/README.md`](../layers/motion/README.md)。
+
+Stage 2 运动方向箭头修订（用户视觉反馈）：[`runs/stage2_motion_arrows_2026-12-21/README.md`](runs/stage2_motion_arrows_2026-12-21/README.md)、校验 [`validation_report.json`](runs/stage2_motion_arrows_2026-12-21/validation_report.json)（48/48 通过）、实拍总览 [`evidence_board.png`](runs/stage2_motion_arrows_2026-12-21/evidence_board.png)。箭头版预览 `layers/motion/v2_motion_layer_preview.png`（无箭头底图 `v2_motion_layer_preview_plain.png` 保留）；箭头数据 `motion_direction_arrows.csv`、`v2_motion_arrows.shp`；ArcMap 箭头版 `v2_motion_display_arrows.tif`、`v2_motion_layer_arrows.mxd`。数值栅格与运动属性未改。
 
 Stage 3 的实际运行记录：[`runs/stage3_composite_2026-12-21/README.md`](runs/stage3_composite_2026-12-21/README.md)、清单 [`manifest.json`](runs/stage3_composite_2026-12-21/manifest.json)、校验 [`validation_report.json`](runs/stage3_composite_2026-12-21/validation_report.json)（64/64 通过）、实拍总览 [`evidence_board.png`](runs/stage3_composite_2026-12-21/evidence_board.png)。图层本体说明见 [`layers/composite/README.md`](../layers/composite/README.md)。
 
@@ -30,6 +32,10 @@ Stage 3 的实际运行记录：[`runs/stage3_composite_2026-12-21/README.md`](r
 | `bin/build_motion_arcpy.py` | ArcGIS 10.8 / ArcPy：融合 439 个运动坡体面，定义 EPSG:4526，写运动/暴露字段（`e_ha`、`reach_cel`、`reach_km2`、`dmax_m`、`dmean_m`、`lowext_m`、`states`、`expanded`、`area_km2`；没有 S 字段）；写空白 `v2_motion_layer.mxd` 壳。 |
 | `bin/verify_stage2.py` | 独立复核 57 项：CUA 运行/截图哈希与尺寸、439 行属性与 v2 D_phi25 源表逐项相等、E 合计 5.76ha/23 单元、到达栅格逐像元等于冻结 nsrc、分布与最大来源数、平均最短路径有效域、显示栅格 ColorMap/调色板层级/低高颜色、DBF 独立解析、CRS、MXD 增长与输出哈希；同时检查运动表没有 S/composite 字段。 |
 | `bin/build_motion_report.py` | 生成 Stage 2 的运行 README、深色像素风 `evidence_board.png`、`layers/motion/manifest.json` 与 `layers/motion/README.md`。 |
+| `bin/build_motion_arrows.py` | 视觉修订：重跑 23 个 E>0 坡体的 D_phi25，取源格质心→到达建成区加权质心，输出 23 支净方向箭头的 CSV/说明；在无箭头底图上画青（E 前五）/白（其余暴露单元）箭头并加箭头图例，生成 30 m 箭头版显示调色板 `v2_motion_display_arrows.tif`（索引 202/203/204，仅显示，不改数值）。`build_motion_stage2.py` 末尾会自动调用它。 |
+| `bin/build_motion_arrows_arcpy.py` | 写 23 条真实源→暴露质心折线 `v2_motion_arrows.shp`（字段 uid/e_ha/azimuth/len_m/top5_e/nsrc/nbuilt，EPSG:4526）并生成空白箭头版工程 `v2_motion_layer_arrows.mxd`。 |
+| `bin/verify_motion_arrows.py` | 独立复核 48 项：23 支箭头与 E>0 坡体一一对应、由 D_phi25 重算质心（≤0.0005 m）、方位角/距离/显示尾部 400 m 规则、Top5 E 青色、箭头 shapefile/DBF/CRS、箭头版显示栅格覆盖索引且其他像素与原显示一致、数值栅格未变、原工程与综合产物未动、CUA 截图与哈希。 |
+| `bin/build_motion_arrows_report.py` | 生成箭头修订运行 README、像素风实拍总览，并刷新 `layers/motion/manifest.json`（含箭头文件）。 |
 | `bin/build_composite_stage3.py` | Python 3。只读已验证的 Stage 1 `risk_layer_attributes.csv`（S_COMBO_MUL）与 Stage 2 `motion_unit_attributes.csv`（E_ha）：`S_n=min-max`、`E_n=E/1.08`、`R=S_n×E_n`、`risk_score=100R`；与冻结 v2 final R/rank 逐单元对齐后写 439 行综合表、Float32 评分栅格、岩浆色带调色板显示栅格和带前五列表/徽标的大色带预览。**不碰 GNSS，不出站址**。 |
 | `bin/build_composite_arcpy.py` | ArcGIS 10.8 / ArcPy：融合 439 面，定义 EPSG:4526，写字段 `uid, area_km2, s_combo, s_norm, e_ha, e_norm, risk_R, risk_score, rank_R, prio_rank, top5`；写空白 `v2_composite_layer.mxd` 壳。 |
 | `bin/verify_stage3.py` | 独立复核 64 项：CUA/截图、从 Stage 1/2 重算 R 并逐单元对齐冻结 v2 的 R/rank、23 个正分/416 个零分、前五与分值、评分栅格逐像元、显示栅格 ColorMap/岩浆调色板低高端点、DBF 独立解析、`.prj`、前两层工程未被改动、MXD 增长与哈希；检查没有加性/其他分数混入、信息声明不含 GNSS。 |
@@ -37,6 +43,7 @@ Stage 3 的实际运行记录：[`runs/stage3_composite_2026-12-21/README.md`](r
 | `cua/kit.mjs` | 可复用 Operation/Capture 层：单实例启动、等待并关闭迟到的 Getting Started、关闭浮动工具条、Open 对话框、Add Data 对话框、UIA 树读取、RunLog（步骤/事件/截图/校验/清单）。 |
 | `cua/stage1_risk.mjs` | 第一阶段场景：启动 ArcMap → 打开空白工程（截 01）→ Add Data（截 02 对话框）→ 确认，风险色带渲染（截 03）→ 保存工程（截 04）→ 写 `manifest.json`。 |
 | `cua/stage2_motion.mjs` | 第二阶段场景：同一套单实例启动/迟到 Getting Started 处置，打开空白运动工程（截 01）→ Add Data 填 `v2_motion_display.tif`（截 02）→ 渲染到达热色带（截 03）→ 保存（截 04）→ 写 Stage 2 的 `manifest.json`。 |
+| `cua/stage2_motion_arrows.mjs` | 第二阶段箭头修订场景：打开空白箭头版工程（截 01）→ Add Data 填 `v2_motion_display_arrows.tif`（截 02）→ 到达热色带+方向箭头渲染（截 03）→ 保存（截 04）→ 写箭头修订 manifest。 |
 | `cua/stage3_composite.mjs` | 第三阶段场景：单实例 ArcMap，打开空白综合工程（截 01）→ Add Data 填 `v2_composite_display.tif`（截 02）→ 岩浆色带综合分渲染（截 03）→ 保存（截 04）→ 写 Stage 3 的 `manifest.json`。 |
 | `bin/capture.py` | DPI 感知、临时隐藏 DSH/桌宠覆盖窗、把目标窗口置前、抓 3840×2160 桌面并裁窗口，检查非空白、写 SHA-256。 |
 
@@ -96,6 +103,18 @@ await runStage2Motion(cua, {runId: 'stage2_motion_2026-12-21'});
 
 Stage 2 的到达计数不是概率：`nsrc`（到达某格的来源坡体数）按 1–12 的连续热色带显示，浅金少、深酒红多；主值栅格是 `v2_motion_reach_count_30m.tif`，辅助 `v2_motion_meandist_30m.tif` 是平均最短路径；E 只在触及的 64 个建成区像元按来源数均分，合计 5.76 ha。显示栅格只为 ArcMap 读图，不用于后续计算。
 
+### 运动方向箭头修订（Stage 2，2026-12-21）
+
+`build_motion_stage2.py` 现在先生成无箭头底图 `v2_motion_layer_preview_plain.png` 和原显示 `v2_motion_display.tif`，随后自动调用 `build_motion_arrows.py`，按 23 个暴露坡体的源区质心→到达建成区加权质心方向画出箭头（不足 400 m 沿同方向延长到 400 m，仅作视觉最小长度；真实坐标/长度在 CSV，真线段在 `v2_motion_arrows.shp`）。若要重跑箭头版完整流程：
+
+```powershell
+& $py3 automation\bin\build_motion_stage2.py
+& C:\Python27\ArcGIS10.8\python.exe automation\bin\build_motion_arcpy.py
+& C:\Python27\ArcGIS10.8\python.exe automation\bin\build_motion_arrows_arcpy.py
+```
+
+先关闭已有 ArcMap，在 `cua_run_code` 中调用 `automation/cua/stage2_motion_arrows.mjs` 的 `runStage2MotionArrows(cua)`；然后 `verify_motion_arrows.py --run stage2_motion_arrows_2026-12-21`（48 项）与 `build_motion_arrows_report.py`。原版无箭头场景 `stage2_motion.mjs` 与 `verify_stage2.py` 保留可复现。
+
 ## 重跑 Stage 3
 
 先确认 Stage 1、Stage 2 的图层和自己前面的验证仍通过，再运行：
@@ -141,7 +160,7 @@ await runStage3Composite(cua, {runId: 'stage3_composite_2026-12-21'});
 Stage 1 的接口先冻结：
 
 - 输入值表：439 行（`uid`、`s_ahp`、`s_critic`、`s_combo`）及单元面积。新数据到达时替换 `data/v2/out/v2_final_rank.csv`/`units_v2.csv` 的对应列，或在 `build_risk_stage1.py` 中换数据位置，保留 `uid` 与 `s_combo` 字段。
-- Stage 2 运动层已落盘：439 个单元的 `motion_unit_attributes.csv` / `v2_motion_units.shp`（`e_ha`、`reach_cel` 等，不含 S）和格网 `v2_motion_reach_count_30m.tif`（UInt16 1–12）、`v2_motion_meandist_30m.tif`（Float32，未到达 -9999）。不要把 `v2_motion_display.tif` 当数值输入。
+- Stage 2 运动层已落盘：439 个单元的 `motion_unit_attributes.csv` / `v2_motion_units.shp`（`e_ha`、`reach_cel` 等，不含 S）和格网 `v2_motion_reach_count_30m.tif`（UInt16 1–12）、`v2_motion_meandist_30m.tif`（Float32，未到达 -9999）。**不要把 `v2_motion_display*.tif` 当数值输入**。方向箭头是 23 个暴露坡体的净方向汇总（`motion_direction_arrows.csv`；`v2_motion_arrows.shp` 为真线段），不是数值流场，也不能定量测距；设计院若给来更真实的流向/流场，可替换这些箭头与质心定义。
 - Stage 3 综合风险分已落盘（`layers/composite/`）：`composite_unit_attributes.csv` / `v2_composite_units.shp` 含 `s_combo, s_norm, e_ha, e_norm, risk_R, risk_score, rank_R, prio_rank, top5`，另有 `v2_composite_score_30m.tif`（Float32，E=0 单元为 0，单元外 -9999）。Stage 4 的 GNSS 可用区应读本层 `risk_score`/`risk_R`/`top5` 与 `v2_motion_units.shp` 的 E/到达栅格，再结合 DZ/T 0460-2023、前文 15°/50 m 的筛选口径（只作量级参考，非编码停机律）、地形/遮挡与建成区条件；不要直接在综合分上再乘 S/E（会重复计权）。
 - 设计院若提供独立模型：按其输入准备中间表/栅格，给 `capture.py` 和 `RunLog` 同样的“步骤 → 截图 → 校验 → 清单”约束；新增场景放 `automation/cua/stageN_*.mjs`，不要覆写 Stage 1–3 的产物。
 

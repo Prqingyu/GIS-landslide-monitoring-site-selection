@@ -1,0 +1,62 @@
+{
+  "stage": "stage-2-motion-direction-arrows",
+  "purpose": "visual annotation of net motion direction for every exposed landslide body (E>0) in D_phi25",
+  "n_arrows": 23,
+  "scope": "23 slope units whose D_phi25 motion reaches built-up cells; the other 416 units have E=0 and no arrow",
+  "tail_definition": "centroid of all source cells of the unit (for glyph, pulled back along the same direction when source-to-exposure distance < 400 m)",
+  "head_definition": "exposure-weighted centroid of reached built-up cells (WorldCover 50), weight 1/n(c) where n(c) is number of source units reaching cell c",
+  "direction_definition": "net vector from source-cell centroid to exposed-built-up centroid; azimuth degrees clockwise from north",
+  "min_display_length_m": 400.0,
+  "display_note": "arrow glyph length is held to at least 400 m (~86 px in the 2272-wide preview) for legibility; direction is the true simulated net direction, length/head is not a measured travel distance end-point. True source/exposure centroids and length are in the CSV; v2_motion_arrows.shp stores the true source->exposure segment.",
+  "top5_exposure_units_cyan": [
+    249,
+    297,
+    275,
+    244,
+    331
+  ],
+  "other_units_white": 18,
+  "preview": {
+    "plain_kept": "layers/motion/v2_motion_layer_preview_plain.png",
+    "annotated": "layers/motion/v2_motion_layer_preview.png",
+    "colors": {
+      "cyan": [
+        32,
+        232,
+        242
+      ],
+      "white": [
+        255,
+        255,
+        255
+      ],
+      "outline": [
+        19,
+        23,
+        27
+      ]
+    }
+  },
+  "arcmap_overlay": {
+    "file": "layers/motion/v2_motion_display_arrows.tif",
+    "base_display": "layers/motion/v2_motion_display.tif",
+    "overlay_palette_indices": {
+      "202": "outline",
+      "203": "white arrow core",
+      "204": "cyan arrow core"
+    },
+    "note": "arrows are burned into the display GeoTIFF at the 30 m grid; numeric reach-count and mean-distance TIFFs are unchanged"
+  },
+  "direction_stats": {
+    "azimuth_range_deg": [
+      11.8,
+      359.6
+    ],
+    "source_to_exposed_range_m": [
+      22.36,
+      457.75
+    ],
+    "n_units_shortened_for_display": 22
+  },
+  "full_239_remaining_units_note": "Not drawn: 416 source units with E=0 are part of the reach background, but drawing 439 arrows would be illegible. The motion grid and 439-unit attributes keep their full information."
+}

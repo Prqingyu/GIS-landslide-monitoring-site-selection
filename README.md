@@ -23,8 +23,9 @@ v2 文件：`scripts/v2/`（`16_v2_curvature.py`、`v2_motion.py`、`v2_factors.
 
 ### Stage 2：物理模拟运动层（已完成）
 - 运动层本体与字段说明：[layers/motion/README.md](layers/motion/README.md)；主值栅格 `layers/motion/v2_motion_reach_count_30m.tif`（每格可到达的来源坡体数 1–12，17,943 格 / 16.149 km²）、平均最短路径 `layers/motion/v2_motion_meandist_30m.tif`、运动/暴露坡体面 `layers/motion/v2_motion_units.shp`、显示层 `layers/motion/v2_motion_display.tif`、工程 `layers/motion/v2_motion_layer.mxd`。
-- 成图预览（连续热色带：浅金=少来源 → 橙 → 深酒红=多来源；大色带明显）：[layers/motion/v2_motion_layer_preview.png](layers/motion/v2_motion_layer_preview.png)。D_phi25 触及建成区 64 格 = 5.76 ha，23 个单元 E>0，单坡体最大 E=1.08 ha（U249）；这是运动/暴露，不含 S 乘积。
+- 成图预览（连续热色带：浅金=少来源 → 橙 → 深酒红=多来源；2026-12-21 增加 **23 支运动方向箭头**，每个到达建成区的坡体一支，青=暴露前五、白=其余暴露单元；大色带明显）：[layers/motion/v2_motion_layer_preview.png](layers/motion/v2_motion_layer_preview.png)。D_phi25 触及建成区 64 格 = 5.76 ha，23 个单元 E>0，单坡体最大 E=1.08 ha（U249）；这是运动/暴露，不含 S 乘积。
 - 自动操作实拍与校验：[runs/stage2_motion_2026-12-21/README.md](automation/runs/stage2_motion_2026-12-21/README.md)、[实拍总览](automation/runs/stage2_motion_2026-12-21/evidence_board.png)，独立校验 57/57 通过。
+- 运动方向箭头修订（2026-12-21）：箭头版预览、`motion_direction_arrows.csv`、`v2_motion_arrows.shp`（23 条真实源→暴露质心线）、`v2_motion_display_arrows.tif` 与 `v2_motion_layer_arrows.mxd`；真实 ArcMap 实拍与 48/48 校验见 [runs/stage2_motion_arrows_2026-12-21/README.md](automation/runs/stage2_motion_arrows_2026-12-21/README.md)、[实拍总览](automation/runs/stage2_motion_arrows_2026-12-21/evidence_board.png)。
 
 ### Stage 3：综合风险分（已完成）
 - 综合风险分与字段说明：[layers/composite/README.md](layers/composite/README.md)；公式 `S_n = min-max(S_COMBO_MUL)`、`E_n = E_ha/1.08`、`R = S_n × E_n`、显示分 `100R`。数据：`layers/composite/v2_composite_units.shp`、`layers/composite/v2_composite_score_30m.tif`、显示栅格 `layers/composite/v2_composite_display.tif`、工程 `layers/composite/v2_composite_layer.mxd`。

@@ -276,7 +276,13 @@ def build():
            font=md.font(int(18 * ss)), fill=(80, 86, 88), anchor='lt')
     _draw_scale_north(c)
     _draw_motion_colorbar(c, 1, int(ns.max()), info['exposure'])
-    c.save(str(LAYER / 'v2_motion_layer_preview.png'))
+    # Keep an unannotated base; build_motion_arrows.py then derives the 23
+    # exposed-unit direction arrows, overwrites v2_motion_layer_preview.png
+    # with the annotated version and writes v2_motion_display_arrows.tif.
+    c.save(str(LAYER / 'v2_motion_layer_preview_plain.png'))
+    sys.path.insert(0, str(ROOT / 'automation' / 'bin'))
+    import build_motion_arrows as BA  # noqa: E402
+    BA.main()
     print('built motion layer:', LAYER)
 
 
