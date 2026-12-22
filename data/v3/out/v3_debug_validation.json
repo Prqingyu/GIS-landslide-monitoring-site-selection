@@ -1,0 +1,73 @@
+{
+  "schema": "dsh-v3-slope-window-debug-validation/v1",
+  "ok": true,
+  "passed": 13,
+  "total": 13,
+  "checks": [
+    {
+      "name": "g(s) boundary values: 0->0, 30->1, 50->1, 55->0.5, 60->0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "data max slope < 50; no cell in >50 branch; slope_audit matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unit primary w_v3 equals mean g(slope) for all 439 units",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all three v3 weights sum to 1 (AHP kept, CRITIC, combined)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AHP weights unchanged from v2 and primary combined slope weight 0.3905",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S_v3 recomputed from primary factor and weights matches table (max diff < 0.002)",
+      "ok": true,
+      "detail": "0.000497"
+    },
+    {
+      "name": "S_v3 top5 is U109,U80,U58,U353,U45 and v2 top5 was U80,U109,U181,U45,U204",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "primary composite diagnostic top5 R order is unchanged U297,U249,U275,U274,U353",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "primary R top5 values match summary (rounded to 0.01)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sensitivity 7 variants present; ramp20 changes R top5; primary/ramp10 keep R top5 order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "source audit: 13,237 v2 source cells, 0 >50; slope30-50 would be 5,265",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "literature caveat is recorded in summary (three papers do not give 30-50 optimum)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "figure exists and non-empty",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

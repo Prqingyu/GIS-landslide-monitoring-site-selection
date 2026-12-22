@@ -1,0 +1,333 @@
+{
+  "version": "v3-slope-window-debug",
+  "date": "2026-12-22",
+  "status": "candidate debug only; v2 four-layer products are not overwritten",
+  "user_key_constraint": "landslides most frequent at 30-50 deg; slopes >50 deg more likely to collapse than slide",
+  "literature_note": "The three local papers (Liu 2022; Zhao 2026; Yu et al. 2025/2026) are about runout distance, flowslide dynamics and flume tests; they do not report a 30-50 deg susceptibility optimum. The 30-50 constraint is treated as user-provided domain knowledge; do not attribute it to those papers without an additional source.",
+  "primary_rule": "cell g(s)=s/30 for 0-30; 1 for 30-50; (60-s)/10 for 50-60; 0 >=60; unit factor = mean g(slope) over unit cells; AHP weights unchanged; CRITIC recomputed; combined w_mul = sqrt(w_AHP*w_CRITIC) normalized; S_v3=100*U@w_mul",
+  "slope_audit": {
+    "unit_cells": 39475,
+    "cell_slope_min_deg": 0.0,
+    "cell_slope_max_deg": 47.52,
+    "cell_slope_p50_deg": 21.048,
+    "cell_slope_p95_deg": 33.44,
+    "cell_slope_p99_deg": 38.119,
+    "cells_ge30_lt50": 5265,
+    "cells_gt50": 0,
+    "unit_mean_slope_min_deg": 4.433,
+    "unit_mean_slope_max_deg": 33.387,
+    "units_mean_slope_ge30": 16,
+    "source_cells_v2_slope_ge25": 13237,
+    "source_cells_slope_25_50": 13237,
+    "source_cells_slope_30_50": 5265,
+    "source_cells_slope_gt50": 0,
+    "source_note": "v2 source = unit>0 & slope>=25 & dem>-9000 & fdir>0. In this grid max slope=47.52, so upper cap 50 removes 0 cells. Restricting lower bound to 30 would drop sources from 13,237 to 5,265; that is a separate motion-model decision and is NOT applied here."
+  },
+  "weights_primary": [
+    {
+      "factor": "slope",
+      "w_AHP_v2_kept": 0.4716652790995423,
+      "w_CRITIC_v2": 0.30234445564096407,
+      "w_CRITIC_v3": 0.3146378828914645,
+      "w_COMBO_MUL_v2": 0.38368201584957223,
+      "w_COMBO_MUL_v3": 0.39050997970858325,
+      "delta_w_COMBO_MUL": 0.006827963859011021
+    },
+    {
+      "factor": "fault",
+      "w_AHP_v2_kept": 0.2561530662266655,
+      "w_CRITIC_v2": 0.30945416649883073,
+      "w_CRITIC_v3": 0.3045728463726719,
+      "w_COMBO_MUL_v2": 0.2860562437786129,
+      "w_COMBO_MUL_v3": 0.2831424907194211,
+      "delta_w_COMBO_MUL": -0.0029137530591917815
+    },
+    {
+      "factor": "twi",
+      "w_AHP_v2_kept": 0.1644255482373538,
+      "w_CRITIC_v2": 0.2330589063807486,
+      "w_CRITIC_v3": 0.22918762591384678,
+      "w_COMBO_MUL_v2": 0.19889368139430597,
+      "w_COMBO_MUL_v3": 0.19678405697367857,
+      "delta_w_COMBO_MUL": -0.0021096244206273984
+    },
+    {
+      "factor": "plan",
+      "w_AHP_v2_kept": 0.1077561064364383,
+      "w_CRITIC_v2": 0.1551424714794566,
+      "w_CRITIC_v3": 0.15160164482201685,
+      "w_COMBO_MUL_v2": 0.13136805897750906,
+      "w_COMBO_MUL_v3": 0.12956347259831702,
+      "delta_w_COMBO_MUL": -0.0018045863791920358
+    }
+  ],
+  "primary_top10_S": [
+    {
+      "uid": 109,
+      "S_COMBO_MUL_v3": 73.035,
+      "S_COMBO_MUL_v2": 69.452,
+      "rank_S_v3": 1,
+      "rank_S_v2": 2,
+      "rank_change": 1
+    },
+    {
+      "uid": 80,
+      "S_COMBO_MUL_v3": 72.579,
+      "S_COMBO_MUL_v2": 70.392,
+      "rank_S_v3": 2,
+      "rank_S_v2": 1,
+      "rank_change": -1
+    },
+    {
+      "uid": 58,
+      "S_COMBO_MUL_v3": 70.649,
+      "S_COMBO_MUL_v2": 67.953,
+      "rank_S_v3": 3,
+      "rank_S_v2": 6,
+      "rank_change": 3
+    },
+    {
+      "uid": 353,
+      "S_COMBO_MUL_v3": 70.472,
+      "S_COMBO_MUL_v2": 67.041,
+      "rank_S_v3": 4,
+      "rank_S_v2": 7,
+      "rank_change": 3
+    },
+    {
+      "uid": 45,
+      "S_COMBO_MUL_v3": 70.065,
+      "S_COMBO_MUL_v2": 68.118,
+      "rank_S_v3": 5,
+      "rank_S_v2": 4,
+      "rank_change": -1
+    },
+    {
+      "uid": 55,
+      "S_COMBO_MUL_v3": 69.403,
+      "S_COMBO_MUL_v2": 66.408,
+      "rank_S_v3": 6,
+      "rank_S_v2": 8,
+      "rank_change": 2
+    },
+    {
+      "uid": 106,
+      "S_COMBO_MUL_v3": 69.333,
+      "S_COMBO_MUL_v2": 65.162,
+      "rank_S_v3": 7,
+      "rank_S_v2": 14,
+      "rank_change": 7
+    },
+    {
+      "uid": 101,
+      "S_COMBO_MUL_v3": 68.55,
+      "S_COMBO_MUL_v2": 65.857,
+      "rank_S_v3": 8,
+      "rank_S_v2": 10,
+      "rank_change": 2
+    },
+    {
+      "uid": 35,
+      "S_COMBO_MUL_v3": 68.544,
+      "S_COMBO_MUL_v2": 65.541,
+      "rank_S_v3": 9,
+      "rank_S_v2": 12,
+      "rank_change": 3
+    },
+    {
+      "uid": 21,
+      "S_COMBO_MUL_v3": 68.384,
+      "S_COMBO_MUL_v2": 65.616,
+      "rank_S_v3": 10,
+      "rank_S_v2": 11,
+      "rank_change": 1
+    }
+  ],
+  "primary_top5_S": [
+    {
+      "uid": 109,
+      "S_COMBO_MUL_v3": 73.035,
+      "S_COMBO_MUL_v2": 69.452
+    },
+    {
+      "uid": 80,
+      "S_COMBO_MUL_v3": 72.579,
+      "S_COMBO_MUL_v2": 70.392
+    },
+    {
+      "uid": 58,
+      "S_COMBO_MUL_v3": 70.649,
+      "S_COMBO_MUL_v2": 67.953
+    },
+    {
+      "uid": 353,
+      "S_COMBO_MUL_v3": 70.472,
+      "S_COMBO_MUL_v2": 67.041
+    },
+    {
+      "uid": 45,
+      "S_COMBO_MUL_v3": 70.065,
+      "S_COMBO_MUL_v2": 68.118
+    }
+  ],
+  "primary_top5_R_with_E_v2": [
+    {
+      "uid": 297,
+      "R_v2_pct": 42.19185762473763,
+      "R_v3_pct": 40.259284166712895
+    },
+    {
+      "uid": 249,
+      "R_v2_pct": 32.80370460297624,
+      "R_v3_pct": 32.44685296108026
+    },
+    {
+      "uid": 275,
+      "R_v2_pct": 29.933900376555577,
+      "R_v3_pct": 29.191373882424855
+    },
+    {
+      "uid": 274,
+      "R_v2_pct": 26.52482841877631,
+      "R_v3_pct": 26.626458332502395
+    },
+    {
+      "uid": 353,
+      "R_v2_pct": 23.1519865309527,
+      "R_v3_pct": 23.575851327272858
+    }
+  ],
+  "primary_spearman_S_vs_v2": 0.9916,
+  "primary_spearman_R_vs_v2": 1.0,
+  "primary_positive_R_units": 23,
+  "sensitivity_summary": [
+    {
+      "variant": "v2_monotonic_slope_mean",
+      "rule": "baseline: standardized slope_mean (direction +1)",
+      "w_slope_AHP": 0.4717,
+      "w_slope_CRITIC": 0.3023,
+      "w_slope_COMBO_MUL": 0.3837,
+      "S_mean": 49.112,
+      "S_sd": 8.382,
+      "S_min": 25.06,
+      "S_max": 70.39,
+      "spearman_S_vs_v2": 1.0,
+      "spearman_R_vs_v2": 1.0,
+      "top5_S": "80;109;181;45;204",
+      "top5_S_scores": "70.39;69.45;69.30;68.12;68.00",
+      "top5_R_with_E_v2": "297;249;275;274;353",
+      "top5_R_scores": "42.19;32.80;29.93;26.52;23.15",
+      "positive_R_units": 23
+    },
+    {
+      "variant": "v3_primary_ramp0_30_50_60",
+      "rule": "primary: cell g(s) ramp 0-30, plateau 30-50, fall 50-60, unit mean",
+      "w_slope_AHP": 0.4717,
+      "w_slope_CRITIC": 0.3146,
+      "w_slope_COMBO_MUL": 0.3905,
+      "S_mean": 51.798,
+      "S_sd": 8.282,
+      "S_min": 28.05,
+      "S_max": 73.03,
+      "spearman_S_vs_v2": 0.9916,
+      "spearman_R_vs_v2": 1.0,
+      "top5_S": "109;80;58;353;45",
+      "top5_S_scores": "73.03;72.58;70.65;70.47;70.06",
+      "top5_R_with_E_v2": "297;249;275;274;353",
+      "top5_R_scores": "40.26;32.45;29.19;26.63;23.58",
+      "positive_R_units": 23
+    },
+    {
+      "variant": "v3_ramp10_30_50_60",
+      "rule": "sensitivity: lower ramp starts 10 deg",
+      "w_slope_AHP": 0.4717,
+      "w_slope_CRITIC": 0.3272,
+      "w_slope_COMBO_MUL": 0.3974,
+      "S_mean": 47.975,
+      "S_sd": 9.189,
+      "S_min": 21.94,
+      "S_max": 72.93,
+      "spearman_S_vs_v2": 0.9828,
+      "spearman_R_vs_v2": 1.0,
+      "top5_S": "80;58;45;109;353",
+      "top5_S_scores": "72.93;70.76;70.31;70.22;68.33",
+      "top5_R_with_E_v2": "297;249;275;274;353",
+      "top5_R_scores": "36.25;34.30;27.78;24.51;22.74",
+      "positive_R_units": 23
+    },
+    {
+      "variant": "v3_ramp20_30_50_60",
+      "rule": "sensitivity: lower ramp starts 20 deg",
+      "w_slope_AHP": 0.4717,
+      "w_slope_CRITIC": 0.3342,
+      "w_slope_COMBO_MUL": 0.4013,
+      "S_mean": 41.247,
+      "S_sd": 10.398,
+      "S_min": 14.03,
+      "S_max": 73.22,
+      "spearman_S_vs_v2": 0.9441,
+      "spearman_R_vs_v2": 1.0,
+      "top5_S": "80;45;58;32;204",
+      "top5_S_scores": "73.22;70.69;70.15;66.13;65.60",
+      "top5_R_with_E_v2": "249;297;275;331;274",
+      "top5_R_scores": "33.40;32.90;26.62;23.88;22.22",
+      "positive_R_units": 23
+    },
+    {
+      "variant": "v3_frac_30_50",
+      "rule": "sensitivity: area share of cells in 30-50 deg only",
+      "w_slope_AHP": 0.4717,
+      "w_slope_CRITIC": 0.3106,
+      "w_slope_COMBO_MUL": 0.3885,
+      "S_mean": 34.77,
+      "S_sd": 10.93,
+      "S_min": 7.88,
+      "S_max": 70.09,
+      "spearman_S_vs_v2": 0.8858,
+      "spearman_R_vs_v2": 1.0,
+      "top5_S": "80;204;181;45;32",
+      "top5_S_scores": "70.09;68.56;66.14;65.63;64.02",
+      "top5_R_with_E_v2": "297;331;249;275;274",
+      "top5_R_scores": "37.19;28.23;27.52;25.46;19.95",
+      "positive_R_units": 23
+    },
+    {
+      "variant": "v3_primary_upper55",
+      "rule": "sensitivity: upper roll-off ends at 55 deg (not exercised: max slope 47.52)",
+      "w_slope_AHP": 0.4717,
+      "w_slope_CRITIC": 0.3146,
+      "w_slope_COMBO_MUL": 0.3905,
+      "S_mean": 51.798,
+      "S_sd": 8.282,
+      "S_min": 28.05,
+      "S_max": 73.03,
+      "spearman_S_vs_v2": 0.9916,
+      "spearman_R_vs_v2": 1.0,
+      "top5_S": "109;80;58;353;45",
+      "top5_S_scores": "73.03;72.58;70.65;70.47;70.06",
+      "top5_R_with_E_v2": "297;249;275;274;353",
+      "top5_R_scores": "40.26;32.45;29.19;26.63;23.58",
+      "positive_R_units": 23
+    },
+    {
+      "variant": "v3_primary_upper65",
+      "rule": "sensitivity: upper roll-off ends at 65 deg (not exercised: max slope 47.52)",
+      "w_slope_AHP": 0.4717,
+      "w_slope_CRITIC": 0.3146,
+      "w_slope_COMBO_MUL": 0.3905,
+      "S_mean": 51.798,
+      "S_sd": 8.282,
+      "S_min": 28.05,
+      "S_max": 73.03,
+      "spearman_S_vs_v2": 0.9916,
+      "spearman_R_vs_v2": 1.0,
+      "top5_S": "109;80;58;353;45",
+      "top5_S_scores": "73.03;72.58;70.65;70.47;70.06",
+      "top5_R_with_E_v2": "297;249;275;274;353",
+      "top5_R_scores": "40.26;32.45;29.19;26.63;23.58",
+      "positive_R_units": 23
+    }
+  ],
+  "recommendation": "Use the 0-30 ramp / 30-50 plateau / 50-60 roll-off as the v3 candidate (no arbitrary lower cutoff, 30-50 plateau exactly as user specified). Because the current grid max slope is 47.52, the >50 collapse roll-off cannot be validated here; do not claim it was tested on Huangyangshan. Sensitivity: lower ramp 10 deg preserves top-5 composite order; lower ramp 20 deg changes top-5 composite order (U331 enters, U353 drops); pure frac(30-50) changes top R more. Confirm taper choice before overwriting the four-layer chain.",
+  "not_yet_propagated": "Stage1 risk, Stage3 composite, Stage4 GNSS layers still use v2 monotonic slope_mean. Stage2 motion uses slope>=25 source and is not changed. Next step after user confirmation: rerun Stage1 S with v3 primary, recompute Stage3 R, then Stage4 (scope/top5 likely unchanged under primary ramp0 but S/R scores change)."
+}
